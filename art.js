@@ -77,6 +77,78 @@ function sprite(id, frame = 0) {
   }
   const f = frame % 2;
   switch (id) {
+    case "comet":
+      for (let i = 0; i < 15; i++) {
+        const x = 7 - Math.floor(i * 0.33);
+        r(x, 5 + i, 10 + Math.floor(i * 0.7), 1, wine);
+        r(x + 2, 5 + i, 7 + Math.floor(i * 0.52), 1, red);
+        r(x + 4, 5 + i, 3, 1, "#ff7b54");
+      }
+      r(6, 4, 12, 3, gold);
+      orb(12, 7, 3, sky, blue);
+      r(2, 19, 8, 2, gold);
+      r(13, 19, 8, 2, gold);
+      break;
+    case "fang":
+      oval(11, 12, 9, 9, blue);
+      oval(11, 11, 8, 8, sky);
+      g.globalCompositeOperation = "destination-out";
+      oval(15, 8, 7, 8, ink);
+      g.globalCompositeOperation = "source-over";
+      r(5, 9, 2, 5, white);
+      r(7, 14, 3, 2, white);
+      r(16, 4, 2, 9, gold);
+      r(13, 7, 8, 2, gold);
+      r(16, 7, 2, 2, white);
+      break;
+    case "nectar":
+      r(9, 2, 7, 7, tan);
+      r(8, 3, 9, 2, gold);
+      r(7, 6, 11, 2, jade);
+      oval(12, 14, 8, 7, cream);
+      oval(12, 15, 7, 6, orange);
+      oval(12, 14, 6, 4, gold);
+      r(6, 11, 2, 5, white);
+      r(10, 13, 6, 2, cream);
+      r(12, 11, 2, 6, cream);
+      break;
+    case "starfire":
+      for (const [x, y, d] of [
+        [9, 14, 6],
+        [17, 6, 4],
+        [19, 16, 3],
+        [5, 4, 2],
+      ]) {
+        for (let i = -d; i <= d; i++) {
+          const w = Math.floor((d - Math.abs(i)) ** 2 / d);
+          r(x - w, y + i, w * 2 + 1, 1, gold);
+        }
+        r(x - 1, y - 1, 3, 3, white);
+      }
+      break;
+    case "shock":
+      r(4, 10, 16, 8, purple);
+      oval(12, 18, 8, 2, gold);
+      oval(12, 9, 8, 4, orange);
+      oval(12, 8, 7, 3, cream);
+      for (const x of [5, 10, 15]) {
+        line(x, 12, x + 2, 17, gold);
+        line(x + 2, 17, x + 4, 12, gold);
+      }
+      line(2, 3, 8, 8, tan, 2);
+      line(20, 2, 16, 8, tan, 2);
+      orb(8, 8, 2, pink, wine);
+      orb(16, 8, 2, pink, wine);
+      break;
+    case "sun":
+      for (let i = 0; i < 8; i++) {
+        let a = (i * Math.PI) / 4;
+        line(11, 11, 11 + Math.round(Math.cos(a) * 9), 11 + Math.round(Math.sin(a) * 9), gold, 2);
+      }
+      orb(12, 12, 7, gold, orange);
+      orb(12, 12, 4, red, wine);
+      r(12, 11, 1, 3, cream);
+      break;
     case "hero":
     case "mint":
     case "star":
@@ -315,6 +387,83 @@ function sprite(id, frame = 0) {
       r(14, 9, 5, 5, ink);
       r(10, 18, 1, 3, ink);
       r(14, 18, 1, 3, ink);
+      break;
+    case "meteor":
+      for (const [x, y, a] of [
+        [4, 9, 2],
+        [15, 16, 3],
+        [8, 16, 5],
+      ]) {
+        line(x - 1, y - a, x + 6, y - a - 7, red, 3);
+        line(x + 1, y - a + 2, x + 7, y - a - 5, gold, 2);
+        orb(x, y, a, orange, red);
+      }
+      break;
+    case "storm":
+      oval(11, 9, 9, 4, blue);
+      oval(8, 7, 4, 3, sky);
+      oval(15, 7, 4, 4, purple);
+      for (const x of [4, 12]) {
+        line(x + 5, 10, x, 15, gold, 2);
+        r(x, 15, 7, 2, cream);
+        line(x + 4, 17, x, 21, gold, 2);
+      }
+      break;
+    case "freeze":
+      gem(blue, purple);
+      for (let i = 0; i < 8; i++) {
+        let a = (i * Math.PI) / 4;
+        const x = Math.round(11 + 9 * Math.cos(a)),
+          y = Math.round(11 + 9 * Math.sin(a));
+        line(11, 11, x, y, sky, 2);
+        r(x - 1, y - 1, 3, 3, white);
+      }
+      r(10, 10, 4, 4, white);
+      break;
+    case "wheel":
+      for (let i = 0; i < 4; i++) {
+        g.save();
+        g.translate(12, 12);
+        g.rotate((i * Math.PI) / 2);
+        line(-1, -4, 4, -8, jade, 3);
+        line(4, -8, 8, -5, lime, 2);
+        line(-2, -4, 3, -9, lime, 2);
+        r(3, -9, 3, 1, cream);
+        g.restore();
+      }
+      orb(12, 12, 4, gold, orange);
+      break;
+    case "plague":
+      for (const [x, y] of [
+        [6, 9],
+        [12, 6],
+        [18, 9],
+        [7, 15],
+        [17, 15],
+      ])
+        orb(x, y, 4, purple, dark);
+      oval(12, 11, 6, 5, lime);
+      r(8, 14, 8, 4, lime);
+      r(8, 10, 3, 3, ink);
+      r(13, 10, 3, 3, ink);
+      r(10, 16, 1, 2, jade);
+      r(13, 16, 1, 2, jade);
+      break;
+    case "army":
+      for (const [x, y, k] of [
+        [5, 15, sky],
+        [18, 15, purple],
+        [12, 10, red],
+      ]) {
+        oval(x, y + 2, 3, 4, cream);
+        r(x - 2, y + 2, 1, 2, ink);
+        r(x + 1, y + 2, 1, 2, ink);
+        oval(x, y - 1, 5, 3, k);
+        r(x - 3, y - 2, 2, 2, cream);
+        r(x + 1, y - 3, 2, 2, cream);
+      }
+      r(8, 4, 8, 2, gold);
+      for (const x of [8, 11, 14]) r(x, 2, 2, 3, gold);
       break;
     case "spore":
       orb(12, 12, 8, gold, orange);

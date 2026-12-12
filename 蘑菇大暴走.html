@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.2 · 星辉之夜</title>
+    <title>蘑菇大暴走 V0.3 · 森林手记</title>
     <style>* {
   box-sizing: border-box;
   user-select: none;
@@ -535,22 +535,6 @@ p {
   margin: 1cqw 0;
   font-size: 1.33cqw;
 }
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.43cqw;
-  margin: 1.3cqw 0;
-}
-.tags span {
-  background: #102424;
-  padding: 0.33cqw 0.6cqw;
-  font-size: 1.04cqw;
-  color: var(--q);
-}
-.tags img {
-  margin-right: 0.26cqw;
-}
 .tabs button {
   padding-inline: 0.5cqw;
   font-size: 1.16cqw;
@@ -656,8 +640,7 @@ p {
   color: #ffecba;
 }
 .mission,
-.statGroup,
-.kit {
+.statGroup {
   background: #0c2929;
   border-radius: 0.45cqw;
   padding: 1.1cqw 1.4cqw;
@@ -713,8 +696,7 @@ p {
 .statGroup {
   padding: 0.65cqw 1.2cqw 1.25cqw;
 }
-.statGroup h3,
-.kit h3 {
+.statGroup h3 {
   color: #ffd966;
   font-size: 1.36cqw;
 }
@@ -738,23 +720,11 @@ p {
   color: #ffe166;
   font-size: 1.43cqw;
 }
-.kit,
 .bars {
   margin-top: 1.24cqw;
   max-height: 24cqw;
   overflow: auto;
   scrollbar-color: #719e7c #163938;
-}
-.kit .tags {
-  margin: 0.68cqw 0;
-}
-.kit .tags span {
-  font-size: 1cqw;
-  padding: 0.18cqw 0.4cqw;
-}
-.kit .tags img {
-  height: 1.7cqw;
-  width: 1.7cqw;
 }
 .report {
   margin-top: 1.5cqw;
@@ -835,18 +805,389 @@ button[data-action^="charm"] {
   display: inline-block;
   margin-inline: 0.25cqw;
 }
+
+#menu {
+  top: 18.2%;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.2cqw;
+}
+#continue {
+  height: 4.5cqw;
+  font-size: 1.6cqw;
+  gap: 0.8cqw;
+  justify-content: center;
+  margin-bottom: 1.1cqw;
+}
+#continue span {
+  font-size: 1.12cqw;
+  color: #bbdfcb;
+}
+#continue:disabled {
+  order: 1;
+  margin: 1.12cqw 0 0;
+  opacity: 1;
+  background: #0c2729db;
+  color: #b2c1ac;
+  box-shadow: inset 0 0 0 0.12cqw #677d67;
+}
+#continue:disabled img {
+  filter: grayscale(1);
+}
+#continue:disabled span {
+  color: #8da898;
+}
+#menu.saved #continue {
+  height: 5.6cqw;
+  background: linear-gradient(#236550, #124e41);
+  box-shadow:
+    inset 0 0 0 0.16cqw #acdb88,
+    inset 0 -0.43cqw #0d332e,
+    0 0.24cqw #071518b3;
+}
+#menu.saved #continue img {
+  width: 3.5cqw;
+  height: 3.5cqw;
+}
+#menu.saved #continue span {
+  border-left: 0.12cqw solid #8cae87;
+  padding-left: 0.8cqw;
+  color: #ecf8ce;
+}
+#menu.saved #start {
+  height: 4.45cqw;
+  font-size: 1.74cqw;
+}
+#menu .pair {
+  order: 2;
+}
+button[data-action="saveExit"],
+button[data-action="end"] {
+  padding-inline: 0.6cqw;
+}
+.saveError {
+  color: #ffaaa1;
+  font-size: 1cqw;
+}
+
+/* Forest journal */
+#belt {
+  pointer-events: auto;
+}
+#belt button {
+  min-height: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#belt .moreGear {
+  height: 3cqw;
+  border: 0;
+  background: #122c2d;
+  font-size: 1.2cqw;
+}
+#belt button:hover {
+  transform: translateY(-0.33cqw);
+  background: #305644;
+}
+.plate:has(.folio) {
+  width: 77cqw;
+  padding: 1.7cqw 2.35cqw 1.9cqw;
+}
+.plate:has(.folio) h2 {
+  font-size: 2.23cqw;
+  margin-bottom: 0.35cqw;
+}
+.plate:has(.folio) .tabs {
+  margin-top: 0.9cqw;
+  gap: 0.76cqw;
+}
+.plate:has(.folio) .tabs button {
+  min-height: 3.4cqw;
+  font-size: 1.22cqw;
+}
+.plate:has(.folio) .help {
+  margin-top: 0.88cqw;
+  margin-bottom: 0;
+}
+.folio {
+  display: grid;
+  grid-template-columns: 31.5cqw 1fr;
+  gap: 1.35cqw;
+  margin-top: 1.2cqw;
+  text-align: left;
+  height: 30.25cqw;
+}
+.folioList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6cqw;
+  overflow: auto;
+  align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: #a59967 #122927;
+  padding: 0.3cqw 0.45cqw 0.3cqw 0.25cqw;
+  border-radius: 0.45cqw;
+  background: #0b2525;
+}
+.folioItem {
+  display: grid;
+  grid-template-columns: 3.5cqw 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.05cqw 0.67cqw;
+  text-align: left;
+  align-items: center;
+  height: 5.42cqw;
+  min-width: 0;
+  padding: 0.62cqw 0.6cqw;
+  background: linear-gradient(120deg, #1e403a, #153330);
+  box-shadow: inset 0 -0.24cqw #112a29;
+  border: 0.14cqw solid #36584a;
+}
+.folioItem:hover,
+.folioItem:active {
+  transform: none;
+  filter: none;
+}
+.folioItem.active {
+  border-color: var(--q);
+  box-shadow:
+    inset 0 0 0 0.16cqw #142726,
+    inset 0 0 1.75cqw color-mix(in srgb, var(--q) 19%, transparent);
+  background: #27483f;
+}
+.folioItem.active:after {
+  position: absolute;
+  right: -0.14cqw;
+  top: calc(50% - 0.46cqw);
+  content: "";
+  border-top: 0.46cqw solid transparent;
+  border-bottom: 0.46cqw solid transparent;
+  border-right: 0.55cqw solid var(--q);
+}
+.folioItem img {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  grid-row: span 2;
+  background: #0b2224;
+  border-radius: 0.32cqw;
+  box-shadow:
+    0 0 0 0.12cqw #0b191c,
+    inset 0 0 1.4cqw color-mix(in srgb, var(--q) 16%, transparent);
+}
+.folioItem span {
+  font-size: 1.27cqw;
+  white-space: nowrap;
+}
+.folioItem small {
+  font-size: 1cqw;
+  color: var(--q);
+  white-space: nowrap;
+  align-self: start;
+}
+.showpiece {
+  border: 0.15cqw solid color-mix(in srgb, var(--q) 68%, #273b32);
+  background: linear-gradient(145deg, #163636, #0c2527 65%);
+  height: 30.25cqw;
+  position: relative;
+  padding: 1.5cqw 1.85cqw;
+  border-radius: 0.52cqw;
+  box-shadow:
+    inset 0 0 0 0.28cqw #102422,
+    inset 0 0 0 0.36cqw color-mix(in srgb, var(--q) 30%, #0d2121);
+}
+.folioTop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.7cqw;
+  padding-left: 0.7cqw;
+}
+.aura {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+  width: 8cqw;
+  height: 8cqw;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--q) 36%, transparent), transparent);
+}
+.aura:before,
+.aura:after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 0.1cqw solid var(--q);
+  transform: rotate(45deg);
+  opacity: 0.4;
+  z-index: -1;
+}
+.aura:after {
+  transform: none;
+  inset: 10%;
+  opacity: 0.19;
+}
+.aura img {
+  width: 6.5cqw;
+  height: 6.5cqw;
+  filter: drop-shadow(0 0.4cqw 0.08cqw #091818)
+    drop-shadow(0 0 0.8cqw color-mix(in srgb, var(--q) 24%, transparent));
+}
+.folioTop h3 {
+  font-size: 2.14cqw;
+  letter-spacing: 0.1cqw;
+  line-height: 1.25;
+  margin: 0.36cqw 0;
+}
+.folioTop small,
+.folioTop b {
+  font-size: 1.12cqw;
+  color: var(--q);
+}
+.folioTop b {
+  color: #c8dacf;
+}
+.showpiece p.description {
+  font-size: 1.25cqw;
+  margin: 0.83cqw 0 0.6cqw;
+  min-height: 3.88cqw;
+  line-height: 1.5;
+  color: #e9efda;
+}
+.figures {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  text-align: center;
+  border-block: 0.1cqw solid #42605a;
+  background: #081f21;
+  height: 5.12cqw;
+}
+.figures div {
+  flex: 1;
+  display: grid;
+  gap: 0.3cqw;
+}
+.figures div + div {
+  border-left: 0.1cqw solid #38584e;
+}
+.figures small {
+  font-size: 1.01cqw;
+  color: #a4bfb1;
+}
+.figures strong {
+  font-size: 1.42cqw;
+  color: var(--q);
+}
+.advance {
+  margin-top: 0.8cqw;
+  font-size: 1.1cqw;
+  color: #cfddc6;
+}
+.advance span {
+  color: #adf68e;
+  margin-right: 0.5cqw;
+}
+.route,
+.footnote {
+  position: absolute;
+  bottom: 1.3cqw;
+  left: 1.85cqw;
+  right: 1.85cqw;
+  font-size: 1.03cqw;
+}
+.route b {
+  display: block;
+  color: #b9cbb7;
+  margin-bottom: 0.36cqw;
+}
+.route div {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+}
+.route span {
+  color: #aeb5a9;
+}
+.route span:not(.collected) img {
+  filter: grayscale(0.9);
+  opacity: 0.65;
+}
+.route img,
+.footnote img {
+  width: 2.05cqw;
+  height: 2.05cqw;
+  margin-right: 0.3cqw;
+}
+.route span.collected {
+  color: #adf68e;
+}
+.footnote {
+  color: #c9d7b3;
+  padding-top: 0.65cqw;
+  border-top: 0.1cqw solid #315049;
+}
+.plate:has(.offer) {
+  width: 73cqw;
+  padding-block: 1.65cqw;
+}
+.plate:has(.offer) h2 {
+  font-size: 2.28cqw;
+}
+.plate:has(.offer) .cards {
+  margin: 1.35cqw 0;
+}
+.card.offer {
+  background:
+    radial-gradient(ellipse at 50% 28%, color-mix(in srgb, var(--q) 16%, #112526), transparent 60%),
+    linear-gradient(165deg, #20423b, #0a2325);
+  height: 27.2cqw;
+  padding: 1.1cqw 1.28cqw;
+  gap: 0.35cqw;
+}
+.offer .aura {
+  height: 7.5cqw;
+  width: 7.5cqw;
+  margin: 0.34cqw 0;
+}
+.card.offer strong {
+  letter-spacing: 0.08cqw;
+  font-size: 1.82cqw;
+}
+.card.offer p {
+  font-size: 1.1cqw;
+  line-height: 1.45;
+  margin-top: 0.35cqw;
+}
+.offer .gain {
+  position: absolute;
+  bottom: 3.6cqw;
+  left: 1.1cqw;
+  right: 1.1cqw;
+  background: #081d20bf;
+  color: #ffe6a4;
+  font-size: 1.13cqw;
+  padding: 0.66cqw 0.2cqw;
+  border-block: 0.08cqw solid #476054;
+}
+.card.offer b {
+  bottom: 1.2cqw;
+}
 </style>
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>星辉之夜　V0.2</div>
+        <div class="version"><i data-icon="crystal"></i>森林手记　V0.3</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
           <div class="actions">
-            <button id="start" class="primary"><i data-icon="play"></i>开始冒险</button>
+            <button id="continue" disabled>继续游戏</button
+            ><button id="start" class="primary"><i data-icon="play"></i>新游戏</button>
             <div class="pair">
               <button id="heroes"><i data-icon="hero"></i>角色选择</button
               ><button id="book"><i data-icon="book"></i>道具图鉴</button>
@@ -854,7 +1195,7 @@ button[data-action^="charm"] {
           </div>
         </section>
         <div id="record"><i data-icon="cup"></i><span id="best"></span></div>
-        <div class="hint"><kbd>Enter</kbd> 开始　<kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>F</kbd> 全屏</div>
+        <div class="hint"><kbd>Enter</kbd> 确认　<kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>F</kbd> 全屏</div>
       </div>
       <div id="tools">
         <button id="badges" title="冒险成就 (A)"></button>
@@ -897,7 +1238,7 @@ const colors = ["#9fe67f", "#6edfff", "#dda0ff", "#ffca52"];
 const skills = [
   ["spore", "金色孢子", 0, 5, "自动发射孢子，每级增加 9 点伤害。", "spore"],
   ["fire", "火焰孢子", 1, 5, "向敌群投掷爆裂火球，每级增加 15 点伤害。", "fire"],
-  ["bolt", "闪电果实", 1, 5, "每 2 秒释放连锁闪电，每级多弹跳一次。", "bolt"],
+  ["bolt", "闪电果实", 1, 5, "连锁闪电在敌人间跳跃，每级多攻击一个目标。", "bolt"],
   ["ice", "冰霜光环", 1, 5, "周期性伤害并减速周围敌人，每级扩大范围。", "ice"],
   ["leaf", "旋转叶片", 1, 5, "增加一片环绕自身的锋利叶片。", "leaf"],
   ["gas", "毒雾", 1, 5, "移动时留下持续 4 秒的毒雾，每级伤害 +6。", "gas"],
@@ -909,11 +1250,11 @@ const items = [
   ["crystal", "导电水晶", 1, 3, "暴击时额外释放闪电，每级增加一个目标。", "crystal", 1],
   ["cold", "寒冬之心", 0, 3, "孢子命中后减速 1 秒，每级增加 12% 减速。", "cold", 1],
   ["boots", "疾风靴", 0, 4, "移动速度 +15%。", "boots"],
-  ["seed", "寄生种子", 0, 3, "每击败 15 个敌人，恢复 2 点生命。", "seed"],
+  ["seed", "寄生种子", 0, 3, "每击败 15 个敌人，每级恢复 2 点生命。", "seed"],
   ["life", "生命果实", 0, 5, "生命上限 +20，立即恢复 20 点生命。", "heart"],
   ["power", "力量果汁", 0, 6, "全部伤害 +20%。", "power", 1],
   ["rapid", "风铃花", 0, 5, "自动攻击频率 +15%。", "bell", 1],
-  ["crit", "锐眼宝石", 1, 5, "暴击率 +10%，暴击造成双倍伤害。", "eye", 1],
+  ["crit", "锐眼宝石", 1, 5, "每级增加 10 个百分点的暴击率。", "eye", 1],
   ["range", "萤火灯", 0, 4, "拾取半径 +45，经验获取量 +5%。", "light"],
   ["regen", "甘露", 1, 4, "每秒恢复 0.6 点生命。", "drop"],
   ["armor", "橡木甲", 0, 4, "减少 10% 所受伤害。", "armor"],
@@ -931,7 +1272,7 @@ const specials = [
   ["revive", "不死之花", 3, 1, "倒下时复活一次，恢复全部生命。", "flower"],
 ];
 const recipes = [
-  ["meteor", "陨石火雨", "fire", "bomb", "连续召唤三颗巨大陨石轰炸敌群。", "fire"],
+  ["meteor", "陨石火雨", "fire", "bomb", "火焰孢子进化。每轮连续落下三颗陨石，扩大爆炸范围。", "fire"],
   ["storm", "雷暴领域", "bolt", "crystal", "闪电扩展至全屏，额外跳跃 10 次。", "bolt"],
   ["freeze", "绝对零度", "ice", "cold", "光环冻结普通敌人，首领受到强力减速。", "ice"],
   ["wheel", "风暴之轮", "leaf", "boots", "叶片数量翻倍，环绕半径增加 50%。", "leaf"],
@@ -962,7 +1303,7 @@ register(items, "道具");
 register(specials, "强化");
 register(base, "基础");
 register(
-  recipes.map(([id, n, a, b, d, i]) => [id, n, 3, 1, d, i]),
+  recipes.map(([id, n, , , d]) => [id, n, 3, 1, d, id]),
   "进化",
 );
 const heroes = [
@@ -1111,6 +1452,7 @@ const relics = {
   sun: { name: "烈日徽记", icon: "crown", desc: "每层使所有伤害提高 25%，并获得 1 次额外刷新。" },
 };
 
+for (const id of Object.keys(relics)) relics[id].icon = id;
 const badges = [
   ["first", "青苔克星", "slime", "单局击败 100 个敌人", (r) => r.kills >= 100],
   ["altar", "摘星者", "crystal", "单局激活 3 座祭坛", (r) => r.shrines >= 3],
@@ -1209,6 +1551,78 @@ function sprite(id, frame = 0) {
   }
   const f = frame % 2;
   switch (id) {
+    case "comet":
+      for (let i = 0; i < 15; i++) {
+        const x = 7 - Math.floor(i * 0.33);
+        r(x, 5 + i, 10 + Math.floor(i * 0.7), 1, wine);
+        r(x + 2, 5 + i, 7 + Math.floor(i * 0.52), 1, red);
+        r(x + 4, 5 + i, 3, 1, "#ff7b54");
+      }
+      r(6, 4, 12, 3, gold);
+      orb(12, 7, 3, sky, blue);
+      r(2, 19, 8, 2, gold);
+      r(13, 19, 8, 2, gold);
+      break;
+    case "fang":
+      oval(11, 12, 9, 9, blue);
+      oval(11, 11, 8, 8, sky);
+      g.globalCompositeOperation = "destination-out";
+      oval(15, 8, 7, 8, ink);
+      g.globalCompositeOperation = "source-over";
+      r(5, 9, 2, 5, white);
+      r(7, 14, 3, 2, white);
+      r(16, 4, 2, 9, gold);
+      r(13, 7, 8, 2, gold);
+      r(16, 7, 2, 2, white);
+      break;
+    case "nectar":
+      r(9, 2, 7, 7, tan);
+      r(8, 3, 9, 2, gold);
+      r(7, 6, 11, 2, jade);
+      oval(12, 14, 8, 7, cream);
+      oval(12, 15, 7, 6, orange);
+      oval(12, 14, 6, 4, gold);
+      r(6, 11, 2, 5, white);
+      r(10, 13, 6, 2, cream);
+      r(12, 11, 2, 6, cream);
+      break;
+    case "starfire":
+      for (const [x, y, d] of [
+        [9, 14, 6],
+        [17, 6, 4],
+        [19, 16, 3],
+        [5, 4, 2],
+      ]) {
+        for (let i = -d; i <= d; i++) {
+          const w = Math.floor((d - Math.abs(i)) ** 2 / d);
+          r(x - w, y + i, w * 2 + 1, 1, gold);
+        }
+        r(x - 1, y - 1, 3, 3, white);
+      }
+      break;
+    case "shock":
+      r(4, 10, 16, 8, purple);
+      oval(12, 18, 8, 2, gold);
+      oval(12, 9, 8, 4, orange);
+      oval(12, 8, 7, 3, cream);
+      for (const x of [5, 10, 15]) {
+        line(x, 12, x + 2, 17, gold);
+        line(x + 2, 17, x + 4, 12, gold);
+      }
+      line(2, 3, 8, 8, tan, 2);
+      line(20, 2, 16, 8, tan, 2);
+      orb(8, 8, 2, pink, wine);
+      orb(16, 8, 2, pink, wine);
+      break;
+    case "sun":
+      for (let i = 0; i < 8; i++) {
+        let a = (i * Math.PI) / 4;
+        line(11, 11, 11 + Math.round(Math.cos(a) * 9), 11 + Math.round(Math.sin(a) * 9), gold, 2);
+      }
+      orb(12, 12, 7, gold, orange);
+      orb(12, 12, 4, red, wine);
+      r(12, 11, 1, 3, cream);
+      break;
     case "hero":
     case "mint":
     case "star":
@@ -1447,6 +1861,83 @@ function sprite(id, frame = 0) {
       r(14, 9, 5, 5, ink);
       r(10, 18, 1, 3, ink);
       r(14, 18, 1, 3, ink);
+      break;
+    case "meteor":
+      for (const [x, y, a] of [
+        [4, 9, 2],
+        [15, 16, 3],
+        [8, 16, 5],
+      ]) {
+        line(x - 1, y - a, x + 6, y - a - 7, red, 3);
+        line(x + 1, y - a + 2, x + 7, y - a - 5, gold, 2);
+        orb(x, y, a, orange, red);
+      }
+      break;
+    case "storm":
+      oval(11, 9, 9, 4, blue);
+      oval(8, 7, 4, 3, sky);
+      oval(15, 7, 4, 4, purple);
+      for (const x of [4, 12]) {
+        line(x + 5, 10, x, 15, gold, 2);
+        r(x, 15, 7, 2, cream);
+        line(x + 4, 17, x, 21, gold, 2);
+      }
+      break;
+    case "freeze":
+      gem(blue, purple);
+      for (let i = 0; i < 8; i++) {
+        let a = (i * Math.PI) / 4;
+        const x = Math.round(11 + 9 * Math.cos(a)),
+          y = Math.round(11 + 9 * Math.sin(a));
+        line(11, 11, x, y, sky, 2);
+        r(x - 1, y - 1, 3, 3, white);
+      }
+      r(10, 10, 4, 4, white);
+      break;
+    case "wheel":
+      for (let i = 0; i < 4; i++) {
+        g.save();
+        g.translate(12, 12);
+        g.rotate((i * Math.PI) / 2);
+        line(-1, -4, 4, -8, jade, 3);
+        line(4, -8, 8, -5, lime, 2);
+        line(-2, -4, 3, -9, lime, 2);
+        r(3, -9, 3, 1, cream);
+        g.restore();
+      }
+      orb(12, 12, 4, gold, orange);
+      break;
+    case "plague":
+      for (const [x, y] of [
+        [6, 9],
+        [12, 6],
+        [18, 9],
+        [7, 15],
+        [17, 15],
+      ])
+        orb(x, y, 4, purple, dark);
+      oval(12, 11, 6, 5, lime);
+      r(8, 14, 8, 4, lime);
+      r(8, 10, 3, 3, ink);
+      r(13, 10, 3, 3, ink);
+      r(10, 16, 1, 2, jade);
+      r(13, 16, 1, 2, jade);
+      break;
+    case "army":
+      for (const [x, y, k] of [
+        [5, 15, sky],
+        [18, 15, purple],
+        [12, 10, red],
+      ]) {
+        oval(x, y + 2, 3, 4, cream);
+        r(x - 2, y + 2, 1, 2, ink);
+        r(x + 1, y + 2, 1, 2, ink);
+        oval(x, y - 1, 5, 3, k);
+        r(x - 3, y - 2, 2, 2, cream);
+        r(x + 1, y - 3, 2, 2, cream);
+      }
+      r(8, 4, 8, 2, gold);
+      for (const x of [8, 11, 14]) r(x, 2, 2, 3, gold);
       break;
     case "spore":
       orb(12, 12, 8, gold, orange);
@@ -2762,6 +3253,448 @@ function render(run) {
 }
 </script>
     <script>"use strict";
+// One local slot, independent of unlocks. Rebuild transient rendering and collision data on load.
+const slotKey = "mushrun.adventure.v1";
+const entityKinds = { enemies: "mob", shots: "shot", loot: "loot", meteors: "meteor", fog: "fog" };
+const playable = ["play", "draft", "relic"];
+let checkpointStatus = "",
+  nextCheckpoint = 0;
+
+function encodeRun(r, phase) {
+  const { grid, rules, effects, wantDash, ...data } = r;
+  data.state = phase;
+  return JSON.stringify({ version: 1, data }, (_, value) => (value instanceof Set ? [...value] : value));
+}
+
+function decodeRun(raw) {
+  const { version, data: d } = JSON.parse(raw);
+  const integer = (n) => Number.isSafeInteger(n) && n >= 0;
+  const finite = (n) => typeof n === "number" && Number.isFinite(n);
+  const validate = (ok) => {
+    if (!ok) throw new Error("存档数据不完整");
+  };
+  validate(version === 1 && d && !d.settled && playable.includes(d.state));
+  validate(
+    Object.hasOwn(modes, d.mode) &&
+      integer(d.hero) &&
+      heroes[d.hero] &&
+      integer(d.charm) &&
+      charms[d.charm],
+  );
+  validate(
+    integer(d.tick) &&
+      integer(d.level) &&
+      d.level > 0 &&
+      integer(d.wave) &&
+      waves[d.wave] &&
+      integer(d.rolls) &&
+      integer(d.kills) &&
+      integer(d.gold),
+  );
+  validate(
+    finite(d.x) &&
+      finite(d.y) &&
+      finite(d.hp) &&
+      d.hp > 0 &&
+      finite(d.xp) &&
+      d.xp >= 0 &&
+      d.cd &&
+      d.damageLog,
+  );
+  for (const [table, levels] of [
+    [catalog, d.l],
+    [relics, d.relics],
+  ]) {
+    validate(
+      levels &&
+        Object.keys(table).every(
+          (id) => integer(levels[id]) && levels[id] <= (table[id].max ?? Infinity),
+        ),
+    );
+  }
+  for (const [key, kind] of Object.entries(entityKinds)) {
+    validate(
+      Array.isArray(d[key]) && d[key].every((o) => o.kind === kind && finite(o.x) && finite(o.y)),
+    );
+    pools[kind] ??= [];
+  }
+  for (const e of d.enemies)
+    validate(
+      e.x >= 0 &&
+        e.x < W &&
+        e.y >= 0 &&
+        e.y < H &&
+        integer(e.type) &&
+        types[e.type]?.[0] === e.id &&
+        finite(e.hp),
+    );
+  for (const b of d.shots) {
+    validate(Array.isArray(b.ids));
+    b.ids = new Set(b.ids);
+  }
+  for (const [phase, list, table] of [
+    ["draft", d.cards, catalog],
+    ["relic", d.reward, relics],
+  ]) {
+    validate(
+      Array.isArray(list) &&
+        list.length === (phase === d.state ? 3 : 0) &&
+        new Set(list).size === list.length &&
+        list.every((id) => Object.hasOwn(table, id)),
+    );
+  }
+  const r = new Run(d.hero, d.charm, d.mode);
+  for (const k of Object.keys(r)) {
+    if (["grid", "rules", "effects"].includes(k)) continue;
+    validate(Object.hasOwn(d, k));
+    if (typeof r[k] === "number") validate(finite(d[k]));
+    r[k] = d[k];
+  }
+  r.queenSlain = !!d.queenSlain;
+  r.t = r.tick * STEP;
+  r.grid.rebuild(r.enemies);
+  return r;
+}
+function readSlot() {
+  checkpointStatus = "";
+  try {
+    const raw = localStorage.getItem(slotKey);
+    if (!raw) return null;
+    try {
+      return decodeRun(raw);
+    } catch {
+      checkpointStatus = "存档损坏，无法继续";
+      return null;
+    }
+  } catch {
+    checkpointStatus = "浏览器未开放存储";
+    return null;
+  }
+}
+function writeSlot() {
+  if (!run || run.settled) return false;
+  const phase = run.state === "stats" ? prevScreen : run.state;
+  if (!playable.includes(phase) && phase !== "pause") return false;
+  nextCheckpoint = run.tick + 300;
+  try {
+    localStorage.setItem(slotKey, encodeRun(run, phase === "pause" ? "play" : phase));
+    checkpointStatus = "";
+    return true;
+  } catch {
+    checkpointStatus = "存档失败，请检查浏览器存储空间";
+    return false;
+  }
+}
+function clearSlot() {
+  try {
+    localStorage.removeItem(slotKey);
+  } catch {
+    checkpointStatus = "无法清除存档";
+  }
+}
+function refreshContinue() {
+  const slot = readSlot();
+  const b = $("continue");
+  b.disabled = !slot;
+  $("menu").classList.toggle("saved", !!slot);
+  b.innerHTML = icon(slot ? heroes[slot.hero].icon : "echo") + "<strong>继续游戏</strong><span></span>";
+  b.lastElementChild.textContent = slot
+    ? slot.rules.name + " · 等级 " + slot.level + " · " + fmt(slot.t)
+    : checkpointStatus || "暂无存档";
+}
+function saveAndExit() {
+  if (writeSlot()) home();
+  else {
+    let p = modal.querySelector(".saveError");
+    if (!p) {
+      p = document.createElement("p");
+      p.className = "saveError";
+      modal.firstElementChild.append(p);
+    }
+    p.textContent = checkpointStatus + "。当前冒险仍可继续。";
+  }
+}
+function askReplace() {
+  panel(
+    "replace",
+    "开启新游戏？",
+    "<p>新游戏将覆盖上次未完成的冒险。<br>已结算的金币、角色和成就都会保留。</p><div class='row'>" +
+      button("返回", "cancel") +
+      button("覆盖并出发", "replace", "primary") +
+      "</div>",
+    "cancel",
+    true,
+  );
+}
+</script>
+    <script>"use strict";
+// Journal, HUD selection and three-card offers share one set of level comparisons.
+let journalRun = null,
+  journalIds = [],
+  journalIndex = 0;
+const piece = (id) => catalog[id] || relics[id];
+const rank = (r, id) => (relics[id] ? r.relics[id] : r.l[id]);
+const grade = (id) => (relics[id] ? "星辉遗物" : quality[catalog[id].q] + " · " + catalog[id].group);
+const hue = (id) => (relics[id] ? "#ffcf65" : colors[catalog[id].q]);
+function withRank(r, id, n) {
+  const copy = Object.create(r),
+    field = relics[id] ? "relics" : "l";
+  copy[field] = { ...r[field], [id]: n };
+  return copy;
+}
+function measures(r, id) {
+  const n = rank(r, id),
+    l = r.l;
+  const dmg = (x) => Math.ceil(x * r.power);
+  const time = (x) => +(Math.ceil(x / r.rate / STEP - 1e-9) * STEP).toFixed(2) + " 秒";
+  const radius = (x) => Math.round(x * r.size);
+  switch (id) {
+    case "spore":
+      return {
+        单枚伤害: dmg(r.sporeBase),
+        每轮数量: r.sporeCount + " 枚",
+        发射间隔: time(r.sporePeriod),
+      };
+    case "meteor":
+    case "fire":
+      return {
+        每颗伤害: dmg(20 + 15 * l.fire),
+        每轮数量: 1 + l.meteor * 2 + " 颗",
+        爆炸半径: radius(94 + l.meteor * 55),
+      };
+    case "storm":
+    case "bolt":
+      return { 每跳伤害: dmg(19 + 6 * l.bolt), 最多目标: 2 + l.bolt + 10 * l.storm, 触发间隔: time(2) };
+    case "freeze":
+    case "ice":
+      return {
+        光环伤害: dmg(9 + l.ice * 6),
+        光环半径: radius(128 + 20 * l.ice),
+        控制: l.freeze ? "冻结" : "减速 55%",
+      };
+    case "wheel":
+    case "leaf":
+      return {
+        叶片数量: r.leaves,
+        命中伤害: dmg(24 + l.leaf * 6),
+        环绕半径: radius(86 * (1 + 0.5 * l.wheel)),
+      };
+    case "plague":
+    case "gas":
+      return { 每跳伤害: dmg(6 + 6 * l.gas), 毒雾半径: radius(74), 伤害间隔: "0.4 秒" };
+    case "army":
+    case "ally":
+      return { 伙伴数量: r.allies, 单枚伤害: dmg(18), 发射间隔: time(0.81) };
+    case "thorn":
+      return { 攻击目标: n, 地刺伤害: dmg(34 + 5 * n), 触发间隔: time(1.6) };
+    case "bomb":
+      return { 爆炸伤害: dmg(r.sporeBase * 0.25 * n), 爆炸半径: radius(56) };
+    case "crystal":
+      return { 闪电目标: n, 每跳伤害: dmg(16) };
+    case "cold":
+      return { 减速幅度: pct(0.12 * n), 持续时间: "1 秒" };
+    case "boots":
+      return { 移动速度: Math.round(r.speed), 移速加成: pct(0.15 * n) };
+    case "seed":
+      return { 每次回复: 2 * n, 击败要求: "15 个" };
+    case "vital":
+    case "life":
+      return { 生命上限: r.maxHP, 获得时回复: id === "vital" ? 10 : 20 };
+    case "power":
+    case "force":
+      return { 伤害倍率: pct(r.power), 孢子伤害: dmg(r.sporeBase) };
+    case "rapid":
+    case "quick":
+      return { 攻击速度: pct(r.rate), 发射间隔: time(r.sporePeriod) };
+    case "crit":
+      return { 暴击率: pct(r.crit), 暴击伤害: pct(r.critDamage) };
+    case "range":
+      return { 拾取半径: r.pickupRadius, 经验倍率: pct(r.xpRate) };
+    case "regen":
+      return { 每秒回复: r.regen.toFixed(1) };
+    case "armor":
+      return { 伤害减免: pct(r.reduction) };
+    case "luck":
+      return { 普通怪掉宝: pct(r.dropChance) };
+    case "haste":
+      return { 冲刺冷却: r.dashCD + " 秒" };
+    case "pierce":
+      return { 穿透目标: n + " 个" };
+    case "size":
+      return { 范围倍率: pct(r.size) };
+    case "split":
+      return { 分裂数量: "3 枚", 每枚伤害: dmg(r.sporeBase * 0.55) };
+    case "multi":
+      return { 每轮数量: r.sporeCount + " 枚", 单枚伤害: dmg(r.sporeBase) };
+    case "echo":
+      return { 再施放概率: pct(n * 0.3) };
+    case "guard":
+      return { 重置间隔: (n === 1 ? 20 : 12) + " 秒", 每次抵挡: "1 次" };
+    case "rage":
+      return { 加成倍率: "×2", 触发条件: "生命 < 50%" };
+    case "revive":
+      return { 剩余复活: r.usedLife ? 0 : 1, 复活后无敌: "4 秒" };
+    case "comet":
+      return { 冲击伤害: dmg(n * 90), 冲击半径: radius(215) };
+    case "fang":
+      return { 暴击伤害: pct(r.critDamage), 孢子暴击: dmg(r.sporeBase * r.critDamage) };
+    case "nectar":
+      return { 生命上限: r.maxHP, 每秒回复: r.regen.toFixed(1) };
+    case "starfire":
+      return { 每轮数量: r.sporeCount + " 枚", 伤害倍率: pct(r.power) };
+    case "shock":
+      return { 每跳伤害: dmg(45 * n), 最多目标: 8 };
+    case "sun":
+      return { 伤害倍率: pct(r.power), 额外刷新: n + " 次" };
+  }
+}
+function levelText(id, n) {
+  if (relics[id]) return n + " 层";
+  const max = catalog[id].max;
+  return "Lv." + n + (Number.isFinite(max) ? " / " + max : "");
+}
+function nextEffect(r, id) {
+  const n = rank(r, id);
+  if (n >= piece(id).max) return "已满级";
+  const now = measures(r, id),
+    next = measures(withRank(r, id, n + 1), id);
+  const key = Object.keys(next).find((k) => now[k] !== next[k]) || Object.keys(next)[0];
+  return key + "　" + (n ? now[key] + " → " : "") + next[key];
+}
+function route(r, id) {
+  const recipe = recipes.find(([e, , a, b]) => [a, b, e].includes(id));
+  if (!recipe) return "";
+  const [e, name, a, b] = recipe;
+  const status = r.l[e] ? "已进化" : r.l[a] && r.l[b] ? "进化就绪" : "进化路线";
+  const part = (k) =>
+    '<span class="' +
+    (r.l[k] ? "collected" : "") +
+    '">' +
+    icon(catalog[k].icon) +
+    catalog[k].name +
+    "</span>";
+  return `<div class="route"><b>${status}</b><div>${part(a)} ＋ ${part(b)} <em>→</em> ${name}</div></div>`;
+}
+function choiceCard(r, id, i) {
+  const c = piece(id),
+    lv = rank(r, id),
+    relic = !!relics[id];
+  const pair = recipes.find(([e]) => e === id);
+  const name = pair
+    ? "进化解锁"
+    : lv
+      ? relic
+        ? "叠加至 " + (lv + 1) + " 层"
+        : "升至 Lv." + (lv + 1)
+      : "新获得";
+  return `<button data-action="${relic ? "relic" : "take"}${i}" class="card offer" style="--q:${hue(id)}"><kbd>${i + 1}</kbd>
+ <small>${grade(id)}</small><div class="aura">${icon(c.icon)}</div>
+ <strong>${c.name}</strong><p>${c.desc}</p>
+ <div class="gain">${pair ? catalog[pair[2]].name + " ＋ " + catalog[pair[3]].name : nextEffect(r, id)}</div>
+ <b>${name}</b></button>`;
+}
+function itemDetails(r, id, book) {
+  const c = piece(id),
+    n = rank(r, id),
+    ref = book ? withRank(r, id, 1) : r;
+  const pair = recipes.find(([key]) => key === id);
+  if (pair && book) {
+    ref.l[pair[2]] = 1;
+    ref.l[pair[3]] = 1;
+  }
+  const rows = Object.entries(measures(ref, id));
+  const source = pair ? pair[2] : id;
+  const amount = r.damageLog[source] || 0;
+  const hasDamage = amount > 0 && !book;
+  const routeText = route(book ? r : ref, id);
+  const progress = book ? "基础效果" : levelText(id, n);
+  const sub = book
+    ? "按基础属性预览"
+    : hasDamage
+      ? (pair ? "含原技能" : "累计伤害") + " " + scoreText(amount) + " · " + pct(amount / r.totalDamage)
+      : "本局生效";
+  return `<div class="showpiece" style="--q:${hue(id)}">
+ <div class="folioTop"><div class="aura">${icon(c.icon)}</div><div><small>${grade(id)}</small><h3>${c.name}</h3><b>${progress}</b></div></div>
+ <p class="description">${c.desc}</p>
+ <div class="figures">${rows.map(([label, val]) => "<div><small>" + label + "</small><strong>" + val + "</strong></div>").join("")}</div>
+ <div class="advance"><span>${n >= c.max ? (book ? "" : "已满级") : relics[id] ? "下层" : "下级"}</span> ${n >= c.max ? sub : nextEffect(ref, id)}</div>
+ ${routeText || '<div class="footnote">' + (relics[id] ? icon("crystal") + " 星辉祭坛　·　可重复叠加" : icon("book") + " " + c.group + "　·　" + sub) + "</div>"}
+ </div>`;
+}
+function inventory(r, ids, initial) {
+  journalRun = r;
+  journalIds = ids;
+  journalIndex = Math.max(0, ids.indexOf(initial));
+  const book = !r;
+  if (book) journalRun = new Run(0, 0);
+  const list = ids
+    .map((id, i) => {
+      const item = piece(id),
+        n = rank(journalRun, id);
+      const tag = book ? grade(id) : relics[id] ? n + " 层" : item.group === "进化" ? "进化" : "Lv." + n;
+      return `<button class="folioItem ${journalIndex === i ? "active" : ""}" data-item="${i}" style="--q:${hue(id)}">${icon(item.icon)}<span>${item.name}</span><small>${tag}</small></button>`;
+    })
+    .join("");
+  return `<div class="folio"><div class="folioList">${list}</div><div id="inspect">${itemDetails(journalRun, ids[journalIndex], book)}</div></div>`;
+}
+function selectEntry(n, scroll = false) {
+  if (!$("inspect")) return;
+  journalIndex = (n + journalIds.length) % journalIds.length;
+  const list = modal.querySelector(".folioList");
+  const target = list.children[journalIndex];
+  list.querySelector(".active")?.classList.remove("active");
+  target.classList.add("active");
+  if (scroll) target.scrollIntoView({ block: "nearest" });
+  $("inspect").innerHTML = itemDetails(journalRun, journalIds[journalIndex], screen === "book");
+}
+function equipment(r, initial) {
+  const held = Object.keys(catalog).filter((id) => r.l[id]);
+  return inventory(
+    r,
+    [
+      ...held.filter((id) => ["技能", "进化"].includes(catalog[id].group)),
+      ...Object.keys(relics).filter((id) => r.relics[id]),
+      ...held.filter((id) => !["技能", "进化"].includes(catalog[id].group)),
+    ],
+    initial,
+  );
+}
+function showBook(n = 0) {
+  page = (n + 6) % 6;
+  const ids =
+    [skills, items.slice(0, 8), items.slice(8), specials, recipes][page]?.map((a) => a[0]) ||
+    Object.keys(relics);
+  panel(
+    "book",
+    "道具图鉴",
+    '<div class="row tabs">' +
+      ["攻击技能", "被动道具 Ⅰ", "被动道具 Ⅱ", "特殊强化", "隐藏进化", "星辉遗物"]
+        .map((s, i) => button(s, "page" + i, i === page ? "selected" : ""))
+        .join("") +
+      "</div>" +
+      inventory(null, ids) +
+      '<p class="help">↑ ↓ 查看详情　·　← → 切换分类　·　Esc 返回</p>',
+    "home",
+  );
+}
+function rewardPanel(relic) {
+  writeSlot();
+  const ids = relic ? run.reward : run.cards;
+  panel(
+    relic ? "relic" : "draft",
+    relic ? "星辉祭坛" : "升级！选择一项强化",
+    "<p>" +
+      (relic ? "选择一件遗物，效果持续到本局结束。" : "等级 " + run.level + "　·　战斗已暂停") +
+      '</p><div class="cards">' +
+      ids.map((id, i) => choiceCard(run, id, i)).join("") +
+      '</div><div class="row">' +
+      (relic ? "" : button("刷新选项　R　(" + run.rolls + " 次)", "reroll", "", !run.rolls)) +
+      button("保存并退出", "saveExit") +
+      '</div><p class="help">按 1 / 2 / 3 选择　·　Tab 查看人物面板</p>',
+  );
+}
+</script>
+    <script>"use strict";
 const modeIds = Object.keys(modes);
 let selection = "normal",
   detail = 0,
@@ -2815,18 +3748,7 @@ function modePanel(id = save.mode) {
   );
 }
 function relicPanel() {
-  panel(
-    "relic",
-    "星辉祭坛",
-    '<p>星光已凝聚。选择一件遗物，效果持续到本局结束。</p><div class="cards">' +
-      run.reward
-        .map((id, i) => {
-          const item = relics[id];
-          return `<button class="card" data-action="relic${i}" style="--q:#ffda60"><kbd>${i + 1}</kbd><small>星辉遗物</small>${icon(item.icon)}<strong>${item.name}</strong><p>${item.desc}</p><b>${run.relics[id] ? "叠加至 " + (run.relics[id] + 1) + " 层" : "首次获得"}</b></button>`;
-        })
-        .join("") +
-      '</div><p class="help">按 1 / 2 / 3 选择　·　Tab 查看人物面板</p>',
-  );
+  rewardPanel(true);
 }
 function statGroup(title, iconId, rows) {
   return (
@@ -2868,35 +3790,6 @@ function overview(r) {
     ["剩余刷新", r.rolls + " 次"],
   ])}</div><p class="help">攻击力为单枚普通孢子的非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
 }
-function equipment(r) {
-  const entries = Object.values(catalog).filter((c) => r.l[c.id] > 0);
-  const treasures = Object.entries(relics).filter(([id]) => r.relics[id]);
-  return (
-    '<div class="kit"><h3>技能与道具　' +
-    entries.length +
-    '</h3><div class="tags">' +
-    entries
-      .map(
-        (c) =>
-          `<span title="${c.desc}" style="--q:${colors[c.q]}">${icon(c.icon)}${c.name} ×${r.l[c.id]}${c.id === "revive" && r.usedLife ? "（已用）" : ""}</span>`,
-      )
-      .join("") +
-    "</div><h3>星辉遗物　" +
-    r.shrines +
-    "</h3>" +
-    (treasures.length
-      ? '<div class="tags">' +
-        treasures
-          .map(
-            ([id, c]) =>
-              `<span title="${c.desc}" style="--q:#ffda60">${icon(c.icon)}${c.name} ×${r.relics[id]}</span>`,
-          )
-          .join("") +
-        "</div>"
-      : "<p>第 45 秒出现首座祭坛，在金圈内累计停留 3 秒即可获得遗物。</p>") +
-    '</div><p class="help">鼠标悬停图标查看效果</p>'
-  );
-}
 function damageReport(r) {
   const list = Object.entries(r.damageLog).sort((a, b) => b[1] - a[1]);
   return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.t ? r.totalDamage / r.t : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
@@ -2909,9 +3802,10 @@ function damageReport(r) {
      .join("") || "<p>造成伤害后，这里会显示每项技能的贡献。</p>"
  }</div><p class="help">仅统计敌人实际损失的生命，进化伤害计入原技能。</p>`;
 }
-function stats(n = 0) {
+function stats(n = 0, initial) {
   if (screen !== "stats") {
     prevScreen = screen;
+    if (screen === "play") writeSlot();
     if (screen === "modes") preview = new Run(save.hero, save.charm, selection);
     else if (screen !== "result") run.state = "stats";
     keys.clear();
@@ -2919,15 +3813,16 @@ function stats(n = 0) {
   const r = prevScreen === "modes" ? preview : run,
     hero = heroes[r.hero];
   detail = (n + 3) % 3;
-  const content = [overview, equipment, damageReport][detail](r);
+  const content = [overview, equipment, damageReport][detail](r, initial);
   panel(
     "stats",
     "人物面板",
     `<div class="identity">${icon(hero.icon)}<strong>${hero.name}</strong>等级 ${r.level}　·　${modeLabel(r)}　·　经验 ${Math.floor(r.xp)} / ${r.need}</div>
  <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
- ${content}<p class="help">← → 切换分页　·　Tab / Esc 返回</p>`,
+ ${content}<p class="help">${detail === 1 ? "↑ ↓ 查看详情　·　" : ""}← → 切换分页　·　Tab / Esc 返回</p>`,
     "back",
   );
+  if (detail === 1 && initial) selectEntry(journalIndex, true);
 }
 function back() {
   if (prevScreen === "modes") {
@@ -2949,6 +3844,7 @@ function finish() {
   const r = run;
   if (r.settled) return;
   r.settled = true;
+  clearSlot();
   keys.clear();
   const won = r.state === "win";
   const record = (save.records[r.mode] ??= { best: 0, kills: 0, wins: 0, round: 0 });
@@ -3100,6 +3996,7 @@ let run = null,
 const modal = $("overlay");
 document.querySelectorAll("[data-icon]").forEach((e) => (e.innerHTML = icon(e.dataset.icon)));
 function updateMenu() {
+  refreshContinue();
   $("money").textContent = save.money;
   $("badges").innerHTML =
     icon("cup") + "成就 " + save.badges.length + "/" + badges.length + " <kbd>A</kbd>";
@@ -3128,7 +4025,7 @@ function home() {
   $("hud").hidden = true;
   updateMenu();
 }
-function start() {
+function start(restored = null) {
   initAudio();
   keys.clear();
   hideModal();
@@ -3136,12 +4033,21 @@ function start() {
   $("tools").hidden = true;
   $("hud").hidden = false;
   screen = "play";
-  run = new Run(save.hero, save.charm, save.mode);
-  $("profile").firstElementChild.innerHTML = icon(heroes[save.hero].icon);
+  run = restored ?? new Run(save.hero, save.charm, save.mode);
+  acc = 0;
+  $("profile").firstElementChild.innerHTML = icon(heroes[run.hero].icon);
   lastRev = lastUI = -1;
   sound("select");
   drawHUD();
   render(run);
+  if (restored) {
+    if (run.state === "draft") draftPanel();
+    else if (run.state === "relic") relicPanel();
+    else pause();
+  } else if (!writeSlot()) {
+    clearSlot();
+    run.message(checkpointStatus);
+  }
 }
 function panel(name, title, body, close = "", small = false) {
   screen = name;
@@ -3204,67 +4110,33 @@ function drawHUD() {
   $("tips").innerHTML = "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>Esc</kbd> 暂停";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
-    const slots = Object.values(catalog).filter((c) => r.l[c.id]);
+    const slots = [
+      ...Object.keys(catalog).filter((id) => r.l[id]),
+      ...Object.keys(relics).filter((id) => r.relics[id]),
+    ];
     $("belt").innerHTML =
       slots
         .slice(0, 19)
         .map(
-          (c) =>
-            '<div class="slot" style="--q:' +
-            colors[c.q] +
+          (id) =>
+            '<button class="slot" data-id="' +
+            id +
+            '" aria-label="' +
+            piece(id).name +
+            '" style="--q:' +
+            hue(id) +
             '">' +
-            icon(c.icon) +
+            icon(piece(id).icon) +
             "<span>" +
-            r.l[c.id] +
-            "</span></div>",
+            rank(r, id) +
+            "</span></button>",
         )
-        .join("") + (slots.length > 19 ? " +" + (slots.length - 19) : "");
+        .join("") +
+      (slots.length > 19 ? '<button class="moreGear">+' + (slots.length - 19) + "</button>" : "");
   }
 }
 function draftPanel() {
-  const r = run;
-  panel(
-    "draft",
-    "升级！选择一项强化",
-    "<p>等级 " +
-      r.level +
-      '　·　战斗已暂停</p><div class="cards">' +
-      r.cards
-        .map((id, i) => {
-          const c = catalog[id],
-            lv = r.l[id];
-          const pair = recipes.find((a) => a[0] === id);
-          return (
-            '<button class="card" data-action="take' +
-            i +
-            '" style="--q:' +
-            colors[c.q] +
-            '"><kbd>' +
-            (i + 1) +
-            "</kbd><small>" +
-            quality[c.q] +
-            " · " +
-            c.group +
-            "</small>" +
-            icon(c.icon) +
-            "<strong>" +
-            c.name +
-            "</strong><p>" +
-            c.desc +
-            "</p><b>" +
-            (pair
-              ? catalog[pair[2]].name + " + " + catalog[pair[3]].name
-              : lv
-                ? "等级 " + lv + " → " + (lv + 1)
-                : "新获得") +
-            "</b></button>"
-          );
-        })
-        .join("") +
-      '</div><div class="row">' +
-      button("刷新选项　R　(" + r.rolls + " 次)", "reroll", "", !r.rolls) +
-      '</div><p class="help">按 1 / 2 / 3 选择　·　按 Tab 查看已有道具</p>',
-  );
+  rewardPanel(false);
 }
 function showHeroes() {
   panel(
@@ -3339,71 +4211,11 @@ function unlock(type, i) {
   showHeroes();
   if (keyboard >= 0) focusChoice(keyboard);
 }
-function showBook(n = 0) {
-  page = (n + 6) % 6;
-  const group = [
-    skills,
-    items.slice(0, 8),
-    items.slice(8),
-    specials,
-    recipes,
-    Object.keys(relics).map((id) => [id]),
-  ][page];
-  panel(
-    "book",
-    "道具图鉴",
-    '<div class="row tabs">' +
-      ["攻击技能", "被动道具 Ⅰ", "被动道具 Ⅱ", "特殊强化", "隐藏进化", "星辉遗物"]
-        .map((s, i) => button(s, "page" + i, i === page ? "selected" : ""))
-        .join("") +
-      '</div><div class="entries">' +
-      group
-        .map((row) => {
-          if (page === 5) {
-            const item = relics[row[0]];
-            return (
-              '<div class="entry" style="--q:#ffda60">' +
-              icon(item.icon) +
-              "<div><strong>" +
-              item.name +
-              "</strong><p>" +
-              item.desc +
-              "</p></div></div>"
-            );
-          }
-          const c = catalog[row[0]];
-          return (
-            '<div class="entry" style="--q:' +
-            colors[c.q] +
-            '">' +
-            icon(c.icon) +
-            "<div><strong>" +
-            c.name +
-            " · " +
-            (page === 4 ? "进化" : quality[c.q]) +
-            "</strong><p>" +
-            (page === 4
-              ? catalog[row[2]].name + " + " + catalog[row[3]].name + "<br>"
-              : "最高 " + c.max + " 级　") +
-            c.desc +
-            "</p></div></div>"
-          );
-        })
-        .join("") +
-      '</div><p class="help">' +
-      (page === 5
-        ? "星辉祭坛在第 45 秒首次出现，遗物可以叠加。"
-        : "两项能力各获得 1 级即可在下次升级时进化。") +
-      '　← / → 翻页</p><div class="row">' +
-      button("返回主菜单", "home") +
-      "</div>",
-    "home",
-  );
-}
 function pause() {
   if (screen !== "play") return;
   keys.clear();
   run.state = "pause";
+  writeSlot();
   panel(
     "pause",
     "冒险暂停",
@@ -3421,7 +4233,8 @@ function pause() {
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
-      button("结束本局", "end") +
+      button("保存并退出", "saveExit") +
+      button("结束并结算", "end") +
       "</div>",
     "resume",
     true,
@@ -3437,7 +4250,10 @@ function action(id) {
   if (id === "modes") return modePanel();
   if (id === "preview") return stats();
   if (id === "report") return stats(2);
-  if (id === "launch") {
+  if (id === "saveExit") return saveAndExit();
+  if (id === "cancel") return modePanel(selection);
+  if (id === "launch" && readSlot()) return askReplace();
+  if (id === "launch" || id === "replace") {
     save.mode = selection;
     storeSave();
     return start();
@@ -3447,7 +4263,10 @@ function action(id) {
     else run.take(+id.at(-1));
     drawHUD();
     if (run.state === "draft") draftPanel();
-    else resume();
+    else {
+      resume();
+      writeSlot();
+    }
     return;
   }
   if (id.startsWith("page")) return showBook(+id.at(-1));
@@ -3491,6 +4310,11 @@ async function full() {
   } catch {}
 }
 $("badges").onclick = badgePanel;
+$("continue").onclick = () => {
+  const slot = readSlot();
+  if (slot) start(slot);
+  else refreshContinue();
+};
 $("start").onclick = () => modePanel();
 $("profile").onclick = () => stats();
 $("heroes").onclick = showHeroes;
@@ -3498,7 +4322,16 @@ $("book").onclick = () => showBook();
 $("sound").onclick = mute;
 $("full").onclick = full;
 $("pause").onclick = pause;
+$("belt").onclick = (e) => {
+  if (screen === "play") stats(1, e.target.closest("button")?.dataset.id);
+};
+modal.onpointermove = (e) => {
+  const item = e.target.closest("[data-item]");
+  if (item && Number(item.dataset.item) !== journalIndex) selectEntry(+item.dataset.item);
+};
 modal.onclick = (e) => {
+  const item = e.target.closest("[data-item]");
+  if (item) return selectEntry(+item.dataset.item);
   const b = e.target.closest("[data-action]");
   if (b && !b.disabled) action(b.dataset.action);
 };
@@ -3524,7 +4357,8 @@ document.addEventListener("keydown", (e) => {
   if (k === "KeyM") return mute();
   if (k === "KeyF") return full();
   if (k === "Escape") {
-    if (screen === "play") pause();
+    if (screen === "replace") modePanel(selection);
+    else if (screen === "play") pause();
     else if (screen === "pause") resume();
     else if (screen === "stats") back();
     else if (["heroes", "book", "result", "modes", "badges"].includes(screen)) home();
@@ -3536,6 +4370,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (screen === "play") {
+    if (k === "KeyI") return stats(1);
     if (k === "Space") run.wantDash = true;
     else keys.add(k);
     return;
@@ -3554,6 +4389,8 @@ document.addEventListener("keydown", (e) => {
     if (k === "Enter" || k === "NumpadEnter") return action("launch");
   }
   if (screen === "stats" && (k === "Enter" || k === "NumpadEnter")) return back();
+  if ($("inspect") && ["ArrowUp", "ArrowDown", "KeyW", "KeyS"].includes(k))
+    return selectEntry(journalIndex + (k === "ArrowUp" || k === "KeyW" ? -1 : 1), true);
   if (screen === "stats" && k.startsWith("Arrow"))
     return stats(detail + (["ArrowUp", "ArrowLeft"].includes(k) ? -1 : 1));
   if (screen === "draft" || screen === "relic") {
@@ -3566,6 +4403,7 @@ document.addEventListener("keydown", (e) => {
       return;
     }
   }
+  if (screen === "book" && k === "Enter") return home();
   if (screen === "book" && ["ArrowLeft", "ArrowRight"].includes(k)) {
     showBook(page + (k === "ArrowLeft" ? -1 : 1));
     return;
@@ -3575,12 +4413,19 @@ document.addEventListener("keydown", (e) => {
   if (k === "Enter" || k === "NumpadEnter") controls()[Math.max(0, cursor)]?.click();
 });
 document.addEventListener("keyup", (e) => keys.delete(e.code));
+window.addEventListener("pagehide", writeSlot);
+window.addEventListener("storage", (e) => {
+  if (screen === "home" && e.key === slotKey) refreshContinue();
+});
 window.addEventListener("blur", () => {
   keys.clear();
   if (screen === "play") pause();
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && screen === "play") pause();
+  if (document.hidden) {
+    if (screen === "play") pause();
+    else writeSlot();
+  }
 });
 let last = performance.now(),
   acc = 0;
@@ -3593,6 +4438,7 @@ function frame(now) {
       run.step();
       acc -= STEP;
     }
+    if (run.state === "play" && run.tick >= nextCheckpoint) writeSlot();
     render(run);
     if (run.tick - lastUI >= 5 || run.state !== "play") {
       drawHUD();

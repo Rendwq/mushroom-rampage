@@ -2,7 +2,7 @@
 const fs = require("node:fs"),
   vm = require("node:vm"),
   assert = require("node:assert/strict");
-const source = ["data.js", "game.js", "checkpoint.js"]
+const source = ["data.js", "game.js", "checkpoint.js", "panels.js", "journal.js"]
   .map((file) => fs.readFileSync(__dirname + "/" + file, "utf8"))
   .join("\n");
 vm.runInNewContext(source + "\n" + tests.toString() + "\n" + simulate.toString() + "\ntests()", {
@@ -142,6 +142,16 @@ function tests() {
   assert.equal(endless.round, 2);
   assert.ok(endless.enemies.some((e) => e.type === 8));
   assert.equal(endless.damageLog.spore, tree.max);
+  const sheet = new Run(2, 2);
+  for (const id of [...Object.keys(catalog), ...Object.keys(relics)]) {
+    const upgraded = withRank(sheet, id, 1);
+    const values = Object.values(measures(upgraded, id));
+    assert.ok(values.length > 0 && values.every((x) => x != null && !/NaN|undefined/.test(String(x))));
+    assert.ok(!/NaN|undefined/.test(nextEffect(upgraded, id)));
+  }
+  assert.equal(measures(sheet, "spore")["单枚伤害"], 26);
+  assert.equal(measures(withRank(sheet, "fang", 2), "fang")["暴击伤害"], "300%");
+  assert.equal(sheet.relics.fang, 0);
   const held = new Run(1, 2, "endless");
   held.shoot(held, 0, 200, 5, "normal", 7, 42);
   held.queenSlain = true;

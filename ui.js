@@ -197,69 +197,33 @@ function drawHUD() {
   $("tips").innerHTML = "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>Esc</kbd> 暂停";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
-    const slots = Object.values(catalog).filter((c) => r.l[c.id]);
+    const slots = [
+      ...Object.keys(catalog).filter((id) => r.l[id]),
+      ...Object.keys(relics).filter((id) => r.relics[id]),
+    ];
     $("belt").innerHTML =
       slots
         .slice(0, 19)
         .map(
-          (c) =>
-            '<div class="slot" style="--q:' +
-            colors[c.q] +
+          (id) =>
+            '<button class="slot" data-id="' +
+            id +
+            '" aria-label="' +
+            piece(id).name +
+            '" style="--q:' +
+            hue(id) +
             '">' +
-            icon(c.icon) +
+            icon(piece(id).icon) +
             "<span>" +
-            r.l[c.id] +
-            "</span></div>",
+            rank(r, id) +
+            "</span></button>",
         )
-        .join("") + (slots.length > 19 ? " +" + (slots.length - 19) : "");
+        .join("") +
+      (slots.length > 19 ? '<button class="moreGear">+' + (slots.length - 19) + "</button>" : "");
   }
 }
 function draftPanel() {
-  writeSlot();
-  const r = run;
-  panel(
-    "draft",
-    "升级！选择一项强化",
-    "<p>等级 " +
-      r.level +
-      '　·　战斗已暂停</p><div class="cards">' +
-      r.cards
-        .map((id, i) => {
-          const c = catalog[id],
-            lv = r.l[id];
-          const pair = recipes.find((a) => a[0] === id);
-          return (
-            '<button class="card" data-action="take' +
-            i +
-            '" style="--q:' +
-            colors[c.q] +
-            '"><kbd>' +
-            (i + 1) +
-            "</kbd><small>" +
-            quality[c.q] +
-            " · " +
-            c.group +
-            "</small>" +
-            icon(c.icon) +
-            "<strong>" +
-            c.name +
-            "</strong><p>" +
-            c.desc +
-            "</p><b>" +
-            (pair
-              ? catalog[pair[2]].name + " + " + catalog[pair[3]].name
-              : lv
-                ? "等级 " + lv + " → " + (lv + 1)
-                : "新获得") +
-            "</b></button>"
-          );
-        })
-        .join("") +
-      '</div><div class="row">' +
-      button("刷新选项　R　(" + r.rolls + " 次)", "reroll", "", !r.rolls) +
-      button("保存并退出", "saveExit") +
-      '</div><p class="help">按 1 / 2 / 3 选择　·　按 Tab 查看已有道具</p>',
-  );
+  rewardPanel(false);
 }
 function showHeroes() {
   panel(
@@ -333,67 +297,6 @@ function unlock(type, i) {
   updateMenu();
   showHeroes();
   if (keyboard >= 0) focusChoice(keyboard);
-}
-function showBook(n = 0) {
-  page = (n + 6) % 6;
-  const group = [
-    skills,
-    items.slice(0, 8),
-    items.slice(8),
-    specials,
-    recipes,
-    Object.keys(relics).map((id) => [id]),
-  ][page];
-  panel(
-    "book",
-    "道具图鉴",
-    '<div class="row tabs">' +
-      ["攻击技能", "被动道具 Ⅰ", "被动道具 Ⅱ", "特殊强化", "隐藏进化", "星辉遗物"]
-        .map((s, i) => button(s, "page" + i, i === page ? "selected" : ""))
-        .join("") +
-      '</div><div class="entries">' +
-      group
-        .map((row) => {
-          if (page === 5) {
-            const item = relics[row[0]];
-            return (
-              '<div class="entry" style="--q:#ffda60">' +
-              icon(item.icon) +
-              "<div><strong>" +
-              item.name +
-              "</strong><p>" +
-              item.desc +
-              "</p></div></div>"
-            );
-          }
-          const c = catalog[row[0]];
-          return (
-            '<div class="entry" style="--q:' +
-            colors[c.q] +
-            '">' +
-            icon(c.icon) +
-            "<div><strong>" +
-            c.name +
-            " · " +
-            (page === 4 ? "进化" : quality[c.q]) +
-            "</strong><p>" +
-            (page === 4
-              ? catalog[row[2]].name + " + " + catalog[row[3]].name + "<br>"
-              : "最高 " + c.max + " 级　") +
-            c.desc +
-            "</p></div></div>"
-          );
-        })
-        .join("") +
-      '</div><p class="help">' +
-      (page === 5
-        ? "星辉祭坛在第 45 秒首次出现，遗物可以叠加。"
-        : "两项能力各获得 1 级即可在下次升级时进化。") +
-      '　← / → 翻页</p><div class="row">' +
-      button("返回主菜单", "home") +
-      "</div>",
-    "home",
-  );
 }
 function pause() {
   if (screen !== "play") return;
@@ -506,7 +409,16 @@ $("book").onclick = () => showBook();
 $("sound").onclick = mute;
 $("full").onclick = full;
 $("pause").onclick = pause;
+$("belt").onclick = (e) => {
+  if (screen === "play") stats(1, e.target.closest("button")?.dataset.id);
+};
+modal.onpointermove = (e) => {
+  const item = e.target.closest("[data-item]");
+  if (item && Number(item.dataset.item) !== journalIndex) selectEntry(+item.dataset.item);
+};
 modal.onclick = (e) => {
+  const item = e.target.closest("[data-item]");
+  if (item) return selectEntry(+item.dataset.item);
   const b = e.target.closest("[data-action]");
   if (b && !b.disabled) action(b.dataset.action);
 };
@@ -545,6 +457,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (screen === "play") {
+    if (k === "KeyI") return stats(1);
     if (k === "Space") run.wantDash = true;
     else keys.add(k);
     return;
@@ -563,6 +476,8 @@ document.addEventListener("keydown", (e) => {
     if (k === "Enter" || k === "NumpadEnter") return action("launch");
   }
   if (screen === "stats" && (k === "Enter" || k === "NumpadEnter")) return back();
+  if ($("inspect") && ["ArrowUp", "ArrowDown", "KeyW", "KeyS"].includes(k))
+    return selectEntry(journalIndex + (k === "ArrowUp" || k === "KeyW" ? -1 : 1), true);
   if (screen === "stats" && k.startsWith("Arrow"))
     return stats(detail + (["ArrowUp", "ArrowLeft"].includes(k) ? -1 : 1));
   if (screen === "draft" || screen === "relic") {
@@ -575,6 +490,7 @@ document.addEventListener("keydown", (e) => {
       return;
     }
   }
+  if (screen === "book" && k === "Enter") return home();
   if (screen === "book" && ["ArrowLeft", "ArrowRight"].includes(k)) {
     showBook(page + (k === "ArrowLeft" ? -1 : 1));
     return;

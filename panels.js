@@ -52,21 +52,7 @@ function modePanel(id = save.mode) {
   );
 }
 function relicPanel() {
-  writeSlot();
-  panel(
-    "relic",
-    "星辉祭坛",
-    '<p>星光已凝聚。选择一件遗物，效果持续到本局结束。</p><div class="cards">' +
-      run.reward
-        .map((id, i) => {
-          const item = relics[id];
-          return `<button class="card" data-action="relic${i}" style="--q:#ffda60"><kbd>${i + 1}</kbd><small>星辉遗物</small>${icon(item.icon)}<strong>${item.name}</strong><p>${item.desc}</p><b>${run.relics[id] ? "叠加至 " + (run.relics[id] + 1) + " 层" : "首次获得"}</b></button>`;
-        })
-        .join("") +
-      '</div><div class="row">' +
-      button("保存并退出", "saveExit") +
-      '</div><p class="help">按 1 / 2 / 3 选择　·　Tab 查看人物面板</p>',
-  );
+  rewardPanel(true);
 }
 function statGroup(title, iconId, rows) {
   return (
@@ -108,35 +94,6 @@ function overview(r) {
     ["剩余刷新", r.rolls + " 次"],
   ])}</div><p class="help">攻击力为单枚普通孢子的非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
 }
-function equipment(r) {
-  const entries = Object.values(catalog).filter((c) => r.l[c.id] > 0);
-  const treasures = Object.entries(relics).filter(([id]) => r.relics[id]);
-  return (
-    '<div class="kit"><h3>技能与道具　' +
-    entries.length +
-    '</h3><div class="tags">' +
-    entries
-      .map(
-        (c) =>
-          `<span title="${c.desc}" style="--q:${colors[c.q]}">${icon(c.icon)}${c.name} ×${r.l[c.id]}${c.id === "revive" && r.usedLife ? "（已用）" : ""}</span>`,
-      )
-      .join("") +
-    "</div><h3>星辉遗物　" +
-    r.shrines +
-    "</h3>" +
-    (treasures.length
-      ? '<div class="tags">' +
-        treasures
-          .map(
-            ([id, c]) =>
-              `<span title="${c.desc}" style="--q:#ffda60">${icon(c.icon)}${c.name} ×${r.relics[id]}</span>`,
-          )
-          .join("") +
-        "</div>"
-      : "<p>第 45 秒出现首座祭坛，在金圈内累计停留 3 秒即可获得遗物。</p>") +
-    '</div><p class="help">鼠标悬停图标查看效果</p>'
-  );
-}
 function damageReport(r) {
   const list = Object.entries(r.damageLog).sort((a, b) => b[1] - a[1]);
   return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.t ? r.totalDamage / r.t : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
@@ -149,7 +106,7 @@ function damageReport(r) {
      .join("") || "<p>造成伤害后，这里会显示每项技能的贡献。</p>"
  }</div><p class="help">仅统计敌人实际损失的生命，进化伤害计入原技能。</p>`;
 }
-function stats(n = 0) {
+function stats(n = 0, initial) {
   if (screen !== "stats") {
     prevScreen = screen;
     if (screen === "play") writeSlot();
@@ -160,15 +117,16 @@ function stats(n = 0) {
   const r = prevScreen === "modes" ? preview : run,
     hero = heroes[r.hero];
   detail = (n + 3) % 3;
-  const content = [overview, equipment, damageReport][detail](r);
+  const content = [overview, equipment, damageReport][detail](r, initial);
   panel(
     "stats",
     "人物面板",
     `<div class="identity">${icon(hero.icon)}<strong>${hero.name}</strong>等级 ${r.level}　·　${modeLabel(r)}　·　经验 ${Math.floor(r.xp)} / ${r.need}</div>
  <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
- ${content}<p class="help">← → 切换分页　·　Tab / Esc 返回</p>`,
+ ${content}<p class="help">${detail === 1 ? "↑ ↓ 查看详情　·　" : ""}← → 切换分页　·　Tab / Esc 返回</p>`,
     "back",
   );
+  if (detail === 1 && initial) selectEntry(journalIndex, true);
 }
 function back() {
   if (prevScreen === "modes") {
