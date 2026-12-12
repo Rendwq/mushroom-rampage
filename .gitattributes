@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.html text eol=lf
+蘑菇大暴走.html -diff

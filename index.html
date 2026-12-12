@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>蘑菇大暴走 V0.2 · 星辉之夜</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
+      <div id="home">
+        <div class="version"><i data-icon="crystal"></i>星辉之夜　V0.2</div>
+        <canvas id="lights" width="640" height="360"></canvas>
+        <section id="menu">
+          <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
+          <div class="actions">
+            <button id="start" class="primary"><i data-icon="play"></i>开始冒险</button>
+            <div class="pair">
+              <button id="heroes"><i data-icon="hero"></i>角色选择</button
+              ><button id="book"><i data-icon="book"></i>道具图鉴</button>
+            </div>
+          </div>
+        </section>
+        <div id="record"><i data-icon="cup"></i><span id="best"></span></div>
+        <div class="hint"><kbd>Enter</kbd> 开始　<kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>F</kbd> 全屏</div>
+      </div>
+      <div id="tools">
+        <button id="badges" title="冒险成就 (A)"></button>
+        <div id="purse"><i data-icon="coin"></i><span id="money"></span></div>
+        <button id="sound" title="声音 (M)" aria-label="开关声音"></button>
+        <button id="full" title="全屏 (F)" aria-label="全屏"></button>
+      </div>
+      <div id="hud" hidden>
+        <div id="xp"><div></div></div>
+        <div class="status">
+          <i data-icon="heart"></i>
+          <div id="hp">
+            <div></div>
+            <strong></strong>
+          </div>
+          <b id="level"></b>
+        </div>
+        <div id="timer"></div>
+        <button id="profile"><i data-icon="hero"></i>人物面板 <kbd>Tab</kbd></button>
+        <div id="event" hidden></div>
+        <div class="counts">
+          <i data-icon="skull"></i><b id="kills"></b><i data-icon="coin"></i><b id="gold"></b
+          ><button id="pause" title="暂停 (Esc)" aria-label="暂停"><i data-icon="pause"></i></button>
+        </div>
+        <div id="boss" hidden>
+          <span></span>
+          <div></div>
+        </div>
+        <div id="belt"></div>
+        <div id="tips"></div>
+        <div id="dash"><i data-icon="dash"></i><span></span></div>
+        <div id="toast"></div>
+      </div>
+      <div id="overlay" hidden></div>
+    </main>
+    <script src="data.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+    <script src="render.js"></script>
+    <script src="panels.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

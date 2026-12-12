@@ -1,0 +1,253 @@
+"use strict";
+const modeIds = Object.keys(modes);
+let selection = "normal",
+  detail = 0,
+  preview = null;
+const pct = (value) => +(100 * value).toFixed(1) + "%";
+const scoreText = (value) => Math.round(value).toLocaleString("zh-CN");
+const modeLabel = (r) => r.rules.name + (r.round ? " · 第 " + r.round + " 轮" : "");
+function modePanel(id = save.mode) {
+  selection = id;
+  const m = modes[id],
+    record = save.records[id] || {},
+    hero = heroes[save.hero];
+  panel(
+    "modes",
+    "选择冒险模式",
+    `
+    <div class="paths">
+    ${modeIds
+      .map((key, i) => {
+        const item = modes[key];
+        return (
+          '<button style="--tone:' +
+          item.color +
+          '" class="path ' +
+          (id === key ? "chosen" : "") +
+          '" data-action="mode' +
+          i +
+          '"><kbd>' +
+          (i + 1) +
+          "</kbd>" +
+          icon(item.icon) +
+          "<strong>" +
+          item.name +
+          "</strong><small>金币 ×" +
+          item.coins +
+          "</small></button>"
+        );
+      })
+      .join("")}
+    </div>
+    <div class="mission" style="--tone:${m.color}">
+      <strong>${id === "endless" ? "存活越久越好" : "10 分钟后击败树王"}</strong>
+      <p>${m.desc}</p>
+      <div class="ratings"><span>敌人生命 <b>${pct(m.hp)}</b></span><span>敌人伤害 <b>${pct(m.damage)}</b></span><span>刷新速度 <b>${pct(m.spawn)}</b></span></div>
+    </div>
+    <p class="history">${icon("cup")} 最久 ${fmt(record.best || 0)}　 ·　最高击败 ${record.kills || 0}　 ·　${id === "endless" ? "最高轮次 " + (record.round || 0) : "通关 " + (record.wins || 0) + " 次"}</p>
+    <div class="row"><button data-action="preview">${icon(hero.icon)}${hero.name} · 人物面板</button>
+    ${button("出发　Enter", "launch", "primary")}</div>
+    <p class="help">← → 或 1 至 5 切换模式　·　Tab 查看初始属性</p>`,
+    "home",
+  );
+}
+function relicPanel() {
+  panel(
+    "relic",
+    "星辉祭坛",
+    '<p>星光已凝聚。选择一件遗物，效果持续到本局结束。</p><div class="cards">' +
+      run.reward
+        .map((id, i) => {
+          const item = relics[id];
+          return `<button class="card" data-action="relic${i}" style="--q:#ffda60"><kbd>${i + 1}</kbd><small>星辉遗物</small>${icon(item.icon)}<strong>${item.name}</strong><p>${item.desc}</p><b>${run.relics[id] ? "叠加至 " + (run.relics[id] + 1) + " 层" : "首次获得"}</b></button>`;
+        })
+        .join("") +
+      '</div><p class="help">按 1 / 2 / 3 选择　·　Tab 查看人物面板</p>',
+  );
+}
+function statGroup(title, iconId, rows) {
+  return (
+    '<section class="statGroup"><h3>' +
+    icon(iconId) +
+    title +
+    "</h3>" +
+    rows.map(([label, val]) => "<div><span>" + label + "</span><b>" + val + "</b></div>").join("") +
+    "</section>"
+  );
+}
+function overview(r) {
+  const l = r.l;
+  const shotDmg = r.sporeBase * r.power;
+  const frequency = 1 / (Math.ceil(r.sporePeriod / r.rate / STEP - 1e-9) * STEP);
+  return `<div class="trio">${statGroup("攻击", "spore", [
+    ["攻击力", Math.ceil(shotDmg)],
+    ["暴击率", pct(r.crit)],
+    ["暴击伤害", pct(r.critDamage)],
+    ["暴击时伤害", Math.ceil(shotDmg * r.critDamage)],
+    ["攻击频率", frequency.toFixed(2) + " 次/秒"],
+    ["每轮孢子", r.sporeCount + " 枚"],
+    ["穿透", l.pierce + " 次"],
+  ])}${statGroup("生存", "heart", [
+    ["当前生命", Math.ceil(r.hp) + " / " + r.maxHP],
+    ["每秒回复", r.regen.toFixed(1)],
+    ["伤害减免", pct(r.reduction)],
+    ["移动速度", Math.round(r.speed)],
+    ["冲刺冷却", r.dashCD.toFixed(1) + " 秒"],
+    ["抵挡护盾", r.shield ? "就绪" : l.guard ? Math.ceil(r.shieldCD) + " 秒" : "无"],
+    ["复活次数", l.revive && !r.usedLife ? 1 : 0],
+  ])}${statGroup("增益", "luck", [
+    ["伤害倍率", pct(r.power)],
+    ["攻速加成", "+" + pct(r.rate - 1)],
+    ["范围倍率", pct(r.size)],
+    ["拾取半径", r.pickupRadius],
+    ["经验倍率", pct(r.xpRate)],
+    ["普通怪掉宝", pct(r.dropChance)],
+    ["剩余刷新", r.rolls + " 次"],
+  ])}</div><p class="help">攻击力为单枚普通孢子的非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
+}
+function equipment(r) {
+  const entries = Object.values(catalog).filter((c) => r.l[c.id] > 0);
+  const treasures = Object.entries(relics).filter(([id]) => r.relics[id]);
+  return (
+    '<div class="kit"><h3>技能与道具　' +
+    entries.length +
+    '</h3><div class="tags">' +
+    entries
+      .map(
+        (c) =>
+          `<span title="${c.desc}" style="--q:${colors[c.q]}">${icon(c.icon)}${c.name} ×${r.l[c.id]}${c.id === "revive" && r.usedLife ? "（已用）" : ""}</span>`,
+      )
+      .join("") +
+    "</div><h3>星辉遗物　" +
+    r.shrines +
+    "</h3>" +
+    (treasures.length
+      ? '<div class="tags">' +
+        treasures
+          .map(
+            ([id, c]) =>
+              `<span title="${c.desc}" style="--q:#ffda60">${icon(c.icon)}${c.name} ×${r.relics[id]}</span>`,
+          )
+          .join("") +
+        "</div>"
+      : "<p>第 45 秒出现首座祭坛，在金圈内累计停留 3 秒即可获得遗物。</p>") +
+    '</div><p class="help">鼠标悬停图标查看效果</p>'
+  );
+}
+function damageReport(r) {
+  const list = Object.entries(r.damageLog).sort((a, b) => b[1] - a[1]);
+  return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.t ? r.totalDamage / r.t : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
+ <div class="bars">${
+   list
+     .map(([id, n]) => {
+       const c = catalog[id] || relics[id] || { icon: "bomb", name: "森林净化" };
+       return `<div>${icon(c.icon)}<span>${c.name}</span><div class="track"><div style="width:${(100 * n) / list[0][1]}%;background:${colors[c.q ?? 3]}"></div></div><b>${scoreText(n)}</b><small>${pct(n / r.totalDamage)}</small></div>`;
+     })
+     .join("") || "<p>造成伤害后，这里会显示每项技能的贡献。</p>"
+ }</div><p class="help">仅统计敌人实际损失的生命，进化伤害计入原技能。</p>`;
+}
+function stats(n = 0) {
+  if (screen !== "stats") {
+    prevScreen = screen;
+    if (screen === "modes") preview = new Run(save.hero, save.charm, selection);
+    else if (screen !== "result") run.state = "stats";
+    keys.clear();
+  }
+  const r = prevScreen === "modes" ? preview : run,
+    hero = heroes[r.hero];
+  detail = (n + 3) % 3;
+  const content = [overview, equipment, damageReport][detail](r);
+  panel(
+    "stats",
+    "人物面板",
+    `<div class="identity">${icon(hero.icon)}<strong>${hero.name}</strong>等级 ${r.level}　·　${modeLabel(r)}　·　经验 ${Math.floor(r.xp)} / ${r.need}</div>
+ <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
+ ${content}<p class="help">← → 切换分页　·　Tab / Esc 返回</p>`,
+    "back",
+  );
+}
+function back() {
+  if (prevScreen === "modes") {
+    preview = null;
+    modePanel(selection);
+  } else if (prevScreen === "result") resultPanel();
+  else if (prevScreen === "relic") {
+    run.state = "relic";
+    relicPanel();
+  } else if (prevScreen === "draft") {
+    run.state = "draft";
+    draftPanel();
+  } else if (prevScreen === "pause") {
+    screen = "play";
+    pause();
+  } else resume();
+}
+function finish() {
+  const r = run;
+  if (r.settled) return;
+  r.settled = true;
+  keys.clear();
+  const won = r.state === "win";
+  const record = (save.records[r.mode] ??= { best: 0, kills: 0, wins: 0, round: 0 });
+  r.newRecord = Math.floor(r.t) > record.best || r.kills > record.kills;
+  record.best = Math.max(record.best, Math.floor(r.t));
+  record.kills = Math.max(record.kills, r.kills);
+  record.round = Math.max(record.round || 0, r.round);
+  if (won) {
+    record.wins++;
+    save.wins++;
+  }
+  save.best = Math.max(save.best, Math.floor(r.t));
+  save.bestKills = Math.max(save.bestKills, r.kills);
+  awardBadges(r);
+  save.money += r.payout;
+  storeSave();
+  resultPanel();
+}
+function resultPanel() {
+  const r = run;
+  panel(
+    "result",
+    r.state === "win" ? "森林重见光明" : r.state === "end" ? "冒险结束" : "蘑菇倒下了",
+    `
+ <p>${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
+ <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
+ <p>首领 ${r.bosses}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
+ <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}）</small></div>
+ <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
+ <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>
+ <div class="row">${button("换个模式", "modes")}${button("主菜单", "home")}</div>`,
+    "",
+    true,
+  );
+}
+
+function badgePanel() {
+  panel(
+    "badges",
+    "冒险成就",
+    `<p>已点亮 ${save.badges.length} / ${badges.length}　·　${save.charms.includes(badgeCharm) ? "已解锁初始能力「双生孢子」" : "点亮 5 枚徽章，解锁初始能力「双生孢子」"}</p>
+ <div class="entries medals">${badges
+   .map(([id, name, img, desc]) => {
+     const earned = save.badges.includes(id);
+     return `<div class="entry ${earned ? "earned" : ""}" style="--q:${earned ? "#ffda60" : "#a7bcb0"}">${icon(img)}<div><strong>${name}${earned ? " ✓" : ""}</strong><p>${desc}</p></div></div>`;
+   })
+   .join(
+     "",
+   )}</div><p class="help">每局结算时自动点亮达成的徽章</p><div class="row">${button("返回主菜单", "home")}</div>`,
+    "home",
+  );
+}
+function awardBadges(r) {
+  r.earned = [];
+  for (const [id, name, , , earned] of badges) {
+    if (!save.badges.includes(id) && earned(r)) {
+      save.badges.push(id);
+      r.earned.push(name);
+    }
+  }
+  if (save.badges.length >= 5 && !save.charms.includes(badgeCharm)) {
+    save.charms.push(badgeCharm);
+    r.newCharm = true;
+  }
+}

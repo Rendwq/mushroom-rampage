@@ -1,0 +1,11 @@
+# Local artifacts and previous portable builds
+蘑菇大暴走-V*.html
+V0.2-*.png
+node_modules/
+*.log
+.env*
+*.save
+*.save.json
+*.local.json
+.DS_Store
+Thumbs.db
