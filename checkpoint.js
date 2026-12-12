@@ -1,0 +1,174 @@
+"use strict";
+// One local slot, independent of unlocks. Rebuild transient rendering and collision data on load.
+const slotKey = "mushrun.adventure.v1";
+const entityKinds = { enemies: "mob", shots: "shot", loot: "loot", meteors: "meteor", fog: "fog" };
+const playable = ["play", "draft", "relic"];
+let checkpointStatus = "",
+  nextCheckpoint = 0;
+
+function encodeRun(r, phase) {
+  const { grid, rules, effects, wantDash, ...data } = r;
+  data.state = phase;
+  return JSON.stringify({ version: 1, data }, (_, value) => (value instanceof Set ? [...value] : value));
+}
+
+function decodeRun(raw) {
+  const { version, data: d } = JSON.parse(raw);
+  const integer = (n) => Number.isSafeInteger(n) && n >= 0;
+  const finite = (n) => typeof n === "number" && Number.isFinite(n);
+  const validate = (ok) => {
+    if (!ok) throw new Error("存档数据不完整");
+  };
+  validate(version === 1 && d && !d.settled && playable.includes(d.state));
+  validate(
+    Object.hasOwn(modes, d.mode) &&
+      integer(d.hero) &&
+      heroes[d.hero] &&
+      integer(d.charm) &&
+      charms[d.charm],
+  );
+  validate(
+    integer(d.tick) &&
+      integer(d.level) &&
+      d.level > 0 &&
+      integer(d.wave) &&
+      waves[d.wave] &&
+      integer(d.rolls) &&
+      integer(d.kills) &&
+      integer(d.gold),
+  );
+  validate(
+    finite(d.x) &&
+      finite(d.y) &&
+      finite(d.hp) &&
+      d.hp > 0 &&
+      finite(d.xp) &&
+      d.xp >= 0 &&
+      d.cd &&
+      d.damageLog,
+  );
+  for (const [table, levels] of [
+    [catalog, d.l],
+    [relics, d.relics],
+  ]) {
+    validate(
+      levels &&
+        Object.keys(table).every(
+          (id) => integer(levels[id]) && levels[id] <= (table[id].max ?? Infinity),
+        ),
+    );
+  }
+  for (const [key, kind] of Object.entries(entityKinds)) {
+    validate(
+      Array.isArray(d[key]) && d[key].every((o) => o.kind === kind && finite(o.x) && finite(o.y)),
+    );
+    pools[kind] ??= [];
+  }
+  for (const e of d.enemies)
+    validate(
+      e.x >= 0 &&
+        e.x < W &&
+        e.y >= 0 &&
+        e.y < H &&
+        integer(e.type) &&
+        types[e.type]?.[0] === e.id &&
+        finite(e.hp),
+    );
+  for (const b of d.shots) {
+    validate(Array.isArray(b.ids));
+    b.ids = new Set(b.ids);
+  }
+  for (const [phase, list, table] of [
+    ["draft", d.cards, catalog],
+    ["relic", d.reward, relics],
+  ]) {
+    validate(
+      Array.isArray(list) &&
+        list.length === (phase === d.state ? 3 : 0) &&
+        new Set(list).size === list.length &&
+        list.every((id) => Object.hasOwn(table, id)),
+    );
+  }
+  const r = new Run(d.hero, d.charm, d.mode);
+  for (const k of Object.keys(r)) {
+    if (["grid", "rules", "effects"].includes(k)) continue;
+    validate(Object.hasOwn(d, k));
+    if (typeof r[k] === "number") validate(finite(d[k]));
+    r[k] = d[k];
+  }
+  r.queenSlain = !!d.queenSlain;
+  r.t = r.tick * STEP;
+  r.grid.rebuild(r.enemies);
+  return r;
+}
+function readSlot() {
+  checkpointStatus = "";
+  try {
+    const raw = localStorage.getItem(slotKey);
+    if (!raw) return null;
+    try {
+      return decodeRun(raw);
+    } catch {
+      checkpointStatus = "存档损坏，无法继续";
+      return null;
+    }
+  } catch {
+    checkpointStatus = "浏览器未开放存储";
+    return null;
+  }
+}
+function writeSlot() {
+  if (!run || run.settled) return false;
+  const phase = run.state === "stats" ? prevScreen : run.state;
+  if (!playable.includes(phase) && phase !== "pause") return false;
+  nextCheckpoint = run.tick + 300;
+  try {
+    localStorage.setItem(slotKey, encodeRun(run, phase === "pause" ? "play" : phase));
+    checkpointStatus = "";
+    return true;
+  } catch {
+    checkpointStatus = "存档失败，请检查浏览器存储空间";
+    return false;
+  }
+}
+function clearSlot() {
+  try {
+    localStorage.removeItem(slotKey);
+  } catch {
+    checkpointStatus = "无法清除存档";
+  }
+}
+function refreshContinue() {
+  const slot = readSlot();
+  const b = $("continue");
+  b.disabled = !slot;
+  $("menu").classList.toggle("saved", !!slot);
+  b.innerHTML = icon(slot ? heroes[slot.hero].icon : "echo") + "<strong>继续游戏</strong><span></span>";
+  b.lastElementChild.textContent = slot
+    ? slot.rules.name + " · 等级 " + slot.level + " · " + fmt(slot.t)
+    : checkpointStatus || "暂无存档";
+}
+function saveAndExit() {
+  if (writeSlot()) home();
+  else {
+    let p = modal.querySelector(".saveError");
+    if (!p) {
+      p = document.createElement("p");
+      p.className = "saveError";
+      modal.firstElementChild.append(p);
+    }
+    p.textContent = checkpointStatus + "。当前冒险仍可继续。";
+  }
+}
+function askReplace() {
+  panel(
+    "replace",
+    "开启新游戏？",
+    "<p>新游戏将覆盖上次未完成的冒险。<br>已结算的金币、角色和成就都会保留。</p><div class='row'>" +
+      button("返回", "cancel") +
+      button("覆盖并出发", "replace", "primary") +
+      "</div>",
+    "cancel",
+    true,
+  );
+}

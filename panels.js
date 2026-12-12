@@ -52,6 +52,7 @@ function modePanel(id = save.mode) {
   );
 }
 function relicPanel() {
+  writeSlot();
   panel(
     "relic",
     "星辉祭坛",
@@ -62,6 +63,8 @@ function relicPanel() {
           return `<button class="card" data-action="relic${i}" style="--q:#ffda60"><kbd>${i + 1}</kbd><small>星辉遗物</small>${icon(item.icon)}<strong>${item.name}</strong><p>${item.desc}</p><b>${run.relics[id] ? "叠加至 " + (run.relics[id] + 1) + " 层" : "首次获得"}</b></button>`;
         })
         .join("") +
+      '</div><div class="row">' +
+      button("保存并退出", "saveExit") +
       '</div><p class="help">按 1 / 2 / 3 选择　·　Tab 查看人物面板</p>',
   );
 }
@@ -149,6 +152,7 @@ function damageReport(r) {
 function stats(n = 0) {
   if (screen !== "stats") {
     prevScreen = screen;
+    if (screen === "play") writeSlot();
     if (screen === "modes") preview = new Run(save.hero, save.charm, selection);
     else if (screen !== "result") run.state = "stats";
     keys.clear();
@@ -186,6 +190,7 @@ function finish() {
   const r = run;
   if (r.settled) return;
   r.settled = true;
+  clearSlot();
   keys.clear();
   const won = r.state === "win";
   const record = (save.records[r.mode] ??= { best: 0, kills: 0, wins: 0, round: 0 });

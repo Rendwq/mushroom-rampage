@@ -829,3 +829,69 @@ button[data-action^="charm"] {
   display: inline-block;
   margin-inline: 0.25cqw;
 }
+
+#menu {
+  top: 18.2%;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.2cqw;
+}
+#continue {
+  height: 4.5cqw;
+  font-size: 1.6cqw;
+  gap: 0.8cqw;
+  justify-content: center;
+  margin-bottom: 1.1cqw;
+}
+#continue span {
+  font-size: 1.12cqw;
+  color: #bbdfcb;
+}
+#continue:disabled {
+  order: 1;
+  margin: 1.12cqw 0 0;
+  opacity: 1;
+  background: #0c2729db;
+  color: #b2c1ac;
+  box-shadow: inset 0 0 0 0.12cqw #677d67;
+}
+#continue:disabled img {
+  filter: grayscale(1);
+}
+#continue:disabled span {
+  color: #8da898;
+}
+#menu.saved #continue {
+  height: 5.6cqw;
+  background: linear-gradient(#236550, #124e41);
+  box-shadow:
+    inset 0 0 0 0.16cqw #acdb88,
+    inset 0 -0.43cqw #0d332e,
+    0 0.24cqw #071518b3;
+}
+#menu.saved #continue img {
+  width: 3.5cqw;
+  height: 3.5cqw;
+}
+#menu.saved #continue span {
+  border-left: 0.12cqw solid #8cae87;
+  padding-left: 0.8cqw;
+  color: #ecf8ce;
+}
+#menu.saved #start {
+  height: 4.45cqw;
+  font-size: 1.74cqw;
+}
+#menu .pair {
+  order: 2;
+}
+button[data-action="saveExit"],
+button[data-action="end"] {
+  padding-inline: 0.6cqw;
+}
+.saveError {
+  color: #ffaaa1;
+  font-size: 1cqw;
+}

@@ -2,7 +2,7 @@
 const fs = require("node:fs"),
   vm = require("node:vm"),
   assert = require("node:assert/strict");
-const source = ["data.js", "game.js"]
+const source = ["data.js", "game.js", "checkpoint.js"]
   .map((file) => fs.readFileSync(__dirname + "/" + file, "utf8"))
   .join("\n");
 vm.runInNewContext(source + "\n" + tests.toString() + "\n" + simulate.toString() + "\ntests()", {
@@ -142,6 +142,21 @@ function tests() {
   assert.equal(endless.round, 2);
   assert.ok(endless.enemies.some((e) => e.type === 8));
   assert.equal(endless.damageLog.spore, tree.max);
+  const held = new Run(1, 2, "endless");
+  held.shoot(held, 0, 200, 5, "normal", 7, 42);
+  held.queenSlain = true;
+  held.xp = held.need;
+  held.upgrade();
+  held.reroll();
+  const restored = decodeRun(encodeRun(held, "draft"));
+  assert.deepEqual(restored.cards, held.cards);
+  assert.ok(restored.queenSlain && restored.shots[0].ids.has(42));
+  assert.equal(restored.grid.cells.flat().length, held.enemies.length);
+  assert.equal(restored.rolls, 2);
+  restored.take(0);
+  restored.step();
+  assert.throws(() => decodeRun('{"version":1,"data":{}}'));
+  assert.throws(() => decodeRun(encodeRun(held, "play")));
   const full = simulate(1);
   console.log(full);
   assert.equal(full.state, "win");

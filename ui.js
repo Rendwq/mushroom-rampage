@@ -83,6 +83,7 @@ let run = null,
 const modal = $("overlay");
 document.querySelectorAll("[data-icon]").forEach((e) => (e.innerHTML = icon(e.dataset.icon)));
 function updateMenu() {
+  refreshContinue();
   $("money").textContent = save.money;
   $("badges").innerHTML =
     icon("cup") + "成就 " + save.badges.length + "/" + badges.length + " <kbd>A</kbd>";
@@ -111,7 +112,7 @@ function home() {
   $("hud").hidden = true;
   updateMenu();
 }
-function start() {
+function start(restored = null) {
   initAudio();
   keys.clear();
   hideModal();
@@ -119,12 +120,21 @@ function start() {
   $("tools").hidden = true;
   $("hud").hidden = false;
   screen = "play";
-  run = new Run(save.hero, save.charm, save.mode);
-  $("profile").firstElementChild.innerHTML = icon(heroes[save.hero].icon);
+  run = restored ?? new Run(save.hero, save.charm, save.mode);
+  acc = 0;
+  $("profile").firstElementChild.innerHTML = icon(heroes[run.hero].icon);
   lastRev = lastUI = -1;
   sound("select");
   drawHUD();
   render(run);
+  if (restored) {
+    if (run.state === "draft") draftPanel();
+    else if (run.state === "relic") relicPanel();
+    else pause();
+  } else if (!writeSlot()) {
+    clearSlot();
+    run.message(checkpointStatus);
+  }
 }
 function panel(name, title, body, close = "", small = false) {
   screen = name;
@@ -205,6 +215,7 @@ function drawHUD() {
   }
 }
 function draftPanel() {
+  writeSlot();
   const r = run;
   panel(
     "draft",
@@ -246,6 +257,7 @@ function draftPanel() {
         .join("") +
       '</div><div class="row">' +
       button("刷新选项　R　(" + r.rolls + " 次)", "reroll", "", !r.rolls) +
+      button("保存并退出", "saveExit") +
       '</div><p class="help">按 1 / 2 / 3 选择　·　按 Tab 查看已有道具</p>',
   );
 }
@@ -387,6 +399,7 @@ function pause() {
   if (screen !== "play") return;
   keys.clear();
   run.state = "pause";
+  writeSlot();
   panel(
     "pause",
     "冒险暂停",
@@ -404,7 +417,8 @@ function pause() {
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
-      button("结束本局", "end") +
+      button("保存并退出", "saveExit") +
+      button("结束并结算", "end") +
       "</div>",
     "resume",
     true,
@@ -420,7 +434,10 @@ function action(id) {
   if (id === "modes") return modePanel();
   if (id === "preview") return stats();
   if (id === "report") return stats(2);
-  if (id === "launch") {
+  if (id === "saveExit") return saveAndExit();
+  if (id === "cancel") return modePanel(selection);
+  if (id === "launch" && readSlot()) return askReplace();
+  if (id === "launch" || id === "replace") {
     save.mode = selection;
     storeSave();
     return start();
@@ -430,7 +447,10 @@ function action(id) {
     else run.take(+id.at(-1));
     drawHUD();
     if (run.state === "draft") draftPanel();
-    else resume();
+    else {
+      resume();
+      writeSlot();
+    }
     return;
   }
   if (id.startsWith("page")) return showBook(+id.at(-1));
@@ -474,6 +494,11 @@ async function full() {
   } catch {}
 }
 $("badges").onclick = badgePanel;
+$("continue").onclick = () => {
+  const slot = readSlot();
+  if (slot) start(slot);
+  else refreshContinue();
+};
 $("start").onclick = () => modePanel();
 $("profile").onclick = () => stats();
 $("heroes").onclick = showHeroes;
@@ -507,7 +532,8 @@ document.addEventListener("keydown", (e) => {
   if (k === "KeyM") return mute();
   if (k === "KeyF") return full();
   if (k === "Escape") {
-    if (screen === "play") pause();
+    if (screen === "replace") modePanel(selection);
+    else if (screen === "play") pause();
     else if (screen === "pause") resume();
     else if (screen === "stats") back();
     else if (["heroes", "book", "result", "modes", "badges"].includes(screen)) home();
@@ -558,12 +584,19 @@ document.addEventListener("keydown", (e) => {
   if (k === "Enter" || k === "NumpadEnter") controls()[Math.max(0, cursor)]?.click();
 });
 document.addEventListener("keyup", (e) => keys.delete(e.code));
+window.addEventListener("pagehide", writeSlot);
+window.addEventListener("storage", (e) => {
+  if (screen === "home" && e.key === slotKey) refreshContinue();
+});
 window.addEventListener("blur", () => {
   keys.clear();
   if (screen === "play") pause();
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && screen === "play") pause();
+  if (document.hidden) {
+    if (screen === "play") pause();
+    else writeSlot();
+  }
 });
 let last = performance.now(),
   acc = 0;
@@ -576,6 +609,7 @@ function frame(now) {
       run.step();
       acc -= STEP;
     }
+    if (run.state === "play" && run.tick >= nextCheckpoint) writeSlot();
     render(run);
     if (run.tick - lastUI >= 5 || run.state !== "play") {
       drawHUD();
