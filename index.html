@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.5 · 魔物觉醒</title>
+    <title>蘑菇大暴走 V0.6 · 未知领域</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>魔物觉醒　V0.5</div>
+        <div class="version"><i data-icon="crystal"></i>未知领域　V0.6</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -44,6 +44,9 @@
           <b id="level"></b>
         </div>
         <div id="timer"></div>
+        <button id="radar" title="查看区域地图 (V)"><canvas width="320" height="180"></canvas><span></span></button>
+        <button id="interact" hidden></button>
+        <div id="terrainNote" hidden></div>
         <button id="roots" hidden></button>
         <button id="lab" hidden></button>
         <button id="profile"><i data-icon="hero"></i>人物面板 <kbd>Tab</kbd></button>
@@ -67,6 +70,7 @@
     <script src="data.js"></script>
     <script src="art.js"></script>
     <script src="monsters.js"></script>
+    <script src="expedition.js"></script>
     <script src="game.js"></script>
     <script src="resonance.js"></script>
     <script src="render.js"></script>
@@ -75,6 +79,8 @@
     <script src="panels.js"></script>
     <script src="lab.js"></script>
     <script src="guide.js"></script>
+    <script src="terrain.js"></script>
+    <script src="atlas.js"></script>
     <script src="ui.js"></script>
   </body>
 </html>

@@ -95,7 +95,8 @@ class Run {
   pulses = 0;
   combos = {};
   focus = "";
-  constructor(hero = 0, charm = 0, mode = "normal", network = false) {
+  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest") {
+    this.trip = freshTrip(region);
     this.net = network ? newColony() : null;
     this.mode = mode;
     this.rules = modes[mode];
@@ -129,6 +130,7 @@ class Run {
         this.l.force * 0.1 +
         this.relics.sun * 0.25 +
         Math.max(0, this.relics.starfire - 4) * 0.2) *
+      (this.trip.region === "forge" && inField(this) ? 1.35 : 1) *
       (this.l.pact ? 1.45 : 1) *
       (this.l.rage && this.hp < this.maxHP / 2 ? 2 : 1)
     );
@@ -373,6 +375,7 @@ class Run {
   }
   die(e) {
     this.kills++;
+    this.trip.sand += Number(this.kills % 15 === 0) + (e.elite ? 4 : e.boss ? 10 : 0);
     if (this.net) nourish(this);
     endEnemySpells(this, e);
     if (e.boss) this.bosses++;
@@ -835,13 +838,16 @@ class Run {
         else if (this.t - o.born > 120) o.dead = true;
       }
   }
+  grantRelic(id) {
+    this.relics[id]++;
+    if (id === "nectar") this.heal(40);
+    if (id === "sun") this.rolls++;
+  }
   claim(i) {
     if (this.state !== "relic" || !this.reward[i]) return;
     const id = this.reward[i];
-    this.relics[id]++;
+    this.grantRelic(id);
     this.revision++;
-    if (id === "nectar") this.heal(40);
-    if (id === "sun") this.rolls++;
     this.inv = Math.max(this.inv, 1);
     this.reward = [];
     this.state = "play";
@@ -854,6 +860,8 @@ class Run {
     this.t = ++this.tick * STEP;
     this.director();
     this.move();
+    tripStep(this);
+    if (this.state !== "play") return;
     resolveHazards(this);
     if (this.state !== "play") return;
     for (const e of this.enemies) this.enemyStep(e);

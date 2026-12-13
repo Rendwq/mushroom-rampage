@@ -5,6 +5,7 @@ const fs = require("node:fs"),
 const source = [
   "data.js",
   "monsters.js",
+  "expedition.js",
   "game.js",
   "resonance.js",
   "checkpoint.js",
@@ -384,6 +385,157 @@ function tests() {
   webRun.tick = web.expires;
   resolveHazards(webRun);
   assert.equal(webRun.hazards.length, 0);
+  // V0.6: independent world generation, bounded resource exchange, and exact stock recovery.
+  for (const region of regionIds)
+    for (let seed = 1; seed <= 40; seed++) {
+      const t = freshTrip(region, seed);
+      assert.deepEqual(t, freshTrip(region, seed));
+      assert.ok(validTrip({ trip: t, state: "play" }));
+      const sites = t.nodes;
+      assert.equal(sites.filter((n) => n.kind === "trader").length, 2);
+      assert.equal(sites.filter((n) => n.kind === "cache").length, 4);
+      assert.equal(new Set(sites.filter((n) => n.kind === "story").map((n) => n.story)).size, 6);
+      for (const n of sites) {
+        assert.ok(n.x >= 108 && n.x < W - 108 && n.y >= 98 && n.y < H - 98);
+        assert.ok(sites.every((other) => other === n || distance2(n, other) > 200 ** 2));
+        assert.ok(t.fields.every((f) => distance2(n, f) > (100 + FIELD_RADIUS) ** 2));
+      }
+    }
+  const visit = (r, n) => {
+    r.x = n.x;
+    r.y = n.y;
+    openNode(r);
+  };
+  for (const mode of Object.keys(modes))
+    for (const region of regionIds) {
+      const r = new Run(1, 0, mode, true, region);
+      r.trip = freshTrip(region, 432);
+      const t = r.trip,
+        c = t.nodes.find((n) => n.kind === "cache"),
+        m = t.nodes.find((n) => n.kind === "trader"),
+        gate = t.nodes.find((n) => n.kind === "gate");
+      r.hp = 20;
+      visit(r, c);
+      visit(r, c);
+      assert.equal(t.opened, 1);
+      assert.equal(t.sand, 22);
+      assert.equal(r.hp, 40);
+      visit(r, gate);
+      assert.ok(distance2(r, gate) > 2000 ** 2);
+      const dest = r.x;
+      openNode(r);
+      assert.equal(r.x, dest);
+      r.tick += 180;
+      openNode(r);
+      assert.equal(r.x, gate.x);
+      visit(r, m);
+      assert.ok(takeVisit(r, 2));
+      assert.equal(t.sand, 0);
+      const restoredVisit = decodeRun(encodeRun(r, "visit"));
+      assert.deepEqual(restoredVisit.trip, r.trip);
+      assert.equal(restoredVisit.relics[m.stock[2]], 1);
+      assert.equal(takeVisit(restoredVisit, 1), false);
+      restoredVisit.trip.sand = 100;
+      assert.equal(takeVisit(restoredVisit, 2), false);
+      assert.ok(takeVisit(restoredVisit, 1));
+      assert.ok(takeVisit(restoredVisit, 0));
+      assert.equal(restoredVisit.state, "play");
+      assert.equal(restoredVisit.gold, 0);
+      if (mode === "endless") {
+        restoredVisit.tick = 43200;
+        restoredVisit.t = 720;
+        tripStep(restoredVisit);
+        assert.equal(restoredVisit.trip.nodes.find((n) => n.kind === "trader").done, false);
+      }
+    }
+  for (let s = 0; s < stories.length; s++)
+    for (const choice of [0, 1]) {
+      const r = new Run();
+      r.hp = 62;
+      const n = r.trip.nodes.find((n) => n.story === s);
+      visit(r, n);
+      const { price, blood } = visitChoices(r)[choice];
+      if (blood) {
+        r.hp = blood;
+        assert.ok(!takeVisit(r, choice));
+        r.hp = 62;
+      }
+      if (price) {
+        r.trip.sand = price - 1;
+        assert.ok(!takeVisit(r, choice));
+      }
+      r.trip.sand = 60;
+      const copy = decodeRun(encodeRun(r, "visit"));
+      assert.ok(takeVisit(copy, choice));
+      assert.equal(copy.trip.completed, 1);
+      assert.equal(copy.state, "play");
+      openNode(copy);
+      assert.equal(copy.state, "play");
+      if (price) assert.equal(copy.trip.sand, 60 - price);
+      if (blood) assert.equal(copy.hp, 62 - blood);
+      if (s === 4 && choice === 0) assert.ok(copy.trip.nodes.every((n) => n.seen));
+    }
+  // Same map and starting budget: detouring to a cache funds a relic, buying early funds a boost.
+  const route = (detour) => {
+    const r = new Run(0, 0, "normal", true, "cave");
+    r.trip = freshTrip("cave", 56);
+    const trader = r.trip.nodes.find((n) => n.kind === "trader");
+    if (detour)
+      visit(
+        r,
+        r.trip.nodes.find((n) => n.kind === "cache"),
+      );
+    visit(r, trader);
+    if (!detour) assert.ok(!takeVisit(r, 2));
+    const expected = trader.stock[detour ? 2 : 1];
+    assert.ok(takeVisit(r, detour ? 2 : 1));
+    assert.equal(detour ? r.relics[expected] : r.l[expected], detour ? 1 : wares[expected][4]);
+    assert.equal(r.trip.sand, (detour ? 22 : 12) - wares[expected][2]);
+    assert.equal(r.gold, 0);
+    closeNode(r);
+    colonyStep(r);
+    travelTo(
+      r,
+      r.trip.nodes.find((n) => n.kind === "gate"),
+    );
+    colonyStep(r);
+    assert.equal(r.net.cells[r.net.last].parent, -1);
+  };
+  route(true);
+  route(false);
+  const hot = new Run(0, 0, "normal", false, "forge");
+  const vent = hot.trip.fields[0];
+  hot.tick = 480;
+  hot.x = vent.x;
+  hot.y = vent.y;
+  assert.equal(hot.power, 1.35);
+  tripStep(hot);
+  assert.equal(hot.hp, 96);
+  hot.x += 150;
+  assert.equal(hot.power, 1);
+  const cave = new Run(0, 0, "normal", false, "cave"),
+    spring = cave.trip.fields[0];
+  cave.x = spring.x;
+  cave.y = spring.y;
+  tripStep(cave);
+  assert.equal(cave.inv, 3);
+  cave.inv = 0;
+  cave.tick = 839;
+  tripStep(cave);
+  assert.equal(cave.inv, 0);
+  cave.tick++;
+  tripStep(cave);
+  assert.equal(cave.inv, 3);
+  const old5 = JSON.parse(encodeRun(hot, "play"));
+  old5.version = 3;
+  delete old5.data.trip;
+  assert.equal(decodeRun(JSON.stringify(old5)).trip.region, "forest");
+  assert.equal(recordKey("normal", true, "forest"), "normal.net");
+  for (const region of ["cave", "forge"]) {
+    const sample = simulate(1, false, region);
+    console.log(region, sample.state, sample.time, sample.level);
+    assert.equal(sample.state, "win");
+  }
   const colony = simulate(1, true);
   console.log("Colony", colony);
   assert.equal(colony.state, "win");
@@ -396,12 +548,14 @@ function tests() {
   assert.ok(full.level >= 26 && full.level <= 36);
   console.log("All checks passed.");
 }
-function simulate(seed, network = false) {
+function simulate(seed, network = false, region = "forest") {
+  const layoutSeed = seed;
   Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-  const g = new Run(0, 0, "normal", network),
+  const g = new Run(0, 0, "normal", network, region),
     timeline = [],
     reward = [],
     bosses = new Set();
+  g.trip = freshTrip(region, layoutSeed);
   let first = 0;
   const priority = [
     "revive",

@@ -47,8 +47,8 @@ function labPanel() {
     <div class="row">${button("跳到 04:00", "lab-240")}${button("跳到 10:00", "lab-600")}${button("召唤蛛后", "lab-queen")}${button("召唤树王", "lab-king")}
     ${button("养分 +30", "lab-grow", "", !r.net)}</div>
     </div>
-    <div class="row">${button("退出沙盒", "home")}${button("魔物图鉴　G", "guide")}${button("人物面板　Tab", "stats")}${button("进入战场　F2", "resume", "primary")}</div>
-    <p class="help">战斗中按 F2 或 Esc 调出沙盒　·　N 查看共鸣　·　锁级时暂停自动升级与祭坛</p>`,
+    <div class="row">${button("退出沙盒", "home")}${button("魔物图鉴　G", "guide")}${button("地图传送　V", "atlas")}${button("进入战场　F2", "resume", "primary")}</div>
+    <p class="help">F2 调出沙盒　·　Tab 查看属性　·　V 地图传送　·　锁级时暂停自动升级与祭坛</p>`,
     "resume",
   );
   $("labItem").onchange = (e) => {
@@ -82,6 +82,8 @@ function labJump(r, seconds) {
   r.cd = {};
   r.shieldCD = r.inv = r.dash = r.cool = r.until = r.spawnClock = r.pulses = 0;
   r.curse = r.shrine = null;
+  r.trip.gateReady = Math.max(0, r.trip.gateReady + r.tick - before);
+  for (const f of r.trip.fields) f.ready = Math.max(0, f.ready + r.tick - before);
   r.hazards = [];
   r.webUntil = 0;
   for (const key of [...Object.keys(entityKinds), "effects"]) clean(r[key], () => true);

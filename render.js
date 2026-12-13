@@ -138,7 +138,7 @@ function render(run) {
   );
   g.fillStyle = "#19432c";
   g.fillRect(0, 0, W, H);
-  if (ground.naturalWidth) g.drawImage(ground, 0, 0, W, H);
+  drawGround(run);
   const visible = (p) =>
     p.x > cam.x - 90 && p.x < cam.x + 1370 && p.y > cam.y - 90 && p.y < cam.y + 810;
   if (run.mode === "nightmare" || run.round >= 2) {
@@ -146,6 +146,7 @@ function render(run) {
     g.fillRect(cam.x, cam.y, 1280, 720);
   }
   if (run.net) drawColony(run, cam);
+  drawSites(run, visible);
   if (run.curse) {
     const p = run.curse;
     circle(p, p.r, "#ed113441");
@@ -480,7 +481,7 @@ function colonyPhoto(r) {
   g.drawImage(sprite(heroes[r.hero].icon), 24, 755, 100, 100);
   g.font = "bold 32px Microsoft YaHei";
   g.fillStyle = "#ffe495";
-  g.fillText("蘑菇大暴走　·　菌落手记", 150, 779);
+  g.fillText("蘑菇大暴走　·　" + regions[r.trip.region].name + "　·　菌落手记", 150, 779);
   g.font = "bold 22px Microsoft YaHei";
   g.fillStyle = "#ebf6dc";
   g.fillText(

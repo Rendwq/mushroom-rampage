@@ -1,7 +1,9 @@
 "use strict";
 const modeIds = Object.keys(modes);
 let networkChoice = false;
-const recordKey = (mode, network) => mode + (network ? ".net" : "");
+let regionChoice = "forest";
+const recordKey = (mode, network, region = "forest") =>
+  mode + (network ? ".net" : "") + (region === "forest" ? "" : "." + region);
 let selection = "normal",
   detail = 0,
   preview = null;
@@ -12,12 +14,13 @@ const modeLabel = (r) =>
 function modePanel(id = save.mode) {
   selection = id;
   const m = modes[id],
-    record = save.records[recordKey(id, networkChoice)] || {},
+    record = save.records[recordKey(id, networkChoice, regionChoice)] || {},
     hero = heroes[save.hero];
   panel(
     "modes",
     "选择冒险模式",
     `
+    <div class="departure"><div class="settings"><div class="routeHead"><strong>冒险难度</strong><small>← →　/　1 – 5</small></div>
     <div class="paths">
     ${modeIds
       .map((key, i) => {
@@ -49,16 +52,19 @@ function modePanel(id = save.mode) {
     </div>
     <button role="switch" aria-checked="${networkChoice}" class="network" data-action="network">
       ${icon("colony")}<span><strong>菌丝网络 <kbd>N</kbd></strong>
-      <small>移动铺设菌丝，击败敌人长出小菇。回到菌落可加速攻击、回复生命。</small></span>
+      <small>移动铺设菌丝，回到菌落提高攻速并回血。</small></span>
       <b>${networkChoice ? "已开启" : "已关闭"}</b><i></i>
     </button>
     <p class="history">${icon("cup")} 最久 ${fmt(record.best || 0)}　 ·　最高击败 ${record.kills || 0}　 ·　${id === "endless" ? "最高轮次 " + (record.round || 0) : "通关 " + (record.wins || 0) + " 次"}</p>
+    </div><div class="districts"><div class="routeHead"><strong>出发区域</strong><small>Q　/　E</small></div>
+    ${regionIds.map((id, i) => regionCard(id, i)).join("")}</div></div>
     <div class="row"><button data-action="preview">${icon(hero.icon)}${hero.name} · 人物面板</button>
     ${button(icon("crystal") + "沙盒试炼　B", "sandbox", "labBtn")}
     ${button("出发　Enter", "launch", "primary")}</div>
-    <p class="help">← → 或 1 至 5 切换模式　·　沙盒可自由搭配，不影响冒险存档</p>`,
+    <p class="help">V 查看区域地图　·　E 与地点互动　·　沙盒可自由传送，不影响冒险存档</p>`,
     "home",
   );
+  drawRegions();
 }
 function relicPanel() {
   rewardPanel(true);
@@ -119,7 +125,8 @@ function stats(n = 0, initial) {
   if (screen !== "stats") {
     prevScreen = screen;
     if (screen === "play") writeSlot();
-    if (screen === "modes") preview = new Run(save.hero, save.charm, selection, networkChoice);
+    if (screen === "modes")
+      preview = new Run(save.hero, save.charm, selection, networkChoice, regionChoice);
     else if (screen !== "result") run.state = "stats";
     keys.clear();
   }
@@ -165,7 +172,7 @@ function finish() {
   clearSlot();
   keys.clear();
   const won = r.state === "win";
-  const record = (save.records[recordKey(r.mode, !!r.net)] ??= {
+  const record = (save.records[recordKey(r.mode, !!r.net, r.trip.region)] ??= {
     best: 0,
     kills: 0,
     wins: 0,
@@ -208,9 +215,10 @@ function resultPanel() {
     "result",
     r.state === "win" ? "森林重见光明" : r.state === "end" ? "冒险结束" : "蘑菇倒下了",
     `
- <p>${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
+ <p>${regions[r.trip.region].name}　·　${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
  <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
  <p>首领 ${r.bosses}　·　精英 ${r.eliteKills}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
+ <p>宝匣 ${r.trip.opened}　·　奇遇 ${r.trip.completed}　·　购买 ${r.trip.purchases} 件</p>
  <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}）</small></div>
  <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
  <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>

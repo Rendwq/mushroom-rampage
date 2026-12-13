@@ -22,6 +22,7 @@ try {
 }
 if (!Object.hasOwn(modes, save.mode)) save.mode = "normal";
 networkChoice = !!save.network;
+regionChoice = regionIds.includes(save.region) ? save.region : "forest";
 save.records ??= {};
 if (!save.records.normal) {
   if (save.bestKills >= 100 && !save.badges.includes("first")) save.badges.push("first");
@@ -121,7 +122,10 @@ function start(restored = null, sandbox = false) {
   $("tools").hidden = true;
   $("hud").hidden = false;
   screen = "play";
-  run = restored ?? new Run(save.hero, save.charm, sandbox ? selection : save.mode, networkChoice);
+  run =
+    restored ??
+    new Run(save.hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
+  regionChoice = run.trip.region;
   networkChoice = !!run.net;
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
   $("lab").hidden = !sandbox;
@@ -134,7 +138,8 @@ function start(restored = null, sandbox = false) {
   render(run);
   if (sandbox) return labPanel();
   if (restored) {
-    if (run.state === "draft") draftPanel();
+    if (run.state === "visit") visitPanel();
+    else if (run.state === "draft") draftPanel();
     else if (run.state === "relic") relicPanel();
     else pause();
   } else if (!writeSlot()) {
@@ -172,6 +177,7 @@ function button(label, action, cls = "", disabled = false) {
 }
 function drawHUD() {
   const r = run;
+  drawRadar(r);
   $("hp").firstElementChild.style.width = (100 * r.hp) / r.maxHP + "%";
   $("hp").lastElementChild.textContent = Math.ceil(r.hp) + " / " + r.maxHP;
   $("xp").firstElementChild.style.width = clamp((100 * r.xp) / r.need, 0, 100) + "%";
@@ -227,9 +233,9 @@ function drawHUD() {
   }
   $("toast").hidden = !!boss?.cast || r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
-  $("tips").hidden = r.t > 13 || !!boss;
+  $("tips").hidden = r.t > 13 || !!boss || !$("interact").hidden;
   $("tips").innerHTML =
-    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>G</kbd> 魔物　<kbd>Esc</kbd> 暂停";
+    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -343,6 +349,8 @@ function pause() {
     "pause",
     "冒险暂停",
     "<p>" +
+      regions[run.trip.region].name +
+      " · " +
       modeLabel(run) +
       "　·　" +
       (run.mode === "endless" ? "不断迎战，挑战生存纪录。" : "坚持 10 分钟，击败腐化树王。") +
@@ -352,7 +360,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 属性　·　N 共鸣　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -368,6 +376,12 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id === "atlas") return atlasPanel();
+  if (id.startsWith("trip-")) return tripAction(id.slice(5));
+  if (id.startsWith("region")) {
+    regionChoice = regionIds[Number(id.at(-1))];
+    return modePanel(selection);
+  }
   if (id === "guide") return openGuide();
   if (id.startsWith("guide-")) return guideAction(id);
   if (/^mode\d$/.test(id)) return modePanel(modeIds[+id.at(-1)]);
@@ -398,6 +412,7 @@ function action(id) {
   if (id === "launch" || id === "replace") {
     save.mode = selection;
     save.network = networkChoice;
+    save.region = regionChoice;
     storeSave();
     return start();
   }
@@ -460,6 +475,8 @@ $("continue").onclick = () => {
   if (slot) start(slot);
   else refreshContinue();
 };
+$("radar").onclick = () => atlasPanel();
+$("interact").onclick = () => tripAction("use");
 $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
@@ -501,6 +518,19 @@ document.addEventListener("keydown", (e) => {
   if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "atlas") {
+    if (k === "Escape" || k === "KeyV") return leaveAtlas();
+    if (k === "Enter" || k === "NumpadEnter") return tripAction("track");
+    if (k === "KeyT") return tripAction("travel");
+    if (k.startsWith("Arrow")) return mapArrow(k);
+    if (k !== "KeyM" && k !== "KeyF") return;
+  }
+  if (screen === "visit") {
+    if (k === "Escape") return tripAction("exit");
+    if (/^(Digit|Numpad)[123]$/.test(k)) return tripAction("buy" + (+k.at(-1) - 1));
+  }
+  if (k === "KeyV" && ["play", "lab", "pause"].includes(screen)) return atlasPanel();
+  if (screen === "play" && k === "KeyE" && nearbyNode(run) >= 0) return tripAction("use");
   if (screen === "guide") {
     if (["KeyG", "Escape"].includes(k)) return closeGuide();
     if (["ArrowLeft", "ArrowRight"].includes(k))
@@ -544,6 +574,12 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (screen === "modes") {
+    if (k === "KeyQ" || k === "KeyE")
+      return action(
+        "region" +
+          ((regionIds.indexOf(regionChoice) + (k === "KeyQ" ? -1 : 1) + regionIds.length) %
+            regionIds.length),
+      );
     if (k === "KeyN") return action("network");
     if (k === "KeyB") return action("sandbox");
     if (/^(Digit|Numpad)[1-5]$/.test(k)) return modePanel(modeIds[+k.at(-1) - 1]);

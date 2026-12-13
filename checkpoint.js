@@ -2,14 +2,14 @@
 // One local slot, independent of unlocks. Rebuild transient rendering and collision data on load.
 const slotKey = "mushrun.adventure.v1";
 const entityKinds = { enemies: "mob", shots: "shot", loot: "loot", meteors: "meteor", fog: "fog" };
-const playable = ["play", "draft", "relic"];
+const playable = ["play", "draft", "relic", "visit"];
 let checkpointStatus = "",
   nextCheckpoint = 0;
 
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 3, data }, (_, value) =>
+  return JSON.stringify({ version: 4, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -21,7 +21,9 @@ function decodeRun(raw) {
   const validate = (ok) => {
     if (!ok) throw new Error("存档数据不完整");
   };
-  validate([1, 2, 3].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state));
+  validate(
+    [1, 2, 3, 4].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+  );
   if (version === 1) {
     d.net = null;
     d.combos = {};
@@ -163,6 +165,11 @@ function decodeRun(raw) {
         list.every((id) => Object.hasOwn(table, id)),
     );
   }
+  if (version < 4) {
+    validate(d.state !== "visit");
+    d.trip = freshTrip("forest", (d.uid + d.tick * 997) >>> 0);
+  }
+  validate(validTrip(d));
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;
@@ -221,7 +228,14 @@ function refreshContinue() {
   $("menu").classList.toggle("saved", !!slot);
   b.innerHTML = icon(slot ? heroes[slot.hero].icon : "echo") + "<strong>继续游戏</strong><span></span>";
   b.lastElementChild.textContent = slot
-    ? slot.rules.name + (slot.net ? " · 菌丝" : "") + " · 等级 " + slot.level + " · " + fmt(slot.t)
+    ? regions[slot.trip.region].name.slice(0, 2) +
+      " · " +
+      slot.rules.name +
+      (slot.net ? " · 菌丝" : "") +
+      " · Lv." +
+      slot.level +
+      " · " +
+      fmt(slot.t)
     : checkpointStatus || "暂无存档";
 }
 function saveAndExit() {

@@ -177,6 +177,105 @@ function sprite(id, frame = 0) {
       sprout(12, 5);
       break;
     }
+    case "trader":
+      r(3, 9, 18, 12, "#885036");
+      r(5, 10, 14, 8, ink);
+      r(3, 19, 18, 2, "#dc9147");
+      r(5, 2, 14, 4, "#863a47");
+      r(3, 5, 18, 3, wine);
+      for (let j = 0; j < 5; j++) {
+        const x = 2 + 4 * j;
+        r(x, 6, 4, 4, j % 2 ? cream : red);
+        r(x + 1, 10, 2, 1, j % 2 ? tan : wine);
+      }
+      oval(12, 15, 5, 4, tan);
+      r(7, 12, 10, 4, "#4d2c37");
+      eyes(12, cream, 2);
+      r(2, 17, 20, 2, gold);
+      r(4, 20, 16, 2, "#91422f");
+      orb(18, 16, 2, gold, orange);
+      break;
+    case "sand":
+      for (const [x, y] of [
+        [8, 8],
+        [16, 14],
+        [6, 17],
+      ]) {
+        for (let i = -4; i <= 4; i++)
+          r(x - 4 + Math.abs(i), y + i, 9 - 2 * Math.abs(i), 1, i < 0 ? cream : gold);
+        r(x - 1, y - 2, 3, 4, orange);
+      }
+      break;
+    case "relicStone":
+      r(4, 20, 16, 3, dark);
+      r(6, 18, 12, 3, grey);
+      r(6, 6, 12, 13, dark);
+      r(8, 3, 8, 16, "#674d93");
+      r(9, 1, 6, 3, grey);
+      r(7, 5, 10, 2, purple);
+      r(7, 6, 2, 11, grey);
+      for (let k = -4; k <= 4; k++)
+        r(
+          12 - Math.floor((4 - Math.abs(k)) * 0.77),
+          11 + k,
+          1 + 2 * Math.floor((4 - Math.abs(k)) * 0.77),
+          1,
+          "#fbb3ff",
+        );
+      r(12, 9, 1, 5, white);
+      break;
+    case "portal":
+      oval(12, 12, 10, 11, dark);
+      oval(12, 12, 8, 10, sky);
+      oval(12, 12, 6, 8, blue);
+      oval(12, 12, 5, 7, ink);
+      r(9, 9, 7, 2, sky);
+      r(14, 10, 2, 5, sky);
+      r(11, 14, 4, 2, sky);
+      r(10, 12, 2, 4, sky);
+      r(2, 20, 20, 3, grey);
+      r(4, 19, 16, 2, dark);
+      break;
+    case "geode":
+      for (const [x, y, k, v] of [
+        [5, 12, purple, "#eca7ff"],
+        [18, 10, blue, sky],
+        [11, 4, "#357fef", "#aaffff"],
+      ]) {
+        for (let j = y; j <= 20; j++) {
+          const w = Math.min(4, j - y + 1, 22 - j);
+          r(x - w, j, 2 * w, 1, k);
+          r(x - w, j, w, 1, v);
+        }
+        r(x - 1, y, 2, 5, white);
+      }
+      break;
+    case "furnace":
+      r(2, 18, 20, 4, dark);
+      r(5, 13, 14, 6, "#a44b35");
+      r(3, 13, 18, 2, gold);
+      for (const [x, y] of [
+        [6, 7],
+        [16, 5],
+        [11, 1],
+      ]) {
+        for (let j = y; j < 14; j++) {
+          const w = Math.min(4, j - y + 1);
+          r(x - w, j, 2 * w, 1, red);
+          r(x - w + 1, j, w, 1, orange);
+        }
+      }
+      r(9, 8, 5, 6, gold);
+      r(10, 10, 3, 4, cream);
+      r(10, 16, 4, 3, orange);
+      break;
+    case "compass":
+      oval(12, 12, 10, 10, gold);
+      oval(12, 12, 8, 8, dark);
+      line(12, 12, 16, 5, red, 2);
+      line(12, 12, 8, 19, white, 2);
+      r(10, 10, 5, 5, gold);
+      break;
     case "slime":
       oval(12, 17, 10, 4, jade);
       oval(12, 14 + f, 9, 7 - f, lime);

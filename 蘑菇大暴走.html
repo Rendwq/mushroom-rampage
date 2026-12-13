@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.5 · 魔物觉醒</title>
+    <title>蘑菇大暴走 V0.6 · 未知领域</title>
     <style>* {
   box-sizing: border-box;
   user-select: none;
@@ -1618,13 +1618,406 @@ button[data-action="end"] {
   margin: 0.2cqw 0;
   font-size: 1.12cqw;
 }
+
+/* 未知领域 */
+.plate:has(.departure) {
+  width: 86cqw;
+  padding: 1.5cqw 2.5cqw;
+}
+.departure {
+  display: grid;
+  grid-template-columns: 50cqw 1fr;
+  gap: 1.65cqw;
+  text-align: left;
+  margin-top: 0.84cqw;
+}
+.routeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f5deb1;
+  letter-spacing: 0.08cqw;
+  font-size: 1.28cqw;
+}
+.routeHead small {
+  font-size: 1cqw;
+  color: #abcbb9;
+}
+.departure .paths {
+  gap: 0.72cqw;
+}
+.departure .path {
+  padding: 1.27cqw 0 0.82cqw;
+}
+.departure .path img {
+  width: 4.05cqw;
+  height: 4.05cqw;
+}
+.departure .mission,
+.departure .history {
+  text-align: center;
+}
+.departure .mission {
+  padding: 1cqw;
+}
+.departure .mission p {
+  font-size: 1.06cqw;
+}
+.departure .ratings {
+  margin-top: 0.5cqw;
+  gap: 1.6cqw;
+  font-size: 1.03cqw;
+}
+.departure .network {
+  padding: 0.85cqw 0.78cqw;
+  gap: 0.72cqw;
+}
+.departure .network img {
+  width: 3.5cqw;
+  height: 3.5cqw;
+}
+.departure .history {
+  font-size: 1.07cqw;
+  margin-bottom: 0;
+}
+.districts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.04cqw;
+}
+.district {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  width: 100%;
+  flex: 1;
+  min-height: 8cqw;
+  padding: 0.4cqw 1.1cqw;
+  box-shadow: 0 0.28cqw #081919;
+  border: 0.15cqw solid #57746c;
+  background: #15322f;
+}
+.district canvas,
+.district:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.district:before {
+  content: "";
+  background: linear-gradient(95deg, #061c26e8, #081e31a1 60%, #04182034);
+  z-index: 1;
+}
+.district.current {
+  border-color: var(--tone);
+  box-shadow: 0 0.24cqw var(--tone);
+}
+.district div,
+.district small,
+.district b {
+  position: relative;
+  z-index: 2;
+}
+.district div {
+  display: flex;
+  gap: 0.7cqw;
+  align-items: center;
+  color: var(--tone);
+  font-size: 1.62cqw;
+  letter-spacing: 0.1cqw;
+}
+.district img {
+  width: 3.38cqw;
+  height: 3.38cqw;
+}
+.district small {
+  font-size: 1.08cqw;
+  color: #f3f5de;
+}
+.district b {
+  position: absolute;
+  top: 0.8cqw;
+  right: 0.9cqw;
+  color: var(--tone);
+}
+#radar,
+#interact,
+#terrainNote {
+  position: absolute;
+  background: #0a242aeb;
+  border: 0.12cqw solid #859573;
+  box-shadow: 0 0.23cqw #06191d;
+  border-radius: 0.45cqw;
+  font-size: 1cqw;
+  padding: 0.3cqw 0.48cqw;
+  pointer-events: auto;
+}
+#radar {
+  right: 1.6cqw;
+  top: 5.95cqw;
+  display: block;
+  width: 15.2cqw;
+  opacity: 0.94;
+  padding: 0.2cqw;
+}
+#radar canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+#radar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.47cqw;
+  color: #ffe8ae;
+  padding: 0.22cqw;
+}
+#radar img {
+  width: 1.5cqw;
+  height: 1.5cqw;
+}
+.trialMap {
+  display: flex;
+  gap: 0.5cqw;
+}
+.trialMap button {
+  flex: 1;
+  padding-inline: 0.3cqw;
+  white-space: nowrap;
+}
+.deal:disabled:not(.sold) {
+  opacity: 0.87;
+  filter: none;
+  cursor: not-allowed;
+}
+.deal:disabled:not(.sold) b {
+  color: #ffbc91;
+}
+.mapPin.finished {
+  cursor: pointer;
+}
+#hud:has(#lab:not([hidden])) #radar {
+  top: 8.95cqw;
+}
+#interact,
+#terrainNote {
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 2.95cqw;
+  padding: 0.28cqw 0.9cqw;
+  bottom: 10cqw;
+  color: #fff6c5;
+  font-size: 1.28cqw;
+  border-color: #ffe78f;
+}
+#interact img {
+  width: 2.1cqw;
+  height: 2.1cqw;
+}
+#terrainNote {
+  bottom: 14cqw;
+  min-height: 0;
+  font-size: 1.14cqw;
+  pointer-events: none;
+  color: #a8f5ff;
+  border-color: #82eeff;
+}
+#terrainNote.warn {
+  background: #872638;
+  color: #fff498;
+  border-color: #ffac67;
+}
+.plate:has(.atlasGrid) {
+  width: 84cqw;
+}
+.atlasGrid {
+  display: grid;
+  grid-template-columns: 54cqw 1fr;
+  align-items: stretch;
+  gap: 1.2cqw;
+  margin: 1.5cqw 0;
+}
+.mapBoard {
+  position: relative;
+  align-self: center;
+  outline: 0.16cqw solid #a7bc91;
+  box-shadow: 0 0 0 0.4cqw #061718;
+}
+.mapBoard canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+.mapPin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  width: 3.38cqw;
+  height: 3.38cqw;
+  min-height: 0;
+  border: 0.14cqw solid var(--tone);
+  border-radius: 50%;
+  background: #102328ec;
+  box-shadow: 0 0.16cqw #03131a;
+  color: var(--tone);
+  font-size: 1.6cqw;
+}
+.mapPin img {
+  width: 2.44cqw;
+  height: 2.44cqw;
+}
+.mapPin.finished {
+  opacity: 0.6;
+}
+.mapPin.pinFocus,
+.mapPin:hover,
+.mapPin:active {
+  transform: translate(-50%, -50%) scale(1.14);
+  outline: 0.19cqw solid #ffe18d;
+  outline-offset: 0.22cqw;
+  opacity: 1;
+}
+.mapSide {
+  padding: 1cqw 1.18cqw;
+  background: #0b292b;
+  border-radius: 0.4cqw;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0.58cqw;
+}
+.mapSide p,
+.mapSide h3 {
+  font-size: 1.12cqw;
+  margin: 0;
+}
+.mapSide h3 {
+  font-size: 1.42cqw;
+  color: #ffe09c;
+}
+.mapSide small {
+  font-size: 1.06cqw;
+  color: #c2d6cc;
+}
+.mapSide strong,
+.mapLegend span {
+  display: flex;
+  align-items: center;
+  gap: 0.62cqw;
+}
+.mapSide img {
+  width: 2.42cqw;
+  height: 2.42cqw;
+}
+.mapLegend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.34cqw;
+  font-size: 1.08cqw;
+  border-block: 0.12cqw solid #345955;
+  padding: 0.6cqw 0;
+}
+.mapSide button {
+  font-size: 1.15cqw;
+  min-height: 3.12cqw;
+}
+.mapSide .primary {
+  margin-top: auto;
+}
+.plate:has(.dealList) {
+  width: 72cqw;
+}
+.host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.45cqw;
+  text-align: left;
+  color: #ebedd2;
+  font-size: 1.2cqw;
+}
+.host > img {
+  width: 6.1cqw;
+  height: 6.1cqw;
+  filter: drop-shadow(0 0.32cqw 0.1cqw #08171a);
+}
+.host small {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+  margin-top: 0.55cqw;
+  color: #ffe18c;
+  font-size: 1.2cqw;
+}
+.host small img {
+  width: 1.8cqw;
+  height: 1.8cqw;
+}
+.dealList {
+  display: flex;
+  gap: 1.25cqw;
+  margin: 1.4cqw 0;
+}
+.deal {
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: linear-gradient(#225044, #0d292a);
+  border: 0.15cqw solid #b7af75;
+  box-shadow: 0 0.32cqw #071d1c;
+  height: 22cqw;
+  padding: 1.5cqw 0.96cqw 0.92cqw;
+  gap: 0.5cqw;
+}
+.dealArt {
+  width: 7cqw;
+  height: 7cqw;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#b5bf6b45, transparent 70%);
+}
+.dealArt img {
+  width: 5.95cqw;
+  height: 5.95cqw;
+  filter: drop-shadow(0 0.28cqw 0.1cqw #082327);
+}
+.deal kbd {
+  position: absolute;
+  top: 0.85cqw;
+  left: 0.85cqw;
+}
+.deal strong {
+  color: #ffde8f;
+  font-size: 1.62cqw;
+}
+.deal p {
+  margin: 0;
+  font-size: 1.12cqw;
+}
+.deal b {
+  margin-top: auto;
+  width: 100%;
+  font-size: 1.2cqw;
+  padding: 0.62cqw;
+  background: #0a1d22;
+  color: #98f7c0;
+}
+.deal .blood {
+  color: #ffa59f;
+}
 </style>
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>魔物觉醒　V0.5</div>
+        <div class="version"><i data-icon="crystal"></i>未知领域　V0.6</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -1658,6 +2051,9 @@ button[data-action="end"] {
           <b id="level"></b>
         </div>
         <div id="timer"></div>
+        <button id="radar" title="查看区域地图 (V)"><canvas width="320" height="180"></canvas><span></span></button>
+        <button id="interact" hidden></button>
+        <div id="terrainNote" hidden></div>
         <button id="roots" hidden></button>
         <button id="lab" hidden></button>
         <button id="profile"><i data-icon="hero"></i>人物面板 <kbd>Tab</kbd></button>
@@ -2103,6 +2499,105 @@ function sprite(id, frame = 0) {
       sprout(12, 5);
       break;
     }
+    case "trader":
+      r(3, 9, 18, 12, "#885036");
+      r(5, 10, 14, 8, ink);
+      r(3, 19, 18, 2, "#dc9147");
+      r(5, 2, 14, 4, "#863a47");
+      r(3, 5, 18, 3, wine);
+      for (let j = 0; j < 5; j++) {
+        const x = 2 + 4 * j;
+        r(x, 6, 4, 4, j % 2 ? cream : red);
+        r(x + 1, 10, 2, 1, j % 2 ? tan : wine);
+      }
+      oval(12, 15, 5, 4, tan);
+      r(7, 12, 10, 4, "#4d2c37");
+      eyes(12, cream, 2);
+      r(2, 17, 20, 2, gold);
+      r(4, 20, 16, 2, "#91422f");
+      orb(18, 16, 2, gold, orange);
+      break;
+    case "sand":
+      for (const [x, y] of [
+        [8, 8],
+        [16, 14],
+        [6, 17],
+      ]) {
+        for (let i = -4; i <= 4; i++)
+          r(x - 4 + Math.abs(i), y + i, 9 - 2 * Math.abs(i), 1, i < 0 ? cream : gold);
+        r(x - 1, y - 2, 3, 4, orange);
+      }
+      break;
+    case "relicStone":
+      r(4, 20, 16, 3, dark);
+      r(6, 18, 12, 3, grey);
+      r(6, 6, 12, 13, dark);
+      r(8, 3, 8, 16, "#674d93");
+      r(9, 1, 6, 3, grey);
+      r(7, 5, 10, 2, purple);
+      r(7, 6, 2, 11, grey);
+      for (let k = -4; k <= 4; k++)
+        r(
+          12 - Math.floor((4 - Math.abs(k)) * 0.77),
+          11 + k,
+          1 + 2 * Math.floor((4 - Math.abs(k)) * 0.77),
+          1,
+          "#fbb3ff",
+        );
+      r(12, 9, 1, 5, white);
+      break;
+    case "portal":
+      oval(12, 12, 10, 11, dark);
+      oval(12, 12, 8, 10, sky);
+      oval(12, 12, 6, 8, blue);
+      oval(12, 12, 5, 7, ink);
+      r(9, 9, 7, 2, sky);
+      r(14, 10, 2, 5, sky);
+      r(11, 14, 4, 2, sky);
+      r(10, 12, 2, 4, sky);
+      r(2, 20, 20, 3, grey);
+      r(4, 19, 16, 2, dark);
+      break;
+    case "geode":
+      for (const [x, y, k, v] of [
+        [5, 12, purple, "#eca7ff"],
+        [18, 10, blue, sky],
+        [11, 4, "#357fef", "#aaffff"],
+      ]) {
+        for (let j = y; j <= 20; j++) {
+          const w = Math.min(4, j - y + 1, 22 - j);
+          r(x - w, j, 2 * w, 1, k);
+          r(x - w, j, w, 1, v);
+        }
+        r(x - 1, y, 2, 5, white);
+      }
+      break;
+    case "furnace":
+      r(2, 18, 20, 4, dark);
+      r(5, 13, 14, 6, "#a44b35");
+      r(3, 13, 18, 2, gold);
+      for (const [x, y] of [
+        [6, 7],
+        [16, 5],
+        [11, 1],
+      ]) {
+        for (let j = y; j < 14; j++) {
+          const w = Math.min(4, j - y + 1);
+          r(x - w, j, 2 * w, 1, red);
+          r(x - w + 1, j, w, 1, orange);
+        }
+      }
+      r(9, 8, 5, 6, gold);
+      r(10, 10, 3, 4, cream);
+      r(10, 16, 4, 3, orange);
+      break;
+    case "compass":
+      oval(12, 12, 10, 10, gold);
+      oval(12, 12, 8, 8, dark);
+      line(12, 12, 16, 5, red, 2);
+      line(12, 12, 8, 19, white, 2);
+      r(10, 10, 5, 5, gold);
+      break;
     case "slime":
       oval(12, 17, 10, 4, jade);
       oval(12, 14 + f, 9, 7 - f, lime);
@@ -2907,6 +3402,365 @@ function monsterMotion(r, e, d) {
 }
 </script>
     <script>"use strict";
+const regions = {
+  forest: {
+    name: "青苔森林",
+    icon: "leaf",
+    tone: "#a7ed86",
+    tag: "林间寻宝",
+    desc: "平坦开阔，适合自由探索。",
+  },
+  cave: {
+    name: "月辉晶窟",
+    icon: "geode",
+    tone: "#7ae9ff",
+    tag: "晶泉守护",
+    desc: "晶泉提供 3 秒无敌，14 秒回充。",
+  },
+  forge: {
+    name: "熔火遗城",
+    icon: "furnace",
+    tone: "#ffad67",
+    tag: "熔炉过载",
+    desc: "炉内伤害 +35%，每 8 秒喷发。",
+  },
+};
+const regionIds = Object.keys(regions);
+const landmarks = {
+  trader: { name: "星砂商人", icon: "trader", color: "#ffd06a", hint: "消耗星砂购买补给、强化或遗物" },
+  cache: { name: "遗落宝匣", icon: "chest", color: "#85f5b5", hint: "取得 10 星砂，恢复 20 生命" },
+  story: { name: "林野奇遇", icon: "relicStone", color: "#e1adff", hint: "选择一项交易，也可以放弃" },
+  gate: { name: "双生传送门", icon: "portal", color: "#7ce4ff", hint: "穿过传送门前往地图另一端" },
+};
+// title, encounter, two [caption, icon, cost, reward, operation, amount].
+const stories = [
+  [
+    "饥饿的石像",
+    "石像张开手掌，掌心浮现一枚金色孢子。",
+    [
+      ["献出生命", "power", -24, "全部伤害 +20%", "force", 2],
+      ["取走供品", "sand", 0, "获得 9 星砂", "sand", 9],
+    ],
+  ],
+  [
+    "停摆的时钟",
+    "一只怀表卡在树根间，拨动指针或许能换回失去的时间。",
+    [
+      ["拨快指针", "bell", 12, "攻击频率 +15%", "quick", 3],
+      ["拆下发条", "echo", 0, "升级刷新 +1 次", "roll", 1],
+    ],
+  ],
+  [
+    "泉水的回声",
+    "泉眼中映出两种未来。你只能带走其中一份。",
+    [
+      ["灌溉菌盖", "heart", 8, "生命上限 +30，回复 30", "vital", 3],
+      ["饮下泉水", "drop", 0, "回复 40 生命", "heal", 40],
+    ],
+  ],
+  [
+    "流星许愿井",
+    "井底有一道微弱的光，正回应着你的心跳。",
+    [
+      ["摘下流星", "starfire", -30, "流星砂遗物 +1 层", "starfire", 1],
+      ["打捞星屑", "sand", 0, "获得 12 星砂", "sand", 12],
+    ],
+  ],
+  [
+    "长眠的旅人",
+    "旅人将一页旧地图和一袋种子留在了路边。",
+    [
+      ["解读地图", "compass", 6, "揭示全部地点，刷新 +2 次", "reveal", 2],
+      ["播下种子", "bell", 0, "攻击频率 +5%", "quick", 1],
+    ],
+  ],
+  [
+    "月牙赌约",
+    "一只银狐叼着月牙石，等你开出价码。",
+    [
+      ["缔结契约", "fang", 18, "月牙石遗物 +1 层", "fang", 1],
+      ["接受祝福", "power", 0, "全部伤害 +10%", "force", 1],
+    ],
+  ],
+];
+const wares = {
+  heal: ["甘露瓶", "heart", 5, "回复 45 生命", 45],
+  roll: ["重抽券", "echo", 7, "升级刷新 +2 次", 2],
+  force: ["野性力量", "power", 12, "全部伤害 +10%", 1],
+  quick: ["轻快节拍", "bell", 12, "攻击频率 +10%", 2],
+  vital: ["茁壮成长", "heart", 10, "生命上限 +20，回复 20", 2],
+};
+for (const [id, c] of Object.entries(relics)) wares[id] = [c.name, c.icon, 22, c.desc, 1];
+let tripCounter = 0;
+function tripRandom(seed) {
+  return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+}
+function freshTrip(region = "forest", seed = (Date.now() + ++tripCounter) >>> 0) {
+  const rand = tripRandom(seed),
+    take = (a) => a.splice(Math.floor(rand() * a.length), 1)[0];
+  const nodes = [],
+    fields = [],
+    slots = [],
+    events = stories.map((_, i) => i),
+    treasure = Object.keys(relics);
+  let traderNo = 0;
+  const gates = rand() < 0.5 ? [0, 14] : [4, 10];
+  const traders = take([
+    [6, 8],
+    [2, 12],
+    [6, 12],
+    [2, 8],
+    [6, 2],
+    [8, 12],
+  ]);
+  const firstWare = rand() < 0.5 ? ["roll", "heal"] : ["heal", "roll"];
+  for (let j = 0; j < 3; j++)
+    for (let i = 0; i < 5; i++) {
+      if (i === 2 && j === 1) continue;
+      const k = j * 5 + i;
+      const node = {
+        x: 320 + i * 640 + Math.round(rand() * 200 - 100),
+        y: 300 + j * 600 + Math.round(rand() * 180 - 90),
+        kind: "cache",
+        seen: false,
+        done: false,
+      };
+      nodes.push(node);
+      if (traders.includes(k)) {
+        node.kind = "trader";
+        node.seen = true;
+        node.stock = [firstWare[traderNo++], take(["force", "quick", "vital"]), take(treasure)];
+        node.sold = [false, false, false];
+      } else if (gates.includes(k)) {
+        node.kind = "gate";
+        node.seen = true;
+      } else slots.push(node);
+    }
+  while (events.length) {
+    const n = take(slots);
+    n.kind = "story";
+    n.story = take(events);
+  }
+  if (region !== "forest")
+    for (const y of [600, 1200])
+      for (const x of [640, 1280, 1920, 2560]) {
+        fields.push({
+          x: x + Math.round(rand() * 120 - 60),
+          y: y + Math.round(rand() * 120 - 60),
+          ready: 0,
+        });
+      }
+  return {
+    region,
+    seed,
+    nodes,
+    fields,
+    gateReady: 0,
+    sand: 12,
+    visiting: -1,
+    tracking: -1,
+    purchases: 0,
+    completed: 0,
+    opened: 0,
+    cycle: 0,
+  };
+}
+function validTrip(r) {
+  const t = r.trip;
+  const index = (k) => Number.isSafeInteger(k) && k >= -1 && k < 14;
+  const natural = (v) => Number.isSafeInteger(v) && v >= 0;
+  const located = (p) =>
+    p && Number.isFinite(p.x) && Number.isFinite(p.y) && p.x > 0 && p.x < W && p.y > 0 && p.y < H;
+  if (
+    !t ||
+    !regionIds.includes(t.region) ||
+    ![t.seed, t.sand, t.gateReady, t.purchases, t.completed, t.opened, t.cycle].every(natural) ||
+    !index(t.visiting) ||
+    !index(t.tracking) ||
+    !Array.isArray(t.nodes) ||
+    t.nodes.length !== 14 ||
+    !Array.isArray(t.fields) ||
+    t.fields.length !== (t.region === "forest" ? 0 : 8) ||
+    !t.fields.every((p) => located(p) && natural(p.ready))
+  )
+    return false;
+  // Check persisted values directly so future layout changes do not invalidate saved adventures.
+  if (
+    !t.nodes.every((n) => {
+      return (
+        located(n) &&
+        Object.hasOwn(landmarks, n.kind) &&
+        (n.kind !== "story" || (natural(n.story) && n.story < stories.length)) &&
+        typeof n.done === "boolean" &&
+        typeof n.seen === "boolean" &&
+        (n.kind !== "trader" ||
+          (Array.isArray(n.stock) &&
+            n.stock.length === 3 &&
+            n.stock.every((id) => Object.hasOwn(wares, id)) &&
+            Array.isArray(n.sold) &&
+            n.sold.length === 3 &&
+            n.sold.every((b) => typeof b === "boolean")))
+      );
+    })
+  )
+    return false;
+  for (const [kind, count] of Object.entries({ gate: 2, story: 6, trader: 2, cache: 4 }))
+    if (t.nodes.filter((n) => n.kind === kind).length !== count) return false;
+  const visit = t.nodes[t.visiting];
+  return r.state === "visit"
+    ? visit &&
+        !visit.done &&
+        ["story", "trader"].includes(visit.kind) &&
+        distance2(visit, r) <= 100 ** 2
+    : t.visiting === -1;
+}
+const FIELD_RADIUS = 116;
+const inField = (r) => r.trip.fields.find((f) => distance2(f, r) <= FIELD_RADIUS ** 2);
+const nearbyNode = (r) => r.trip.nodes.findIndex((n) => !n.done && distance2(r, n) <= 100 ** 2);
+function tripStep(r) {
+  const t = r.trip;
+  if (r.tick % 12 === 0) {
+    for (const n of t.nodes)
+      if (!n.seen && distance2(n, r) < 425 ** 2) {
+        n.seen = true;
+        if (r.until < r.t && !r.enemies.some((e) => e.boss))
+          r.message("发现 · " + (n.kind === "story" ? stories[n.story][0] : landmarks[n.kind].name));
+      }
+    // Merchants restock on each new endless round after the first.
+    if (r.round >= 2 && t.cycle !== r.round) {
+      t.cycle = r.round;
+      for (const n of t.nodes)
+        if (n.kind === "trader") {
+          n.sold.fill(false);
+          n.done = false;
+        }
+      r.message("新一轮开始 · 商人已补货");
+    }
+  }
+  if (t.region === "forest") return;
+  const field = inField(r);
+  if (t.region === "cave" && field && r.tick >= field.ready) {
+    field.ready = r.tick + 840;
+    r.inv = Math.max(r.inv, 3);
+    r.ring(field, FIELD_RADIUS, "#80f6ff");
+    r.message("月辉晶泉 · 无敌 3 秒");
+  }
+  if (t.region === "forge" && r.tick % 480 === 0) {
+    for (const f of t.fields)
+      if (distance2(r, f) < 950 ** 2) {
+        r.ring(f, FIELD_RADIUS, "#ff6838");
+        r.burst(f, "#ffad47", 14);
+      }
+    if (field) r.hurtBy(24 * r.rules.damage);
+  }
+}
+function travelTo(r, n) {
+  r.x = n.x;
+  r.y = n.y + 60;
+  r.inv = Math.max(0.85, r.inv);
+  r.dash = 0;
+  r.wantDash = false;
+  n.seen = true;
+  // Start a separate mycelium trail instead of drawing a strand across the world.
+  if (r.net) {
+    r.net.last = -1;
+    r.net.active = false;
+  }
+}
+function openNode(r) {
+  if (r.state !== "play") return;
+  const t = r.trip,
+    i = nearbyNode(r),
+    n = t.nodes[i];
+  if (!n) return;
+  if (n.kind === "gate" && t.gateReady > r.tick) return;
+  n.seen = true;
+  if (t.tracking === i) t.tracking = -1;
+  if (n.kind === "cache") {
+    t.sand += 10;
+    t.opened++;
+    r.heal(20);
+    n.done = true;
+    r.message("宝匣 · 星砂 +10　恢复 20 生命");
+    r.burst(n, "#ffc547", 13);
+  } else if (n.kind === "gate") {
+    const other = t.nodes.find((m) => m.kind === "gate" && m !== n);
+    t.gateReady = r.tick + 180;
+    travelTo(r, other);
+    r.ring(r, 88, "#74eeff");
+    r.message("双生传送门 · 已抵达彼端");
+  } else {
+    t.visiting = i;
+    r.state = "visit";
+  }
+  sound("select");
+}
+function closeNode(r) {
+  r.trip.visiting = -1;
+  r.state = "play";
+}
+function grantTrip(r, id, count) {
+  if (id === "sand") r.trip.sand += count;
+  else if (id === "heal") r.heal(count);
+  else if (id === "roll" || id === "reveal") {
+    r.rolls += count;
+    if (id === "reveal") for (const n of r.trip.nodes) n.seen = true;
+  } else if (relics[id]) r.grantRelic(id);
+  else {
+    r.l[id] += count;
+    if (id === "vital") r.heal(10 * count);
+  }
+  r.revision++;
+}
+function visitChoices(r) {
+  const n = r.trip.nodes[r.trip.visiting];
+  if (!n || n.done) return [];
+  if (n.kind === "trader")
+    return n.stock.map((id, i) => {
+      const [name, icon, price, text, count] = wares[id];
+      return { name, icon, price, text, count, id, sold: n.sold[i], blood: 0 };
+    });
+  return stories[n.story][2].map(([name, icon, fee, text, id, count]) => ({
+    name,
+    icon,
+    price: Math.max(0, fee),
+    blood: Math.max(0, -fee),
+    text,
+    id,
+    count,
+  }));
+}
+function blockedChoice(r, c) {
+  if (c.sold) return "已售出";
+  if (c.price > r.trip.sand) return "星砂不足";
+  if (c.blood >= r.hp) return "生命不足";
+  if (c.id === "heal" && r.hp >= r.maxHP) return "生命已满";
+  return "";
+}
+function takeVisit(r, i) {
+  if (r.state !== "visit") return false;
+  const t = r.trip,
+    n = t.nodes[t.visiting],
+    c = visitChoices(r)[i];
+  if (!c || blockedChoice(r, c)) return false;
+  t.sand -= c.price;
+  r.hp -= c.blood;
+  grantTrip(r, c.id, c.count);
+  if (n.kind === "trader") {
+    n.sold[i] = true;
+    t.purchases++;
+    n.done = n.sold.every(Boolean);
+  } else {
+    n.done = true;
+    t.completed++;
+  }
+  if (n.done) closeNode(r);
+  r.message(c.name + " · " + (relics[c.id] ? "遗物 +1 层" : c.text));
+  sound("select");
+  return true;
+}
+</script>
+    <script>"use strict";
 const W = 3200,
   H = 1800,
   STEP = 1 / 60,
@@ -3003,7 +3857,8 @@ class Run {
   pulses = 0;
   combos = {};
   focus = "";
-  constructor(hero = 0, charm = 0, mode = "normal", network = false) {
+  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest") {
+    this.trip = freshTrip(region);
     this.net = network ? newColony() : null;
     this.mode = mode;
     this.rules = modes[mode];
@@ -3037,6 +3892,7 @@ class Run {
         this.l.force * 0.1 +
         this.relics.sun * 0.25 +
         Math.max(0, this.relics.starfire - 4) * 0.2) *
+      (this.trip.region === "forge" && inField(this) ? 1.35 : 1) *
       (this.l.pact ? 1.45 : 1) *
       (this.l.rage && this.hp < this.maxHP / 2 ? 2 : 1)
     );
@@ -3281,6 +4137,7 @@ class Run {
   }
   die(e) {
     this.kills++;
+    this.trip.sand += Number(this.kills % 15 === 0) + (e.elite ? 4 : e.boss ? 10 : 0);
     if (this.net) nourish(this);
     endEnemySpells(this, e);
     if (e.boss) this.bosses++;
@@ -3743,13 +4600,16 @@ class Run {
         else if (this.t - o.born > 120) o.dead = true;
       }
   }
+  grantRelic(id) {
+    this.relics[id]++;
+    if (id === "nectar") this.heal(40);
+    if (id === "sun") this.rolls++;
+  }
   claim(i) {
     if (this.state !== "relic" || !this.reward[i]) return;
     const id = this.reward[i];
-    this.relics[id]++;
+    this.grantRelic(id);
     this.revision++;
-    if (id === "nectar") this.heal(40);
-    if (id === "sun") this.rolls++;
     this.inv = Math.max(this.inv, 1);
     this.reward = [];
     this.state = "play";
@@ -3762,6 +4622,8 @@ class Run {
     this.t = ++this.tick * STEP;
     this.director();
     this.move();
+    tripStep(this);
+    if (this.state !== "play") return;
     resolveHazards(this);
     if (this.state !== "play") return;
     for (const e of this.enemies) this.enemyStep(e);
@@ -4127,7 +4989,7 @@ function render(run) {
   );
   g.fillStyle = "#19432c";
   g.fillRect(0, 0, W, H);
-  if (ground.naturalWidth) g.drawImage(ground, 0, 0, W, H);
+  drawGround(run);
   const visible = (p) =>
     p.x > cam.x - 90 && p.x < cam.x + 1370 && p.y > cam.y - 90 && p.y < cam.y + 810;
   if (run.mode === "nightmare" || run.round >= 2) {
@@ -4135,6 +4997,7 @@ function render(run) {
     g.fillRect(cam.x, cam.y, 1280, 720);
   }
   if (run.net) drawColony(run, cam);
+  drawSites(run, visible);
   if (run.curse) {
     const p = run.curse;
     circle(p, p.r, "#ed113441");
@@ -4469,7 +5332,7 @@ function colonyPhoto(r) {
   g.drawImage(sprite(heroes[r.hero].icon), 24, 755, 100, 100);
   g.font = "bold 32px Microsoft YaHei";
   g.fillStyle = "#ffe495";
-  g.fillText("蘑菇大暴走　·　菌落手记", 150, 779);
+  g.fillText("蘑菇大暴走　·　" + regions[r.trip.region].name + "　·　菌落手记", 150, 779);
   g.font = "bold 22px Microsoft YaHei";
   g.fillStyle = "#ebf6dc";
   g.fillText(
@@ -4577,14 +5440,14 @@ function drawAffix(e) {
 // One local slot, independent of unlocks. Rebuild transient rendering and collision data on load.
 const slotKey = "mushrun.adventure.v1";
 const entityKinds = { enemies: "mob", shots: "shot", loot: "loot", meteors: "meteor", fog: "fog" };
-const playable = ["play", "draft", "relic"];
+const playable = ["play", "draft", "relic", "visit"];
 let checkpointStatus = "",
   nextCheckpoint = 0;
 
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 3, data }, (_, value) =>
+  return JSON.stringify({ version: 4, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -4596,7 +5459,9 @@ function decodeRun(raw) {
   const validate = (ok) => {
     if (!ok) throw new Error("存档数据不完整");
   };
-  validate([1, 2, 3].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state));
+  validate(
+    [1, 2, 3, 4].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+  );
   if (version === 1) {
     d.net = null;
     d.combos = {};
@@ -4738,6 +5603,11 @@ function decodeRun(raw) {
         list.every((id) => Object.hasOwn(table, id)),
     );
   }
+  if (version < 4) {
+    validate(d.state !== "visit");
+    d.trip = freshTrip("forest", (d.uid + d.tick * 997) >>> 0);
+  }
+  validate(validTrip(d));
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;
@@ -4796,7 +5666,14 @@ function refreshContinue() {
   $("menu").classList.toggle("saved", !!slot);
   b.innerHTML = icon(slot ? heroes[slot.hero].icon : "echo") + "<strong>继续游戏</strong><span></span>";
   b.lastElementChild.textContent = slot
-    ? slot.rules.name + (slot.net ? " · 菌丝" : "") + " · 等级 " + slot.level + " · " + fmt(slot.t)
+    ? regions[slot.trip.region].name.slice(0, 2) +
+      " · " +
+      slot.rules.name +
+      (slot.net ? " · 菌丝" : "") +
+      " · Lv." +
+      slot.level +
+      " · " +
+      fmt(slot.t)
     : checkpointStatus || "暂无存档";
 }
 function saveAndExit() {
@@ -5136,7 +6013,9 @@ function rewardPanel(relic) {
     <script>"use strict";
 const modeIds = Object.keys(modes);
 let networkChoice = false;
-const recordKey = (mode, network) => mode + (network ? ".net" : "");
+let regionChoice = "forest";
+const recordKey = (mode, network, region = "forest") =>
+  mode + (network ? ".net" : "") + (region === "forest" ? "" : "." + region);
 let selection = "normal",
   detail = 0,
   preview = null;
@@ -5147,12 +6026,13 @@ const modeLabel = (r) =>
 function modePanel(id = save.mode) {
   selection = id;
   const m = modes[id],
-    record = save.records[recordKey(id, networkChoice)] || {},
+    record = save.records[recordKey(id, networkChoice, regionChoice)] || {},
     hero = heroes[save.hero];
   panel(
     "modes",
     "选择冒险模式",
     `
+    <div class="departure"><div class="settings"><div class="routeHead"><strong>冒险难度</strong><small>← →　/　1 – 5</small></div>
     <div class="paths">
     ${modeIds
       .map((key, i) => {
@@ -5184,16 +6064,19 @@ function modePanel(id = save.mode) {
     </div>
     <button role="switch" aria-checked="${networkChoice}" class="network" data-action="network">
       ${icon("colony")}<span><strong>菌丝网络 <kbd>N</kbd></strong>
-      <small>移动铺设菌丝，击败敌人长出小菇。回到菌落可加速攻击、回复生命。</small></span>
+      <small>移动铺设菌丝，回到菌落提高攻速并回血。</small></span>
       <b>${networkChoice ? "已开启" : "已关闭"}</b><i></i>
     </button>
     <p class="history">${icon("cup")} 最久 ${fmt(record.best || 0)}　 ·　最高击败 ${record.kills || 0}　 ·　${id === "endless" ? "最高轮次 " + (record.round || 0) : "通关 " + (record.wins || 0) + " 次"}</p>
+    </div><div class="districts"><div class="routeHead"><strong>出发区域</strong><small>Q　/　E</small></div>
+    ${regionIds.map((id, i) => regionCard(id, i)).join("")}</div></div>
     <div class="row"><button data-action="preview">${icon(hero.icon)}${hero.name} · 人物面板</button>
     ${button(icon("crystal") + "沙盒试炼　B", "sandbox", "labBtn")}
     ${button("出发　Enter", "launch", "primary")}</div>
-    <p class="help">← → 或 1 至 5 切换模式　·　沙盒可自由搭配，不影响冒险存档</p>`,
+    <p class="help">V 查看区域地图　·　E 与地点互动　·　沙盒可自由传送，不影响冒险存档</p>`,
     "home",
   );
+  drawRegions();
 }
 function relicPanel() {
   rewardPanel(true);
@@ -5254,7 +6137,8 @@ function stats(n = 0, initial) {
   if (screen !== "stats") {
     prevScreen = screen;
     if (screen === "play") writeSlot();
-    if (screen === "modes") preview = new Run(save.hero, save.charm, selection, networkChoice);
+    if (screen === "modes")
+      preview = new Run(save.hero, save.charm, selection, networkChoice, regionChoice);
     else if (screen !== "result") run.state = "stats";
     keys.clear();
   }
@@ -5300,7 +6184,7 @@ function finish() {
   clearSlot();
   keys.clear();
   const won = r.state === "win";
-  const record = (save.records[recordKey(r.mode, !!r.net)] ??= {
+  const record = (save.records[recordKey(r.mode, !!r.net, r.trip.region)] ??= {
     best: 0,
     kills: 0,
     wins: 0,
@@ -5343,9 +6227,10 @@ function resultPanel() {
     "result",
     r.state === "win" ? "森林重见光明" : r.state === "end" ? "冒险结束" : "蘑菇倒下了",
     `
- <p>${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
+ <p>${regions[r.trip.region].name}　·　${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
  <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
  <p>首领 ${r.bosses}　·　精英 ${r.eliteKills}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
+ <p>宝匣 ${r.trip.opened}　·　奇遇 ${r.trip.completed}　·　购买 ${r.trip.purchases} 件</p>
  <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}）</small></div>
  <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
  <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>
@@ -5456,8 +6341,8 @@ function labPanel() {
     <div class="row">${button("跳到 04:00", "lab-240")}${button("跳到 10:00", "lab-600")}${button("召唤蛛后", "lab-queen")}${button("召唤树王", "lab-king")}
     ${button("养分 +30", "lab-grow", "", !r.net)}</div>
     </div>
-    <div class="row">${button("退出沙盒", "home")}${button("魔物图鉴　G", "guide")}${button("人物面板　Tab", "stats")}${button("进入战场　F2", "resume", "primary")}</div>
-    <p class="help">战斗中按 F2 或 Esc 调出沙盒　·　N 查看共鸣　·　锁级时暂停自动升级与祭坛</p>`,
+    <div class="row">${button("退出沙盒", "home")}${button("魔物图鉴　G", "guide")}${button("地图传送　V", "atlas")}${button("进入战场　F2", "resume", "primary")}</div>
+    <p class="help">F2 调出沙盒　·　Tab 查看属性　·　V 地图传送　·　锁级时暂停自动升级与祭坛</p>`,
     "resume",
   );
   $("labItem").onchange = (e) => {
@@ -5491,6 +6376,8 @@ function labJump(r, seconds) {
   r.cd = {};
   r.shieldCD = r.inv = r.dash = r.cool = r.until = r.spawnClock = r.pulses = 0;
   r.curse = r.shrine = null;
+  r.trip.gateReady = Math.max(0, r.trip.gateReady + r.tick - before);
+  for (const f of r.trip.fields) f.ready = Math.max(0, f.ready + r.tick - before);
   r.hazards = [];
   r.webUntil = 0;
   for (const key of [...Object.keys(entityKinds), "effects"]) clean(r[key], () => true);
@@ -5689,6 +6576,480 @@ function guideAction(id) {
 }
 </script>
     <script>"use strict";
+// Paint the two new environments once at 1/4 resolution. All slow detail is cached.
+const terrainCache = {};
+function terrain(region) {
+  if (region === "forest") return ground;
+  if (terrainCache[region]) return terrainCache[region];
+  const c = document.createElement("canvas"),
+    g = c.getContext("2d");
+  c.width = 800;
+  c.height = 450;
+  const hot = region === "forge",
+    rand = tripRandom(hot ? 702 : 613);
+  const rnd = (n) => Math.floor(rand() * n);
+  const rect = (x, y, w, h, color) => {
+    g.fillStyle = color;
+    g.fillRect(Math.round(x), Math.round(y), w, h);
+  };
+  const glow = (x, y, r, color) => {
+    const grad = g.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, color.slice(0, 7) + "00");
+    rect(x - r, y - r, r * 2, r * 2, grad);
+  };
+  const groundColors = hot
+    ? ["#251829", "#301e2d", "#382332", "#3a2734", "#442935"]
+    : ["#101732", "#131c3c", "#142348", "#182a50", "#192f55"];
+  rect(0, 0, 800, 450, groundColors[0]);
+  for (let y = 0; y < 450; y += 2)
+    for (let x = 0; x < 800; x += 2) {
+      const v =
+        Math.sin(x / 42 + Math.cos(y / 23)) + Math.sin(y / 18 + x / 39) + Math.cos(x / 16 - y / 11);
+      rect(x, y, 2, 2, groundColors[clamp(Math.floor(2 + v * 0.63 + rand()), 0, 4)]);
+    }
+  if (hot) {
+    for (let y = 0; y < 450; y += 13)
+      for (let x = -(y % 2) * 12; x < 800; x += 24) {
+        if (rand() < 0.12) continue;
+        rect(x, y, 23, 12, "#6b424623");
+        rect(x, y, 24, 1, "#160f2390");
+        rect(x, y, 1, 13, "#170f2190");
+        rect(x + 1, y + 1, 22, 1, "#c9866b26");
+        if (rand() < 0.17) rect(x + 2, y + 2, 2, 1, "#c0846040");
+      }
+  }
+  for (let i = 0; i < 21000; i++) {
+    const x = rnd(800),
+      y = rnd(450);
+    rect(x, y, 1 + rnd(4), 1 + rnd(2), rand() < 0.6 ? "#03082228" : hot ? "#cc72551a" : "#6883d91c");
+  }
+  for (let i = 0; i < 36; i++) {
+    let x = rnd(800),
+      y = rnd(450),
+      a = rand() * TAU;
+    for (let j = 0; j < 22; j++) {
+      const n = rnd(6) + 3;
+      for (let k = 0; k < n; k++) {
+        x += Math.cos(a);
+        y += Math.sin(a);
+        rect(x - 2, y - 2, 5, 5, hot ? "#8f342d30" : "#2856a821");
+        rect(x - 1, y - 1, 3, 3, hot ? "#6e252e" : "#133568");
+        rect(x, y, 1, 1, hot ? "#d35632" : "#308899");
+      }
+      a += rand() * 1.5 - 0.75;
+    }
+  }
+  for (let i = 0; i < 320; i++) {
+    const x = rnd(800),
+      y = rnd(450);
+    for (let j = 0; j < 4; j++) {
+      const u = x + rnd(20),
+        v = y + rnd(11),
+        w = rnd(6) + 2;
+      rect(u, v, w, 3, "#0b0e22aa");
+      rect(u + 1, v - 1, w - 1, 3, hot ? "#482d39" : "#232b51");
+      rect(u + 1, v - 1, w - 2, 1, hot ? "#714441" : "#344573");
+    }
+  }
+  for (let i = 0; i < 54; i++) {
+    const x = rnd(795),
+      y = rnd(449),
+      large = i < 16;
+    if (hot) {
+      const h = large ? 16 : 6;
+      rect(x - 9, y + 2, 20, 4, "#100f1bc0");
+      rect(x - 8, y, 16, 4, "#482933");
+      rect(x - 8, y, 16, 1, "#895243");
+      rect(x - 5, y - h, 10, h + 1, "#271728");
+      rect(x - 5, y - h, 2, h + 1, "#70403b");
+      rect(x - 2, y - h, 1, h, "#573132");
+      rect(x - 7, y - h - 1, 14, 4, "#492635");
+      rect(x - 7, y - h - 1, 14, 1, "#986043");
+      rect(x - 5, y - h - 2, 10, 2, "#1e1422");
+      if (large) {
+        glow(x, y - h, 21, "#fc552b77");
+        for (let k = 0; k < 6; k++) rect(x - 4 + rnd(7), y - h - 1 - rnd(4), 2, 3 + rnd(2), "#fa6a30");
+        rect(x - 2, y - h - 3, 4, 2, "#ffca53");
+        rect(x, y - h - 7, 1, 2, "#ffae52");
+        rect(x - 1, y - h + 5, 2, 7, "#e06738");
+        rect(x - 3, y - h + 7, 6, 2, "#e06738");
+      }
+    } else {
+      glow(x, y - 4, large ? 28 : 15, i % 2 ? "#2acbf84a" : "#a475ff5c");
+      for (let j = -1; j <= 1; j++) {
+        const h = (large ? 13 : 6) + rnd(5) - Math.abs(j) * 4;
+        const pal = i % 2 ? ["#254f9f", "#2a9ccc", "#7fdceb"] : ["#46338e", "#7354c9", "#bf90f9"];
+        for (let k = 0; k < h; k++) {
+          const w = Math.max(1, Math.min(large ? 3 : 2, h - k)),
+            u = x + j * (4 + Math.floor(k * 0.28));
+          rect(u - w, y - k, w * 2, 1, pal[0]);
+          rect(u - w, y - k, w, 1, pal[1]);
+          rect(u - w, y - k, 1, 1, pal[2]);
+        }
+        rect(x + j * (4 + Math.floor(h * 0.28)) - 1, y - h, 2, 2, "#aeeeff");
+      }
+    }
+  }
+  for (let i = 0; i < 520; i++) {
+    const x = rnd(800),
+      y = rnd(450);
+    glow(x, y, 5, hot ? "#ff75372e" : "#60d2ff35");
+    rect(x, y, 1, 1, hot ? "#d17a46" : "#658ebd");
+  }
+  return (terrainCache[region] = c);
+}
+function drawGround(r) {
+  const key = r.trip.region,
+    bg = terrain(key);
+  if (bg.width) ctx.drawImage(bg, 0, 0, W, H);
+  if (key === "forest") return;
+  const hot = key === "forge";
+  for (let i = 0; i < 110; i++) {
+    const x = ((i * 739) % W) + Math.cos(i + r.t) * 9,
+      y = (((i * 439 - r.t * (hot ? 21 : 9)) % H) + H) % H;
+    ctx.fillStyle = hot ? "#ffaa5690" : "#80edff81";
+    ctx.fillRect(x, y, 3, hot ? 6 : 3);
+  }
+  for (const f of r.trip.fields) {
+    if (distance2(r, f) > 1550 ** 2) continue;
+    const ready = f.ready <= r.tick,
+      remain = hot ? 480 - (r.tick % 480) : f.ready - r.tick;
+    const danger = hot && remain <= 105;
+    const tone = hot ? (danger ? "#ff5744" : "#ffb249") : ready ? "#6df6ff" : "#807ec0";
+    const p = FIELD_RADIUS;
+    circle(f, p, tone + (danger ? "59" : "22"));
+    circle(f, p, tone, 3);
+    circle(f, p - 10, tone + "78", 1.8);
+    for (let j = 0; j < 12; j++) {
+      const a = (j * TAU) / 12 + r.t * 0.21;
+      ctx.fillStyle = tone;
+      ctx.fillRect(f.x + Math.cos(a) * (p - 5) - 3, f.y + Math.sin(a) * (p - 5) - 3, 6, 6);
+    }
+    if (danger) circle(f, (p * remain) / 105, "#fff5b8", 3);
+    ctx.save();
+    ctx.globalAlpha = hot || ready ? 0.88 : 0.37;
+    imageAt(hot ? "furnace" : "geode", f.x, f.y - 4 + Math.sin(r.t * 3) * 3, 59);
+    ctx.restore();
+    if (danger || (!hot && !ready)) worldLabel(f, (remain / 60).toFixed(1) + " 秒", tone, 44);
+  }
+}
+function worldLabel(p, label, color, dy) {
+  ctx.save();
+  ctx.font = "bold 17px Microsoft YaHei";
+  ctx.textAlign = "center";
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#0b1420";
+  ctx.strokeText(label, p.x, p.y + dy);
+  ctx.fillStyle = color;
+  ctx.fillText(label, p.x, p.y + dy);
+  ctx.restore();
+}
+function drawSites(r, visible) {
+  const t = r.trip;
+  for (const [i, n] of t.nodes.entries()) {
+    if (!visible(n)) continue;
+    const c = landmarks[n.kind];
+    if (!n.seen) {
+      circle(n, 24, "#231e39af");
+      circle(n, 24, "#ccbbed", 2);
+      worldLabel(n, "?", "#faf3ff", 6);
+      continue;
+    }
+    ctx.save();
+    if (n.done) ctx.globalAlpha = 0.33;
+    else {
+      const range = distance2(r, n) <= 100 ** 2;
+      const radius = range ? 99 : 42;
+      circle(n, radius, c.color + "17");
+      circle(n, radius, c.color, 2);
+      circle(n, 34, c.color + "3c");
+    }
+    imageAt(c.icon, n.x, n.y - 9 + Math.sin(i + r.t * 3) * 3, n.kind === "trader" ? 82 : 65);
+    if (!n.done)
+      worldLabel(
+        n,
+        n.kind === "gate" && t.gateReady > r.tick
+          ? "回充 " + Math.ceil((t.gateReady - r.tick) / 60) + " 秒"
+          : siteTitle(n),
+        c.color,
+        -59,
+      );
+    ctx.restore();
+  }
+  const target = t.nodes[t.tracking];
+  if (target && !target.done && distance2(r, target) > 100 ** 2) {
+    const angle = Math.atan2(target.y - r.y, target.x - r.x);
+    const x = r.x + Math.cos(angle) * 78,
+      y = r.y + Math.sin(angle) * 78;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    circle({ x: 0, y: 0 }, 15, "#08252ccf");
+    imageAt("play", 0, 0, 22);
+    ctx.restore();
+  }
+}
+</script>
+    <script>"use strict";
+function regionCard(key, i) {
+  const zone = regions[key];
+  return `<button class="district ${key === regionChoice ? "current" : ""}" data-action="region${i}" style="--tone:${zone.tone}" aria-pressed="${key === regionChoice}">
+    <canvas width="384" height="128"></canvas><div>${icon(zone.icon)}<strong>${zone.name}</strong></div>
+    <small>${zone.desc}</small><b>${key === regionChoice ? "◆" : "◇"}</b></button>`;
+}
+function drawRegions() {
+  modal.querySelectorAll(".district canvas").forEach((canvas, i) => {
+    const g = canvas.getContext("2d"),
+      bg = terrain(regionIds[i]);
+    g.imageSmoothingEnabled = false;
+    const paint = () =>
+      g.drawImage(
+        bg,
+        bg.width * 0.25,
+        bg.height * 0.35,
+        bg.width * 0.48,
+        bg.height * 0.284,
+        0,
+        0,
+        384,
+        128,
+      );
+    if (bg.width) paint();
+    else bg.addEventListener("load", paint, { once: true });
+  });
+}
+const siteTitle = (n) =>
+  n.seen ? (n.kind === "story" ? stories[n.story][0] : landmarks[n.kind].name) : "未知地点";
+function drawMap(canvas, r, big) {
+  const g = canvas.getContext("2d"),
+    t = r.trip,
+    region = t.region;
+  const scale = canvas.width / W;
+  const bg = terrain(region);
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = "#092125";
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  if (bg.width) g.drawImage(bg, 0, 0, canvas.width, canvas.height);
+  g.fillStyle = big ? "#03122264" : "#04161fa6";
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  const dot = (p, radius, color, stroke = 0) => {
+    g.beginPath();
+    g.arc(p.x * scale, p.y * scale, radius, 0, TAU);
+    if (stroke) {
+      g.strokeStyle = color;
+      g.lineWidth = stroke;
+      g.stroke();
+    } else {
+      g.fillStyle = color;
+      g.fill();
+    }
+  };
+  for (const f of t.fields) {
+    const color = region === "forge" ? "#ffa650" : f.ready > r.tick ? "#7767a3" : "#6af4ff";
+    dot(f, FIELD_RADIUS * scale, color + "50");
+    dot(f, FIELD_RADIUS * scale, color, 2);
+  }
+  if (r.net && big) {
+    g.fillStyle = "#7de6bc78";
+    for (const c of r.net.cells) if (c) g.fillRect(c.x * scale - 4, c.y * scale - 4, 9, 9);
+  }
+  if (r.shrine) dot(r.shrine, 8, "#ffb723", 4);
+  g.strokeStyle = "#f0f8e790";
+  g.lineWidth = 1.7;
+  g.strokeRect(r.camera.x * scale, r.camera.y * scale, 1280 * scale, 720 * scale);
+  const target = t.nodes[big ? atlasIndex : t.tracking];
+  if (target) {
+    g.beginPath();
+    g.setLineDash([6, 5]);
+    g.moveTo(r.x * scale, r.y * scale);
+    g.lineTo(target.x * scale, target.y * scale);
+    g.strokeStyle = "#ffe489";
+    g.lineWidth = 2;
+    g.stroke();
+    g.setLineDash([]);
+  }
+  if (!big)
+    for (const n of t.nodes) {
+      if (n.done) continue;
+      const tone = n.seen ? landmarks[n.kind].color : "#e0dce1";
+      dot(n, 9, "#101428");
+      if (n === target) dot(n, 12, "#ffe790", 2);
+      if (n.seen)
+        g.drawImage(sprite(landmarks[n.kind].icon), n.x * scale - 10, n.y * scale - 10, 20, 20);
+      else {
+        g.fillStyle = tone;
+        g.font = "bold 15px Consolas";
+        g.fillText("?", n.x * scale - 4, n.y * scale + 5);
+      }
+    }
+  for (const e of r.enemies)
+    if (e.boss || e.elite) {
+      dot(e, big ? 8 : 5, "#4b0c27");
+      dot(e, big ? 6 : 4, e.boss ? "#ff5271" : "#ff9849");
+    }
+  dot(r, big ? 10 : 7, "#162334");
+  dot(r, big ? 8 : 6, "#fff6a2");
+  if (big) g.drawImage(sprite(heroes[r.hero].icon), r.x * scale - 17, r.y * scale - 22, 34, 34);
+}
+function drawRadar(r) {
+  const t = r.trip,
+    n = t.nodes[nearbyNode(r)],
+    field = inField(r);
+  drawMap($("radar").firstElementChild, r, false);
+  $("radar").lastElementChild.innerHTML =
+    "<kbd>V</kbd>" + regions[t.region].name + icon("sand") + t.sand;
+  $("interact").hidden = !n || (n.kind === "gate" && t.gateReady > r.tick);
+  if (n)
+    $("interact").innerHTML =
+      "<kbd>E</kbd>" + icon(landmarks[n.kind].icon) + (n.kind === "gate" ? "穿过传送门" : siteTitle(n));
+  const notice = $("terrainNote");
+  notice.hidden = !field;
+  if (field) {
+    const hot = t.region === "forge",
+      time = 480 - (r.tick % 480);
+    notice.classList.toggle("warn", hot && time <= 105);
+    notice.textContent = hot
+      ? "熔炉 · 伤害 +35%　" + (time / 60).toFixed(1) + " 秒后喷发"
+      : r.inv > 0
+        ? "晶泉 · 无敌 " + r.inv.toFixed(1) + " 秒"
+        : "晶泉回充 " + Math.max(0, (field.ready - r.tick) / 60).toFixed(1) + " 秒";
+  }
+}
+let atlasFrom = "",
+  atlasIndex = 0;
+function mapArrow(k) {
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: 5, ArrowUp: -5 }[k];
+  let slot = atlasIndex + (atlasIndex >= 7 ? 1 : 0);
+  do {
+    slot = (slot + 15 + step) % 15;
+  } while (slot === 7);
+  atlasPanel(slot - (slot > 7 ? 1 : 0));
+}
+function atlasPanel(index) {
+  const r = run,
+    t = r.trip;
+  if (screen !== "atlas") {
+    atlasFrom = screen;
+    keys.clear();
+    writeSlot();
+    index =
+      t.tracking >= 0
+        ? t.tracking
+        : t.nodes.reduce(
+            (best, n, i) =>
+              n.done ? best : best < 0 || distance2(n, r) < distance2(t.nodes[best], r) ? i : best,
+            -1,
+          );
+  }
+  atlasIndex = (index + t.nodes.length) % t.nodes.length;
+  const chosen = t.nodes[atlasIndex],
+    meta = regions[t.region],
+    active = t.tracking === atlasIndex;
+  const stockLeft = chosen.sold?.filter((s) => !s).length;
+  const side = chosen.done
+    ? "这里的探索已完成。"
+    : chosen.seen
+      ? chosen.kind === "trader"
+        ? "剩余 " +
+          stockLeft +
+          " 件 · " +
+          chosen.stock
+            .filter((_, i) => !chosen.sold[i])
+            .map((id) => wares[id][0])
+            .join("、")
+        : landmarks[chosen.kind].hint
+      : "靠近地点，揭开这里的秘密。";
+  panel(
+    "atlas",
+    meta.name,
+    `
+   <div class="atlasGrid"><div class="mapBoard"><canvas width="800" height="450"></canvas>
+   ${t.nodes.map((n, i) => `<button aria-label="${siteTitle(n)}" class="mapPin ${i === atlasIndex ? "pinFocus" : ""} ${n.done ? "finished" : ""}" data-action="trip-pin${i}" style="left:${pct(n.x / W)};top:${pct(n.y / H)};--tone:${n.seen ? landmarks[n.kind].color : "#dad2ff"}">${n.done ? "✓" : n.seen ? icon(landmarks[n.kind].icon) : "?"}</button>`).join("")}
+   </div>
+   <section class="mapSide"><strong style="color:${meta.tone}">${icon(meta.icon)}${meta.tag}</strong>
+    <p>${meta.desc}</p><div class="mapLegend">${Object.values(landmarks)
+      .map(
+        (c) =>
+          "<span>" + icon(c.icon) + (c.icon === "portal" ? "传送门" : c.name.slice(-2)) + "</span>",
+      )
+      .join("")}</div>
+    <small>已发现 ${t.nodes.filter((n) => n.seen).length} / 14　·　星砂 ${t.sand}</small>
+    <h3>${siteTitle(chosen)}　<small>${Math.round(Math.sqrt(distance2(r, chosen)) / 10)} 米</small></h3>
+    <p>${side}</p>
+    ${button(active ? "取消追踪" : "追踪地点　Enter", "trip-track", "primary", chosen.done)}
+    ${r.sandbox ? '<div class="trialMap">' + button("传送 T", "trip-travel") + button("星砂 +30", "trip-sand") + "</div>" : ""}</section></div>
+    <p class="help">方向键或点击选择地点　·　靠近后按 E 互动　·　红点为首领，橙点为精英　·　V / Esc 返回</p>`,
+    "trip-back",
+  );
+  drawMap(modal.querySelector("canvas"), r, true);
+}
+function leaveAtlas() {
+  if (atlasFrom === "lab") return labPanel();
+  if (atlasFrom === "pause") {
+    screen = "play";
+    return pause();
+  }
+  resume();
+}
+function visitPanel() {
+  const r = run,
+    t = r.trip,
+    n = t.nodes[t.visiting],
+    shop = n.kind === "trader";
+  writeSlot();
+  panel(
+    "visit",
+    siteTitle(n),
+    `
+    <div class="host">${icon(landmarks[n.kind].icon)}<div>${shop ? "「都是路上收来的好东西，看看有没有合用的？」" : stories[n.story][1]}<small>${icon("sand")}星砂 ${t.sand}　${icon("heart")}生命 ${Math.ceil(r.hp)} / ${r.maxHP}</small></div></div>
+    <div class="dealList">${visitChoices(r)
+      .map((c, i) => {
+        const blocked = blockedChoice(r, c),
+          fee = c.price ? "星砂 " + c.price : c.blood ? "献出 " + c.blood + " 生命" : "无代价";
+        return `<button class="deal ${c.sold ? "sold" : ""}" data-action="trip-buy${i}" ${blocked ? "disabled" : ""}><kbd>${i + 1}</kbd>
+       <div class="dealArt">${icon(c.icon)}</div><strong>${c.name}</strong><p>${c.text}</p>
+       <b class="${c.blood ? "blood" : ""}">${fee}${blocked ? " · " + blocked : ""}</b></button>`;
+      })
+      .join("")}</div>
+    <div class="row">${button("离开　Esc", "trip-exit")}${r.sandbox ? "" : button("保存并退出", "saveExit")}</div>
+    <p class="help">${shop ? "按 1 / 2 / 3 购买　·　每件限购一次　·　星砂仅本局有效" : "按 1 / 2 选择　·　选择后无法更改，直接离开可稍后再来"}</p>`,
+  );
+}
+function tripAction(cmd) {
+  if (cmd === "use" && screen === "play") {
+    openNode(run);
+    if (run.state === "visit") keys.clear();
+  } else if (screen === "atlas") {
+    const t = run.trip;
+    if (cmd === "back") return leaveAtlas();
+    if (cmd.startsWith("pin")) return atlasPanel(Number(cmd.slice(3)));
+    if (cmd === "track" && !t.nodes[atlasIndex].done) {
+      t.tracking = t.tracking === atlasIndex ? -1 : atlasIndex;
+      writeSlot();
+      return leaveAtlas();
+    }
+    if (cmd === "sand" && run.sandbox) {
+      t.sand += 30;
+      drawRadar(run);
+      return atlasPanel(atlasIndex);
+    }
+    if (cmd === "travel" && run.sandbox) {
+      const n = t.nodes[atlasIndex];
+      travelTo(run, n);
+    } else return;
+  } else if (screen === "visit") {
+    if (cmd === "exit") closeNode(run);
+    else if (cmd.startsWith("buy")) takeVisit(run, Number(cmd.slice(3)));
+  } else return;
+  drawHUD();
+  render(run);
+  if (run.state === "visit") return visitPanel();
+  resume();
+  writeSlot();
+}
+</script>
+    <script>"use strict";
 const saveKey = "mushrun.v1";
 let save = {
   money: 0,
@@ -5712,6 +7073,7 @@ try {
 }
 if (!Object.hasOwn(modes, save.mode)) save.mode = "normal";
 networkChoice = !!save.network;
+regionChoice = regionIds.includes(save.region) ? save.region : "forest";
 save.records ??= {};
 if (!save.records.normal) {
   if (save.bestKills >= 100 && !save.badges.includes("first")) save.badges.push("first");
@@ -5811,7 +7173,10 @@ function start(restored = null, sandbox = false) {
   $("tools").hidden = true;
   $("hud").hidden = false;
   screen = "play";
-  run = restored ?? new Run(save.hero, save.charm, sandbox ? selection : save.mode, networkChoice);
+  run =
+    restored ??
+    new Run(save.hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
+  regionChoice = run.trip.region;
   networkChoice = !!run.net;
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
   $("lab").hidden = !sandbox;
@@ -5824,7 +7189,8 @@ function start(restored = null, sandbox = false) {
   render(run);
   if (sandbox) return labPanel();
   if (restored) {
-    if (run.state === "draft") draftPanel();
+    if (run.state === "visit") visitPanel();
+    else if (run.state === "draft") draftPanel();
     else if (run.state === "relic") relicPanel();
     else pause();
   } else if (!writeSlot()) {
@@ -5862,6 +7228,7 @@ function button(label, action, cls = "", disabled = false) {
 }
 function drawHUD() {
   const r = run;
+  drawRadar(r);
   $("hp").firstElementChild.style.width = (100 * r.hp) / r.maxHP + "%";
   $("hp").lastElementChild.textContent = Math.ceil(r.hp) + " / " + r.maxHP;
   $("xp").firstElementChild.style.width = clamp((100 * r.xp) / r.need, 0, 100) + "%";
@@ -5917,9 +7284,9 @@ function drawHUD() {
   }
   $("toast").hidden = !!boss?.cast || r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
-  $("tips").hidden = r.t > 13 || !!boss;
+  $("tips").hidden = r.t > 13 || !!boss || !$("interact").hidden;
   $("tips").innerHTML =
-    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>G</kbd> 魔物　<kbd>Esc</kbd> 暂停";
+    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -6033,6 +7400,8 @@ function pause() {
     "pause",
     "冒险暂停",
     "<p>" +
+      regions[run.trip.region].name +
+      " · " +
       modeLabel(run) +
       "　·　" +
       (run.mode === "endless" ? "不断迎战，挑战生存纪录。" : "坚持 10 分钟，击败腐化树王。") +
@@ -6042,7 +7411,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 属性　·　N 共鸣　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -6058,6 +7427,12 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id === "atlas") return atlasPanel();
+  if (id.startsWith("trip-")) return tripAction(id.slice(5));
+  if (id.startsWith("region")) {
+    regionChoice = regionIds[Number(id.at(-1))];
+    return modePanel(selection);
+  }
   if (id === "guide") return openGuide();
   if (id.startsWith("guide-")) return guideAction(id);
   if (/^mode\d$/.test(id)) return modePanel(modeIds[+id.at(-1)]);
@@ -6088,6 +7463,7 @@ function action(id) {
   if (id === "launch" || id === "replace") {
     save.mode = selection;
     save.network = networkChoice;
+    save.region = regionChoice;
     storeSave();
     return start();
   }
@@ -6150,6 +7526,8 @@ $("continue").onclick = () => {
   if (slot) start(slot);
   else refreshContinue();
 };
+$("radar").onclick = () => atlasPanel();
+$("interact").onclick = () => tripAction("use");
 $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
@@ -6191,6 +7569,19 @@ document.addEventListener("keydown", (e) => {
   if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "atlas") {
+    if (k === "Escape" || k === "KeyV") return leaveAtlas();
+    if (k === "Enter" || k === "NumpadEnter") return tripAction("track");
+    if (k === "KeyT") return tripAction("travel");
+    if (k.startsWith("Arrow")) return mapArrow(k);
+    if (k !== "KeyM" && k !== "KeyF") return;
+  }
+  if (screen === "visit") {
+    if (k === "Escape") return tripAction("exit");
+    if (/^(Digit|Numpad)[123]$/.test(k)) return tripAction("buy" + (+k.at(-1) - 1));
+  }
+  if (k === "KeyV" && ["play", "lab", "pause"].includes(screen)) return atlasPanel();
+  if (screen === "play" && k === "KeyE" && nearbyNode(run) >= 0) return tripAction("use");
   if (screen === "guide") {
     if (["KeyG", "Escape"].includes(k)) return closeGuide();
     if (["ArrowLeft", "ArrowRight"].includes(k))
@@ -6234,6 +7625,12 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (screen === "modes") {
+    if (k === "KeyQ" || k === "KeyE")
+      return action(
+        "region" +
+          ((regionIds.indexOf(regionChoice) + (k === "KeyQ" ? -1 : 1) + regionIds.length) %
+            regionIds.length),
+      );
     if (k === "KeyN") return action("network");
     if (k === "KeyB") return action("sandbox");
     if (/^(Digit|Numpad)[1-5]$/.test(k)) return modePanel(modeIds[+k.at(-1) - 1]);
