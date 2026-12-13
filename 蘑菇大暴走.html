@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.4 · 万物共鸣</title>
+    <title>蘑菇大暴走 V0.5 · 魔物觉醒</title>
     <style>* {
   box-sizing: border-box;
   user-select: none;
@@ -1439,13 +1439,192 @@ button[data-action="end"] {
 .rootInfo p {
   font-size: 0.99cqw;
 }
+
+/* 魔物觉醒 */
+#tools #guide {
+  width: auto;
+  padding: 0.3cqw 0.82cqw 0.45cqw;
+  font-size: 1.23cqw;
+}
+#guide img {
+  width: 2.5cqw;
+  height: 2.5cqw;
+}
+#boss {
+  height: 1.92cqw;
+  border: 0.1cqw solid #ffbf92;
+  width: 30cqw;
+  font-size: 1.18cqw;
+  letter-spacing: 0.08cqw;
+  background: #30182b;
+}
+#boss::after,
+#boss::before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  width: 0.15cqw;
+  background: #ffdb9888;
+  top: 0;
+  left: 30%;
+}
+#boss::after {
+  left: 65%;
+}
+#boss span {
+  z-index: 1;
+  text-shadow:
+    0 0.1cqw #260d1b,
+    0 0 0.35cqw #220912;
+}
+#boss div {
+  background: linear-gradient(#ed604a, #ba263e);
+}
+#boss.furious div {
+  background: linear-gradient(#ffac37, #e53824);
+}
+#cast:not(:empty) {
+  position: absolute;
+  top: 2.45cqw;
+  background: #270e20e6;
+  color: #ffe3ab;
+  border: 0.13cqw solid #ffa275;
+  font-size: 1.12cqw;
+  padding: 0.33cqw 0.8cqw;
+  border-radius: 0.38cqw;
+}
+.plate:has(.guideBody) {
+  width: 73cqw;
+  padding-block: 1.6cqw;
+}
+.plate:has(.guideBody) .row {
+  margin-top: 1cqw;
+}
+.guideBody {
+  display: grid;
+  grid-template-columns: 25cqw 1fr;
+  gap: 1cqw;
+  margin-top: 1.1cqw;
+  height: 29cqw;
+}
+.guideTiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.66cqw;
+  align-content: start;
+}
+.guideTiles button {
+  flex-direction: column;
+  min-height: 0;
+  height: 6.67cqw;
+  gap: 0.1cqw;
+  font-size: 1.13cqw;
+  background: #102e2f;
+  border: 0.13cqw solid #4b746b;
+  box-shadow: 0 0.24cqw #081a19;
+  padding: 0.32cqw;
+}
+.guideTiles img {
+  height: 3.7cqw;
+  width: 3.7cqw;
+  filter: drop-shadow(0 0.3cqw 0 #07151988);
+}
+.guideTiles .picked {
+  border-color: var(--glow);
+  color: var(--glow);
+  background: linear-gradient(#31534b, #123b34);
+}
+.guideTiles.group0 button,
+.guideTiles.group1 button,
+.guideTiles.group2 button {
+  height: 14.15cqw;
+  font-size: 1.4cqw;
+  gap: 0.8cqw;
+}
+.guideTiles.group0 {
+  grid-template-columns: 1fr;
+}
+.guideTiles.group0 button {
+  flex-direction: row;
+  gap: 1.8cqw;
+}
+.guideTiles.group1 button:last-child {
+  grid-column: span 2;
+  flex-direction: row;
+}
+.guideTiles.group0 img,
+.guideTiles.group1 img,
+.guideTiles.group2 img {
+  width: 6.6cqw;
+  height: 6.6cqw;
+}
+.creature {
+  background: linear-gradient(145deg, #1b423d, #0b2227);
+  border: 0.15cqw solid #517966;
+  border-radius: 0.5cqw;
+  padding: 1.4cqw 1.65cqw;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.beastHead {
+  display: flex;
+  align-items: center;
+  gap: 1.55cqw;
+  font-size: 1.17cqw;
+  color: #d4e1ca;
+}
+.beastHead > div:first-child {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#5f6651, #0c2229);
+  width: 8.6cqw;
+  height: 8.6cqw;
+  border: 0.14cqw solid var(--glow);
+  border-radius: 0.6cqw;
+}
+.beastHead img {
+  width: 7cqw;
+  height: 7cqw;
+  filter: drop-shadow(0 0.34cqw 0.15cqw #081b1b);
+}
+.beastHead h3 {
+  font-size: 2.17cqw;
+  color: var(--glow);
+  margin: 0.2cqw 0;
+}
+.beastHead small,
+.threshold {
+  font-size: 1.12cqw;
+  color: #ffe095;
+}
+.creature p {
+  font-size: 1.2cqw;
+  line-height: 1.65;
+  color: #e1ead8;
+}
+.creature > p {
+  margin: 0.95cqw 0 0.74cqw;
+}
+.strategy {
+  background: #0a2426;
+  border-left: 0.26cqw solid #74e7b2;
+  padding: 0.6cqw 1cqw;
+  margin-top: auto;
+  color: #86edbf;
+  font-size: 1.17cqw;
+}
+.strategy p {
+  margin: 0.2cqw 0;
+  font-size: 1.12cqw;
+}
 </style>
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>万物共鸣　V0.4</div>
+        <div class="version"><i data-icon="crystal"></i>魔物觉醒　V0.5</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -1462,6 +1641,7 @@ button[data-action="end"] {
         <div class="hint"><kbd>Enter</kbd> 确认　<kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>F</kbd> 全屏</div>
       </div>
       <div id="tools">
+        <button id="guide"><i data-icon="queen"></i>魔物图鉴 <kbd>G</kbd></button>
         <button id="badges" title="冒险成就 (A)"></button>
         <div id="purse"><i data-icon="coin"></i><span id="money"></span></div>
         <button id="sound" title="声音 (M)" aria-label="开关声音"></button>
@@ -1488,6 +1668,7 @@ button[data-action="end"] {
         </div>
         <div id="boss" hidden>
           <span></span>
+          <small id="cast"></small>
           <div></div>
         </div>
         <div id="belt"></div>
@@ -1595,19 +1776,22 @@ const types = [
   ["eyeMob", "魔眼", 70, 79, 18, 14, 2],
   ["queen", "幽影蛛后", 2050, 68, 48, 21, 18],
   ["king", "腐化树王", 8900, 58, 58, 26, 30],
+  ["bloom", "蚀骨花", 47, 49, 18, 15, 2],
+  ["moth", "月灯蛾", 34, 85, 15, 9, 1],
+  ["mole", "钻地兽", 59, 74, 19, 14, 2],
 ];
 const waves = [
   [0, 1.35, [0]],
   [25, 1.85, [0, 0, 1]],
   [60, 2.35, [0, 0, 1, 2]],
   [120, 3, [0, 0, 1, 2, 3]],
-  [180, 3.75, [0, 1, 2, 3, 4]],
-  [240, 3.3, [0, 1, 2, 3, 4, 5]],
-  [300, 4.8, [0, 1, 2, 3, 4, 5, 6]],
-  [360, 6.2, [0, 0, 1, 1, 2, 3, 4, 5, 6, 6]],
-  [420, 7, [0, 1, 2, 3, 4, 5, 6, 6, 7]],
-  [480, 8, [0, 1, 2, 3, 4, 5, 6, 6, 7]],
-  [540, 9, [0, 1, 2, 3, 4, 5, 6, 7]],
+  [180, 3.75, [0, 1, 2, 3, 4, 0, 1, 2, 10]],
+  [240, 3.3, [0, 1, 2, 3, 4, 5, 10]],
+  [300, 4.8, [0, 1, 2, 3, 4, 5, 6, 11]],
+  [360, 6.2, [0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 10, 11]],
+  [420, 7, [0, 1, 2, 3, 4, 5, 6, 6, 7, 11, 12]],
+  [480, 8, [0, 1, 2, 3, 4, 5, 6, 6, 7, 10, 12]],
+  [540, 9, [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12]],
   [600, 3, [0, 1, 2, 6]],
 ];
 const drops = {
@@ -1964,8 +2148,8 @@ function sprite(id, frame = 0) {
       const bark = "#974835",
         wood = "#cb7444",
         base = "#592338",
-        moss = "#1f6753",
-        glow = "#ed3560";
+        moss = frame >= 4 ? wine : frame >= 2 ? "#90444a" : "#1f6753",
+        glow = frame >= 4 ? "#ffcf33" : "#ed3560";
       // Twisted branches, bark ridges and glowing heartwood.
       for (const x of [0, 1]) {
         g.save();
@@ -1984,7 +2168,7 @@ function sprite(id, frame = 0) {
         r(1, 20 - f, 4, 2, base);
         r(2, 20 - f, 3, 1, wood);
         oval(4, 5 + f, 3, 2, moss);
-        r(2, 3 + f, 4, 2, jade);
+        r(2, 3 + f, 4, 2, frame >= 4 ? orange : jade);
         r(3, 3 + f, 2, 1, lime);
         g.restore();
       }
@@ -2041,14 +2225,79 @@ function sprite(id, frame = 0) {
       oval(12, 12, 6, 5, dark);
       eyes(10, sky, 3);
       break;
+    case "bloom":
+      for (const x of [2, 15]) oval(x + 3, 18, 4, 2, jade);
+      line(11, 21, 11, 13, lime, 2);
+      for (let j = 0; j < 6; j++) {
+        const angle = (j * Math.PI) / 3;
+        const x = Math.round(12 + Math.cos(angle) * 7),
+          y = Math.round(10 + Math.sin(angle) * (6 + f));
+        oval(x, y, 3, 3, wine);
+        oval(x, y - 1, 2, 2, red);
+        r(x - 1, y - 2, 2, 1, pink);
+      }
+      oval(12, 10, 6, 6, orange);
+      oval(12, 10, 5, 5, ink);
+      for (const x of [9, 12, 15]) {
+        r(x, 6, 1, 3, cream);
+        r(x, 12, 1, 2, cream);
+      }
+      r(10, 10, 5, 1, lime);
+      break;
+    case "moth":
+      for (const s of [-1, 1]) {
+        const x = 12 + s * 6;
+        oval(x, 8 + f * 3, 5, 5, "#317677");
+        oval(x, 7 + f * 3, 4, 4, "#68efd6");
+        oval(x + s, 7 + f * 3, 2, 2, cream);
+        oval(x, 15, 3, 4, jade);
+        r(x - 1, 14, 2, 3, lime);
+        line(11, 7, 12 + s * 4, 2, cream);
+      }
+      oval(12, 11, 3, 7, dark);
+      orb(12, 15, 4, "#e9ff83", jade);
+      eyes(7, sky, 2);
+      break;
+    case "mole":
+      oval(12, 13, 8, 8, "#73434a");
+      oval(12, 11, 7, 6, tan);
+      for (const x of [2, 17]) {
+        oval(x + 2, 15 + f, 3, 4, "#ab5f3d");
+        for (let j = 0; j < 3; j++) r(x + 2 * j, 16 + f, 1, 4 - (j % 2), cream);
+      }
+      r(5, 8, 15, 5, ink);
+      eyes(9, gold, 4);
+      oval(12, 14, 4, 2, pink);
+      r(11, 14, 3, 1, wine);
+      for (let i = 0; i < 5; i++) r(12 - i, 2 + i, 2 * i + 1, 1, i % 2 ? orange : gold);
+      break;
+    case "queen": {
+      const trim = frame >= 4 ? orange : frame >= 2 ? pink : "#cf91ff";
+      for (const s of [-1, 1])
+        for (let j = 0; j < 4; j++) {
+          const y = 3 + j * 4 + (j % 2 ? f : -f);
+          line(11, 12, 11 + s * 8, y, ink, 2);
+          line(11 + s * 8, y, 11 + s * 10, y + 4, purple, 2);
+          r(11 + s * 8, y, 2, 2, trim);
+        }
+      oval(12, 9, 7, 7, "#522057");
+      oval(12, 9, 5, 6, wine);
+      for (const x of [7, 11, 15]) r(x, 2, 2, 4, gold);
+      r(7, 5, 10, 2, orange);
+      orb(12, 8, 3, trim, purple);
+      oval(12, 15, 7, 5, ink);
+      eyes(13, red, 4);
+      r(10, 14, 4, 2, gold);
+      for (const x of [8, 15]) r(x, 18, 2, 4, cream);
+      break;
+    }
     case "spider":
-    case "queen":
       for (let x of [1, 21])
         for (let y of [5, 10, 15]) {
           line(11, 12, x, y + f, ink, 2);
           r(x, y + f, 2, 4, purple);
         }
-      oval(12, 10, 7, 7, id === "queen" ? wine : purple);
+      oval(12, 10, 7, 7, purple);
       r(10, 5, 4, 5, pink);
       oval(12, 15, 7, 5, ink);
       eyes(13, red);
@@ -2435,6 +2684,229 @@ function flash(id, f) {
 }
 </script>
     <script>"use strict";
+// Keep the V0.3/V0.4 numeric IDs stable. Only these two enemies are bosses.
+const bossPatterns = {
+  queen: [
+    ["web", "needles"],
+    ["brood", "web", "needles"],
+    ["web", "brood", "needles"],
+  ],
+  king: [
+    ["roots", "hollow"],
+    ["hollow", "seeds", "roots"],
+    ["roots", "seeds", "hollow"],
+  ],
+};
+const stageNames = ["初醒", "蜕变", "狂暴"];
+const casts = {
+  web: ["缚足蛛网", "离开紫圈", 64],
+  needles: ["毒针扇舞", "绕到侧面", 48],
+  brood: ["蛛巢孵化", "远离卵囊", 68],
+  roots: ["荆棘追猎", "横向离开刺列", 59],
+  hollow: ["枯木震荡", "内圈安全", 79],
+  seeds: ["飞叶风暴", "穿过间隙", 54],
+  pit: ["地底突袭", "离开黄圈", 61],
+  pollen: ["腐花喷发", "离开花心", 76],
+  stormbolt: ["落雷", "离开蓝圈", 65],
+  burst: ["余烬", "远离爆心", 63],
+};
+const affixes = {
+  shell: {
+    name: "铁甲",
+    tone: "#7ed9ff",
+    icon: "armor",
+    desc: "生命超过一半时，承受的伤害降低 40%。",
+    tip: "持续攻击至半血，蓝色护甲就会破裂。",
+  },
+  swift: {
+    name: "疾行",
+    tone: "#88ffb3",
+    icon: "boots",
+    desc: "移动速度提高 42%，会快速拉近距离。",
+    tip: "留好冲刺，借助冰霜光环或菌落减速。",
+  },
+  thunderous: {
+    name: "唤雷",
+    tone: "#d5acff",
+    icon: "bolt",
+    desc: "每隔 4 秒在你脚下召唤一次落雷。",
+    tip: "雷圈锁定后立即离开。提前击倒精英能打断施法。",
+  },
+  volatile: {
+    name: "余烬",
+    tone: "#ff9b59",
+    icon: "fire",
+    desc: "倒下后留下爆心，约 1 秒后爆炸。",
+    tip: "先离开橙色区域，等爆炸结束再回来捡宝箱。",
+  },
+};
+const hazardColors = {
+  web: "#f4a2ff",
+  brood: "#ffa0c8",
+  roots: "#ff805c",
+  hollow: "#ffbf62",
+  pit: "#ffe98c",
+  pollen: "#ff767c",
+  stormbolt: "#92ddff",
+  burst: "#ff9851",
+};
+function prepareEnemy(e, affix = "") {
+  e.affix = e.elite ? affix || choose(Object.keys(affixes)) : "";
+  e.phase = e.boss ? 1 : 0;
+  e.cast = "";
+  e.finishAt = e.turn = e.landing = e.castPhase = 0;
+  e.nextSpell = 1.25;
+  if (e.boss) e.cd = 0.55;
+}
+function markDanger(r, e, kind, x, y, radius, delay = casts[kind][2], inner = 0) {
+  const h = {
+    kind,
+    x,
+    y,
+    radius,
+    inner,
+    owner: e.uid,
+    start: r.tick,
+    at: r.tick + delay,
+    damage: e.dmg * (e.boss ? 1 : 0.85),
+    expires: r.tick + delay + (kind === "web" ? 150 : 0),
+  };
+  r.hazards.push(h);
+  return h;
+}
+function endEnemySpells(r, e) {
+  if (e.boss || e.elite || e.type === 10 || e.type === 12)
+    r.hazards = r.hazards.filter((h) => h.owner !== e.uid);
+  if (e.affix === "volatile") markDanger(r, e, "burst", e.x, e.y, 117);
+  if (e.elite) r.eliteKills++;
+}
+function resolveHazards(r) {
+  if (!r.hazards.length) return;
+  let keep = 0;
+  for (const h of r.hazards) {
+    const d = distance2(r, h),
+      inside = d <= h.radius ** 2 && d >= h.inner ** 2;
+    if (h.at === r.tick) {
+      if (inside) r.hurtBy(h.damage);
+      if (h.kind === "brood" && r.enemies.length < 280) {
+        const child = r.spawn(6);
+        child.x = h.x;
+        child.y = h.y;
+      }
+      const tone = hazardColors[h.kind];
+      r.effect("impact", h, tone, 0.3, h.radius, h.kind, h.inner);
+      r.burst(h, tone, 7);
+    }
+    if (h.kind === "web" && r.tick >= h.at && inside && r.dash <= 0) r.webUntil = r.tick + 9;
+    if (h.expires > r.tick) r.hazards[keep++] = h;
+  }
+  r.hazards.length = keep;
+}
+// Lock projectile count and angles from the first warning frame through release.
+function volleyAngles(e) {
+  const fan = e.cast === "needles",
+    count = (fan ? 3 : 8) + e.castPhase * 2;
+  return Array.from(
+    { length: count },
+    (_, i) => e.ax + (fan ? (i - (count - 1) / 2) * 0.245 : (i * TAU) / count),
+  );
+}
+function openCast(r, e) {
+  const pattern = bossPatterns[e.id][e.phase - 1];
+  const kind = (e.cast = pattern[e.turn++ % pattern.length]),
+    duration = casts[kind][2] - (e.phase === 3 ? 8 : 0);
+  e.castPhase = e.phase;
+  e.finishAt = r.tick + duration;
+  const a = (e.ax = Math.atan2(r.y - e.y, r.x - e.x));
+  const place = (k, x, y, rad, offset = 0, inner = 0) =>
+    markDanger(r, e, k, clamp(x, 40, W - 40), clamp(y, 40, H - 40), rad, duration + offset, inner);
+  if (kind === "web") {
+    place(kind, r.x, r.y, 82);
+    if (e.phase >= 2)
+      for (const sign of [-1, 1])
+        place(kind, r.x + sign * 151 * Math.sin(a), r.y - sign * 151 * Math.cos(a), 62);
+  } else if (kind === "brood") {
+    for (let i = 0; i < e.phase + 1; i++) {
+      const theta = a + (TAU * i) / (e.phase + 1);
+      place(kind, r.x + Math.cos(theta) * 152, r.y + Math.sin(theta) * 152, 51);
+    }
+  } else if (kind === "roots") {
+    const count = e.phase + 2;
+    for (let i = 0; i < count; i++) {
+      const dist = (i - 1) * 104;
+      place(kind, r.x + Math.cos(a) * dist, r.y + Math.sin(a) * dist, 68, i * 9);
+    }
+  } else if (kind === "hollow") {
+    // Attack is centered on the player's position when the cast begins.
+    place(kind, r.x, r.y, 235, 0, 91);
+    if (e.phase === 3) place("roots", r.x, r.y, 55, 44);
+  }
+}
+function bossMotion(r, e, d) {
+  const phase = e.hp <= 0.3 * e.max ? 3 : e.hp <= 0.65 * e.max ? 2 : 1;
+  if (phase > e.phase) {
+    e.phase = phase;
+    e.turn = 0;
+    e.cd = 0.2;
+    r.ring(e, 100, "#ffc470");
+    r.message(e.name + " · " + stageNames[phase - 1]);
+  }
+  if (e.cast) {
+    if (r.tick < e.finishAt) return 0;
+    if (e.cast === "needles" || e.cast === "seeds") {
+      const fan = e.cast === "needles";
+      for (const a of volleyAngles(e))
+        r.shoot(e, a, fan ? 268 : 208, e.dmg * 0.8, "enemy", fan ? 7 : 8);
+    }
+    e.cast = "";
+    e.cd = [1.65, 1.12, 0.62][e.phase - 1];
+  } else if (e.cd <= 0 && d < 730) openCast(r, e);
+  return e.cast ? 0 : e.speed * (d > 510 ? 2.35 : 1 + 0.18 * (e.phase - 1));
+}
+function monsterMotion(r, e, d) {
+  if (e.affix === "thunderous" && (e.nextSpell -= STEP) <= 0 && d < 540) {
+    markDanger(r, e, "stormbolt", r.x, r.y, 71);
+    e.nextSpell = 4;
+  }
+  if (e.boss) return bossMotion(r, e, d);
+  if (e.type === 10) {
+    if (e.cd <= 0 && d < 520 && r.hazards.filter((h) => h.kind === "pollen").length < 2) {
+      markDanger(r, e, "pollen", r.x, r.y, 78);
+      e.cd = 4.6;
+    }
+    if (d < 325) return 0;
+  }
+  if (e.type === 11 && e.cd <= 0) {
+    let count = 0;
+    r.grid.near(e, 148, (target) => {
+      if (target === e || target.boss || target.hp >= target.max || count >= 4) return;
+      count++;
+      target.hp = Math.min(target.max, target.hp + target.max * 0.12);
+      r.effect("arc", e, "#95ff98", 0.28, 0, "", target.x, target.y);
+    });
+    if (count) r.ring(e, 148, "#b0ff7e");
+    e.cd = 2.8;
+  }
+  if (e.type === 12) {
+    if (e.landing) {
+      if (r.tick < e.landing) return 0;
+      e.x = e.ax;
+      e.y = e.ay;
+      e.landing = 0;
+      e.cd = 5;
+      return 0;
+    }
+    if (e.cd <= 0 && d > 155 && d < 500 && !r.hazards.some((h) => h.kind === "pit")) {
+      e.ax = r.x;
+      e.ay = r.y;
+      e.landing = markDanger(r, e, "pit", r.x, r.y, 59).at;
+      return 0;
+    }
+  }
+  return e.speed;
+}
+</script>
+    <script>"use strict";
 const W = 3200,
   H = 1800,
   STEP = 1 / 60,
@@ -2521,6 +2993,9 @@ class Run {
   totalDamage = 0;
   damageLog = {};
   bosses = 0;
+  eliteKills = 0;
+  webUntil = 0;
+  hazards = [];
   shrines = 0;
   shrine = null;
   reward = [];
@@ -2548,7 +3023,12 @@ class Run {
     );
   }
   get speed() {
-    return 225 * (this.l.moon ? 0.85 : 1) * (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0));
+    return (
+      225 *
+      (this.webUntil > this.tick ? 0.68 : 1) *
+      (this.l.moon ? 0.85 : 1) *
+      (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
+    );
   }
   get power() {
     return (
@@ -2694,9 +3174,9 @@ class Run {
       if (distance2(this, e) > (dist ? dist * 0.65 : 390) ** 2) break;
     }
   }
-  spawn(type, elite = false, dist, angle) {
+  spawn(type, elite = false, dist, angle, affix = "") {
     const [id, name, hp, speed, r, dmg, xp] = types[type],
-      boss = type >= 8;
+      boss = Object.hasOwn(bossPatterns, id);
     const depth = Math.max(0, this.round - 1);
     const scale =
       this.rules.hp *
@@ -2731,8 +3211,10 @@ class Run {
       ax: 0,
       ay: 0,
     });
+    prepareEnemy(e, affix);
     this.place(e, dist, angle);
-    if (boss || elite) this.message((boss ? "首领降临 · " : "精英出没 · ") + name);
+    if (boss || elite)
+      this.message((boss ? "首领降临 · " : "精英 · " + affixes[e.affix].name + " ") + name);
     return e;
   }
   director() {
@@ -2746,7 +3228,7 @@ class Run {
         time === 480 ||
         time === 540
       ) {
-        this.spawn(time === 120 ? 3 : 4, true, 350);
+        this.spawn({ 120: 3, 180: 4, 360: 10, 420: 12, 480: 4, 540: 7 }[time], true, 350);
         if (this.mode === "hard" || this.mode === "nightmare") this.spawn(6, true, 420);
       }
       if (time === 240 || time === 600) this.spawn(time === 240 ? 8 : 9, false, 355);
@@ -2766,7 +3248,7 @@ class Run {
         } else this.spawn(this.round % 2 ? 9 : 8, false, 355);
       }
       if (this.tick % 3600 === 1800 && this.enemies.length < 285)
-        this.spawn(choose([3, 4, 6, 7]), true, 360);
+        this.spawn(choose([3, 4, 6, 7, 10, 11, 12]), true, 360);
     }
     this.spawnClock += rate * STEP * this.rules.spawn;
     while (this.spawnClock >= 1) {
@@ -2800,6 +3282,7 @@ class Run {
   die(e) {
     this.kills++;
     if (this.net) nourish(this);
+    endEnemySpells(this, e);
     if (e.boss) this.bosses++;
     if (e.type === 8) this.queenSlain = true;
     if (this.relics.shock && this.kills % 25 === 0) this.pulses++;
@@ -2827,7 +3310,12 @@ class Run {
   hit(e, damage, proc = false, source = "spore") {
     if (e.hp <= 0) return;
     const crit = Math.random() < this.crit,
-      n = Math.ceil(damage * this.power * (crit ? this.critDamage : 1));
+      n = Math.ceil(
+        damage *
+          this.power *
+          (crit ? this.critDamage : 1) *
+          (e.affix === "shell" && e.hp > e.max / 2 ? 0.6 : 1),
+      );
     const dealt = Math.min(n, e.hp);
     this.totalDamage += dealt;
     this.damageLog[source] = (this.damageLog[source] || 0) + dealt;
@@ -2973,7 +3461,7 @@ class Run {
   enemyStep(e) {
     if (e.hp <= 0) return;
     const d = Math.sqrt(distance2(this, e)) || 1;
-    if (d > 1100 && !e.boss && !e.elite) {
+    if (d > 1100 && !e.boss && !e.elite && !e.landing) {
       this.place(e);
       return;
     }
@@ -2985,7 +3473,8 @@ class Run {
     e.slow -= STEP;
     let mult = e.slow > 0 ? 1 - e.frost : 1;
     e.cd -= STEP * mult;
-    let v = e.speed;
+    let v = monsterMotion(this, e, d);
+    if (e.affix === "swift") mult *= 1.42;
     if (e.type === 3) {
       if (e.wind > 0) {
         v = 0;
@@ -3003,22 +3492,18 @@ class Run {
         e.cd = 4;
       }
     }
-    if (e.type === 5 || e.type === 7 || e.boss) {
-      if (!e.boss && d < 285) v = d < 190 ? -60 : 0;
+    if (e.type === 5 || e.type === 7) {
+      if (d < 285) v = d < 190 ? -60 : 0;
       if (e.cd <= 0 && d < 610) {
-        const count = e.boss ? (e.type === 9 ? 14 : 9) : e.type === 7 ? 3 : 1;
+        const count = e.type === 7 ? 3 : 1;
         for (let i = 0; i < count; i++) {
-          const a = Math.atan2(dy, dx) + (e.boss ? (TAU * i) / count : (i - (count - 1) * 0.5) * 0.24);
+          const a = Math.atan2(dy, dx) + (i - (count - 1) * 0.5) * 0.24;
           this.shoot(e, a, 190 + e.type * 6, e.dmg, "enemy", 7);
         }
-        if (e.boss) {
-          this.ring(e, 90, "#ff5367");
-          if (e.type === 9 && this.enemies.length < 250) this.spawn(3, false, 400);
-        }
-        e.cd = e.boss ? (e.hp < e.max * 0.5 ? 1.7 : 2.6) : 4.2;
+        e.cd = 4.2;
       }
     }
-    if (d < e.r + 14) this.hurtBy(e.dmg);
+    if (d < e.r + 14 && !e.landing) this.hurtBy(e.dmg);
     if (this.tick % 3 === e.uid % 3)
       this.grid.near(e, e.r, (b) => {
         if (b === e || e.boss) return;
@@ -3277,6 +3762,8 @@ class Run {
     this.t = ++this.tick * STEP;
     this.director();
     this.move();
+    resolveHazards(this);
+    if (this.state !== "play") return;
     for (const e of this.enemies) this.enemyStep(e);
     if (this.state !== "play") return;
     this.grid.rebuild(this.enemies);
@@ -3288,7 +3775,7 @@ class Run {
     clean(this.enemies, (e) => e.hp <= 0);
     for (const fx of this.effects) {
       fx.life -= STEP;
-      if (fx.type !== "arc") {
+      if (fx.type !== "arc" && fx.type !== "impact") {
         fx.x += fx.vx * STEP;
         fx.y += fx.vy * STEP;
       }
@@ -3714,6 +4201,8 @@ function render(run) {
       imageAt("fire", m.x + 36 * a, m.y - a * 150, 53);
     }
   }
+  for (const h of run.hazards) drawDanger(run, h);
+  for (const e of run.enemies) if (e.cast === "needles" || e.cast === "seeds") drawAim(e);
   for (const e of run.enemies)
     if (e.boss && !visible(e)) {
       const x = clamp(e.x, cam.x + 44, cam.x + 1236),
@@ -3735,8 +4224,24 @@ function render(run) {
         line(e, e.x + 300 * e.ax, e.y + 300 * e.ay, "#ff9585", 6);
         g.setLineDash([]);
       }
-      if (e.elite || e.boss) circle(e, r * 1.08, e.boss ? "#ff675e" : "#ffd854", 3);
-      imageAt(e.id, e.x, e.y + bounce * 2 - 4, r * 2.55, Number(bounce > 0), e.flash > 0);
+      if (e.elite || e.boss) circle(e, r * 1.08, e.boss ? "#ff675e" : affixes[e.affix].tone, 3);
+      if (e.phase === 3)
+        for (let j = 0; j < 10; j++) {
+          const a = (j * TAU) / 10 + run.t;
+          g.fillStyle = j % 2 ? "#ff603f" : "#ffcc55";
+          g.fillRect(e.x + Math.cos(a) * r * 1.2 - 3, e.y + Math.sin(a) * r * 1.2 - 3, 6, 6);
+        }
+      if (e.landing) g.globalAlpha = 0.55;
+      imageAt(
+        e.id,
+        e.x,
+        e.y + bounce * 2 - 4,
+        r * 2.55,
+        Number(bounce > 0) + (e.boss ? 2 * (e.phase - 1) : 0),
+        e.flash > 0,
+      );
+      g.globalAlpha = 1;
+      if (e.elite) drawAffix(e);
       if (e.slow > 0) circle(e, e.r, "#82f4ff48");
       if (e.elite || e.boss) {
         g.fillStyle = "#250f25";
@@ -3758,6 +4263,7 @@ function render(run) {
     imageAt("hero", p.x, p.y, 28);
   }
   shadow(run, 20);
+  if (run.webUntil > run.tick) circle(run, 28, "#f2a4ff", 3);
   if (run.inv > 0.8 || run.shield) {
     circle(run, 34, "#89fff639");
     circle(run, 35, "#87faff", 3);
@@ -3795,6 +4301,13 @@ function render(run) {
       const a = f.life / f.total;
       g.globalAlpha = Math.min(1, a * 2);
       switch (f.type) {
+        case "impact":
+          circle(f, f.r, f.color, 4 + a * 5);
+          if (f.vx) circle(f, f.vx, f.color, 5);
+          if (f.text === "roots" || f.text === "pit")
+            for (const dx of [-24, 0, 24]) imageAt("thorn", f.x + dx, f.y - 28 * (1 - a), 54);
+          if (f.text === "stormbolt") line(f, f.x + 15, f.y - 250, "#eafaff", 6);
+          break;
         case "bit":
           g.fillStyle = f.color;
           g.fillRect(f.x, f.y, f.r, f.r);
@@ -3989,6 +4502,76 @@ function colonyPhoto(r) {
   link.href = out.toDataURL("image/png");
   link.click();
 }
+
+function drawDanger(r, h) {
+  const g = ctx,
+    c = hazardColors[h.kind],
+    p = clamp((r.tick - h.start) / (h.at - h.start), 0, 1);
+  g.save();
+  if (r.tick >= h.at) {
+    circle(h, h.radius, "#b674d52b");
+    for (let j = 0; j < 8; j++) {
+      const a = (TAU * j) / 8;
+      line(h, h.x + Math.cos(a) * h.radius, h.y + Math.sin(a) * h.radius, "#fac8ff71", 2);
+    }
+    for (const k of [0.35, 0.67, 1]) circle(h, h.radius * k, "#eaa8ff98", 1.6);
+  } else {
+    const w = h.radius - h.inner;
+    circle(h, (h.radius + h.inner) / 2, c + (p > 0.8 ? "78" : "45"), w);
+    circle(h, h.radius, "#41152cc7", 6);
+    circle(h, h.radius, c, 3);
+    if (h.inner) circle(h, h.inner, "#a2ffc6", 4);
+    circle(h, h.radius - w * p, "#fff6c8", 3);
+    g.strokeStyle = "#fff9c9";
+    g.lineWidth = 6;
+    g.beginPath();
+    g.arc(h.x, h.y, h.radius, -Math.PI / 2, -Math.PI / 2 + TAU * p);
+    g.stroke();
+    if (h.inner) {
+      g.font = "bold 16px Microsoft YaHei";
+      g.textAlign = "center";
+      g.lineWidth = 4;
+      g.strokeStyle = "#162e25";
+      g.strokeText("环内免震", h.x, h.y - 54);
+      g.fillStyle = "#a5ffd7";
+      g.fillText("环内免震", h.x, h.y - 54);
+    } else {
+      const glyph = {
+        brood: "spider",
+        stormbolt: "bolt",
+        burst: "fire",
+        pollen: "bloom",
+        pit: "mole",
+        web: "queen",
+        roots: "thorn",
+      }[h.kind];
+      imageAt(glyph, h.x, h.y - h.radius * 0.63, 28);
+    }
+  }
+  g.restore();
+}
+function drawAim(e) {
+  const angles = volleyAngles(e);
+  ctx.save();
+  ctx.setLineDash([13, 8]);
+  for (const a of angles) line(e, e.x + Math.cos(a) * 740, e.y + Math.sin(a) * 740, "#ffaf8ed6", 3);
+  ctx.restore();
+}
+function drawAffix(e) {
+  const c = affixes[e.affix],
+    g = ctx;
+  if (e.affix === "shell" && e.hp > e.max / 2) circle(e, e.r + 7, "#8bd7ff", 3);
+  g.save();
+  g.font = "bold 16px Microsoft YaHei";
+  g.textAlign = "center";
+  g.fillStyle = c.tone;
+  g.strokeStyle = "#170f1a";
+  g.lineWidth = 4;
+  const name = e.affix === "shell" && e.hp <= e.max / 2 ? "破甲" : c.name;
+  g.strokeText(name, e.x, e.y - e.r - 24);
+  g.fillText(name, e.x, e.y - e.r - 24);
+  g.restore();
+}
 </script>
     <script>"use strict";
 // One local slot, independent of unlocks. Rebuild transient rendering and collision data on load.
@@ -4001,7 +4584,7 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 2, data }, (_, value) =>
+  return JSON.stringify({ version: 3, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -4013,7 +4596,7 @@ function decodeRun(raw) {
   const validate = (ok) => {
     if (!ok) throw new Error("存档数据不完整");
   };
-  validate([1, 2].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state));
+  validate([1, 2, 3].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state));
   if (version === 1) {
     d.net = null;
     d.combos = {};
@@ -4101,6 +4684,45 @@ function decodeRun(raw) {
         types[e.type]?.[0] === e.id &&
         finite(e.hp),
     );
+  if (version < 3) {
+    d.webUntil = 0;
+    d.hazards = [];
+    d.eliteKills = 0;
+    for (const e of d.enemies) prepareEnemy(e);
+  }
+  validate(integer(d.webUntil) && integer(d.eliteKills) && Array.isArray(d.hazards));
+  for (const h of d.hazards)
+    validate(
+      Object.hasOwn(hazardColors, h.kind) &&
+        finite(h.x) &&
+        finite(h.y) &&
+        integer(h.owner) &&
+        integer(h.start) &&
+        integer(h.at) &&
+        integer(h.expires) &&
+        h.start < h.at &&
+        h.at <= h.expires &&
+        finite(h.damage) &&
+        finite(h.inner) &&
+        finite(h.radius) &&
+        h.radius > h.inner &&
+        h.inner >= 0,
+    );
+  for (const e of d.enemies) {
+    validate(
+      e.boss === Object.hasOwn(bossPatterns, e.id) &&
+        (e.boss ? [1, 2, 3].includes(e.phase) : e.phase === 0),
+    );
+    validate(
+      (e.elite ? Object.hasOwn(affixes, e.affix) : e.affix === "") &&
+        (e.cast === "" || Object.hasOwn(casts, e.cast)) &&
+        [0, 1, 2, 3].includes(e.castPhase) &&
+        integer(e.turn) &&
+        integer(e.landing) &&
+        integer(e.finishAt) &&
+        finite(e.nextSpell),
+    );
+  }
   for (const b of d.shots) {
     validate(Array.isArray(b.ids));
     b.ids = new Set(b.ids);
@@ -4723,7 +5345,7 @@ function resultPanel() {
     `
  <p>${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
  <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
- <p>首领 ${r.bosses}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
+ <p>首领 ${r.bosses}　·　精英 ${r.eliteKills}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
  <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}）</small></div>
  <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
  <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>
@@ -4834,7 +5456,7 @@ function labPanel() {
     <div class="row">${button("跳到 04:00", "lab-240")}${button("跳到 10:00", "lab-600")}${button("召唤蛛后", "lab-queen")}${button("召唤树王", "lab-king")}
     ${button("养分 +30", "lab-grow", "", !r.net)}</div>
     </div>
-    <div class="row">${button("退出沙盒", "home")}${button("人物面板　Tab", "stats")}${button("进入战场　F2", "resume", "primary")}</div>
+    <div class="row">${button("退出沙盒", "home")}${button("魔物图鉴　G", "guide")}${button("人物面板　Tab", "stats")}${button("进入战场　F2", "resume", "primary")}</div>
     <p class="help">战斗中按 F2 或 Esc 调出沙盒　·　N 查看共鸣　·　锁级时暂停自动升级与祭坛</p>`,
     "resume",
   );
@@ -4869,6 +5491,8 @@ function labJump(r, seconds) {
   r.cd = {};
   r.shieldCD = r.inv = r.dash = r.cool = r.until = r.spawnClock = r.pulses = 0;
   r.curse = r.shrine = null;
+  r.hazards = [];
+  r.webUntil = 0;
   for (const key of [...Object.keys(entityKinds), "effects"]) clean(r[key], () => true);
   if (r.net)
     for (const c of r.net.cells)
@@ -4939,6 +5563,129 @@ function labAction(cmd) {
   drawHUD();
   render(r);
   labPanel();
+}
+</script>
+    <script>"use strict";
+const fieldNotes = [
+  ["00:00", "成群靠近，挤占移动空间。", "沿怪群边缘走，把它们引到一侧。"],
+  ["00:25", "体型小，追击速度快。", "尽早补充近身攻击，预留冲刺脱身。"],
+  ["01:00", "比史莱姆更耐打，擅长封路。", "用穿透或范围攻击打开缺口。"],
+  ["02:00", "短暂停顿，沿虚线方向直冲。", "等它停下瞄准，沿垂直方向离开。"],
+  ["03:00", "移动缓慢，接触伤害高。", "保持距离，绕开它和其他怪物的夹击。"],
+  ["04:00", "保持距离并朝你发射幽火。", "横向移动，等它攻击后再靠近。"],
+  ["05:00", "高速近身，也能从蛛后的卵囊中孵化。", "用冰霜减速或叶片保护身侧。"],
+  ["07:00", "远距离发射三枚扇形弹。", "拉开距离，从弹道间隙穿过。"],
+  [
+    "04:00",
+    "紫圈落网后保留 2.5 秒，网内移速降低 32%。蛛后还会朝你发射扇形毒针。",
+    "离开紫圈，顺着针缝移动。蜕变后绕开卵囊，狂暴后留好冲刺穿过三连网。",
+  ],
+  [
+    "10:00",
+    "沿直线掀起多段根刺，随后在你脚下引发空心震荡。蜕变后追加环形飞叶。",
+    "地刺横向躲，震荡站内圈。狂暴时震荡之后中心会再冒刺，向外移动。",
+  ],
+  [
+    "03:00",
+    "停在远处，在你脚下标记一片腐花。约 1.3 秒后喷发。",
+    "标记不会追踪。离开红圈再返回菌落，或先击杀花朵打断喷发。",
+  ],
+  [
+    "05:00",
+    "每 2.8 秒为附近最多 4 个受伤同伴各回复 12% 生命，首领除外。",
+    "顺着绿光找到它，靠近后让自动攻击优先瞄准。",
+  ],
+  ["07:00", "瞄准你所在的位置，约 1 秒后钻出地面。", "黄圈出现就换位，避开它落地时的冲击和后续追击。"],
+];
+const guideGroups = [
+  ["森林首领", [8, 9]],
+  ["觉醒魔物", [10, 11, 12]],
+  ["精英词缀", Object.keys(affixes)],
+  ["常见魔物", [0, 1, 2, 3, 4, 5, 6, 7]],
+];
+let guideFrom = "home",
+  guideTab = 0,
+  guidePos = 0;
+function openGuide(tab = 0, pos = 0) {
+  if (screen !== "guide") {
+    guideFrom = screen;
+    keys.clear();
+    if (screen === "play") {
+      writeSlot();
+      const boss = run.enemies.find((e) => e.boss);
+      if (boss) pos = boss.type - 8;
+    }
+  }
+  guideTab = (tab + guideGroups.length) % guideGroups.length;
+  const [, list] = guideGroups[guideTab];
+  guidePos = (pos + list.length) % list.length;
+  const id = list[guidePos],
+    trait = affixes[id],
+    type = types[id],
+    boss = guideTab === 0;
+  const [time, desc, tip] = trait ? ["02:00", trait.desc, trait.tip] : fieldNotes[id];
+  const theme = trait?.tone || ["#ffab85", "#acffb4", "", "#92dffc"][guideTab];
+  const name = trait?.name || type[1],
+    art = trait?.icon || type[0];
+  const practice = !!run?.sandbox;
+  const tiles = list
+    .map((key, i) => {
+      const item = affixes[key];
+      return button(
+        icon(item?.icon || types[key][0]) + "<span>" + (item?.name || types[key][1]) + "</span>",
+        "guide-item" + i,
+        guidePos === i ? "picked" : "",
+      );
+    })
+    .join("");
+  panel(
+    "guide",
+    "魔物图鉴",
+    `
+  <div class="row tabs">${guideGroups.map(([title], i) => button(title, "guide-tab" + i, i === guideTab ? "selected" : "")).join("")}</div>
+  <div class="guideBody" style="--glow:${theme}">
+    <div class="guideTiles group${guideTab}">${tiles}</div>
+    <section class="creature">
+      <div class="beastHead"><div>${icon(art)}</div><div><small>${guideGroups[guideTab][0]}　·　${time} 起</small><h3>${name}</h3>
+      ${trait ? "随机附加于精英怪" : "基础生命 " + type[2] + "　·　接触伤害 " + type[5]}</div></div>
+      <p>${desc}</p>
+      ${boss ? '<div class="threshold">初醒　→　65% 蜕变　→　30% 狂暴</div>' : ""}
+      <div class="strategy"><b>应对方法</b><p>${tip}</p></div>
+    </section>
+  </div>
+  <div class="row">${button("返回　G", "guide-back")}
+    ${practice ? (boss ? stageNames.map((s, i) => button("召唤 · " + s, "guide-call" + i, "primary")).join("") : button(trait ? "召唤词缀精英" : "召唤魔物", "guide-call0", "primary")) : ""}
+  </div>
+  <p class="help">← → 切换分类　·　↑ ↓ 选择条目　·　${practice ? (boss ? "1～3 选择阶段并召唤" : "Enter 召唤") : "沙盒内可从图鉴召唤魔物"}</p>`,
+    "guide-back",
+  );
+}
+function closeGuide() {
+  if (guideFrom === "play") resume();
+  else if (guideFrom === "lab") labPanel();
+  else if (guideFrom === "pause") {
+    screen = "play";
+    pause();
+  } else home();
+}
+function guideAction(id) {
+  if (id === "guide-back") return closeGuide();
+  const i = Number(id.at(-1));
+  if (id.startsWith("guide-tab")) return openGuide(i);
+  if (id.startsWith("guide-item")) return openGuide(guideTab, i);
+  if (!run?.sandbox || !id.startsWith("guide-call")) return;
+  const key = guideGroups[guideTab][1][guidePos];
+  const e = affixes[key]
+    ? run.spawn(4, true, 305, undefined, key)
+    : run.spawn(key, false, 310, run.x < W / 2 ? 0 : Math.PI);
+  if (e.boss) {
+    e.hp = e.max * [1, 0.63, 0.28][i];
+    e.phase = i + 1;
+  }
+  run.grid.rebuild(run.enemies);
+  resume();
+  drawHUD();
+  render(run);
 }
 </script>
     <script>"use strict";
@@ -5152,17 +5899,27 @@ function drawHUD() {
   $("kills").textContent = r.kills;
   $("dash").lastElementChild.textContent =
     r.cool > 0 ? "冲刺 " + r.cool.toFixed(1) + " 秒" : "空格  冲刺";
-  const boss = r.enemies.find((e) => e.boss);
+  const boss = r.enemies.find((e) => e.boss && e.cast) || r.enemies.find((e) => e.boss);
   $("boss").hidden = !boss;
   if (boss) {
-    $("boss").firstElementChild.textContent = boss.name + "  " + Math.ceil(boss.hp);
+    $("boss").firstElementChild.textContent =
+      boss.name + "　" + stageNames[boss.phase - 1] + "　" + Math.ceil(boss.hp);
+    $("boss").classList.toggle("furious", boss.phase === 3);
+    $("cast").textContent = boss.cast
+      ? casts[boss.cast][0] +
+        "　·　" +
+        casts[boss.cast][1] +
+        "　" +
+        Math.max(0, (boss.finishAt - r.tick) / 60).toFixed(1) +
+        " 秒"
+      : "";
     $("boss").lastElementChild.style.width = (100 * boss.hp) / boss.max + "%";
   }
-  $("toast").hidden = r.t > r.until || !r.msg;
+  $("toast").hidden = !!boss?.cast || r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
-  $("tips").hidden = r.t > 13;
+  $("tips").hidden = r.t > 13 || !!boss;
   $("tips").innerHTML =
-    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>Esc</kbd> 暂停";
+    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>G</kbd> 魔物　<kbd>Esc</kbd> 暂停";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -5285,7 +6042,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 查看属性　·　N 共鸣　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 属性　·　N 共鸣　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -5301,6 +6058,8 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id === "guide") return openGuide();
+  if (id.startsWith("guide-")) return guideAction(id);
   if (/^mode\d$/.test(id)) return modePanel(modeIds[+id.at(-1)]);
   if (id.startsWith("detail")) return stats(+id.at(-1));
   if (id === "photo" && run?.net) return colonyPhoto(run);
@@ -5384,6 +6143,7 @@ async function full() {
     else await document.documentElement.requestFullscreen();
   } catch {}
 }
+$("guide").onclick = () => openGuide();
 $("badges").onclick = badgePanel;
 $("continue").onclick = () => {
   const slot = readSlot();
@@ -5431,6 +6191,18 @@ document.addEventListener("keydown", (e) => {
   if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "guide") {
+    if (["KeyG", "Escape"].includes(k)) return closeGuide();
+    if (["ArrowLeft", "ArrowRight"].includes(k))
+      return openGuide(guideTab + (k === "ArrowLeft" ? -1 : 1));
+    if (["ArrowUp", "ArrowDown"].includes(k))
+      return openGuide(guideTab, guidePos + (k === "ArrowUp" ? -1 : 1));
+    if (run?.sandbox && /^(Digit|Numpad)[123]$/.test(k))
+      return guideAction("guide-call" + (Number(k.at(-1)) - 1));
+    if (k === "Enter") return run?.sandbox ? guideAction("guide-call0") : closeGuide();
+    return;
+  }
+  if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
   if (screen === "lab" && k === "KeyI") return $("labItem").focus();
   if (screen === "lab" && k === "Enter" && cursor < 0) return resume();
   if (k === "KeyA" && screen === "home") return badgePanel();

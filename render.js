@@ -212,6 +212,8 @@ function render(run) {
       imageAt("fire", m.x + 36 * a, m.y - a * 150, 53);
     }
   }
+  for (const h of run.hazards) drawDanger(run, h);
+  for (const e of run.enemies) if (e.cast === "needles" || e.cast === "seeds") drawAim(e);
   for (const e of run.enemies)
     if (e.boss && !visible(e)) {
       const x = clamp(e.x, cam.x + 44, cam.x + 1236),
@@ -233,8 +235,24 @@ function render(run) {
         line(e, e.x + 300 * e.ax, e.y + 300 * e.ay, "#ff9585", 6);
         g.setLineDash([]);
       }
-      if (e.elite || e.boss) circle(e, r * 1.08, e.boss ? "#ff675e" : "#ffd854", 3);
-      imageAt(e.id, e.x, e.y + bounce * 2 - 4, r * 2.55, Number(bounce > 0), e.flash > 0);
+      if (e.elite || e.boss) circle(e, r * 1.08, e.boss ? "#ff675e" : affixes[e.affix].tone, 3);
+      if (e.phase === 3)
+        for (let j = 0; j < 10; j++) {
+          const a = (j * TAU) / 10 + run.t;
+          g.fillStyle = j % 2 ? "#ff603f" : "#ffcc55";
+          g.fillRect(e.x + Math.cos(a) * r * 1.2 - 3, e.y + Math.sin(a) * r * 1.2 - 3, 6, 6);
+        }
+      if (e.landing) g.globalAlpha = 0.55;
+      imageAt(
+        e.id,
+        e.x,
+        e.y + bounce * 2 - 4,
+        r * 2.55,
+        Number(bounce > 0) + (e.boss ? 2 * (e.phase - 1) : 0),
+        e.flash > 0,
+      );
+      g.globalAlpha = 1;
+      if (e.elite) drawAffix(e);
       if (e.slow > 0) circle(e, e.r, "#82f4ff48");
       if (e.elite || e.boss) {
         g.fillStyle = "#250f25";
@@ -256,6 +274,7 @@ function render(run) {
     imageAt("hero", p.x, p.y, 28);
   }
   shadow(run, 20);
+  if (run.webUntil > run.tick) circle(run, 28, "#f2a4ff", 3);
   if (run.inv > 0.8 || run.shield) {
     circle(run, 34, "#89fff639");
     circle(run, 35, "#87faff", 3);
@@ -293,6 +312,13 @@ function render(run) {
       const a = f.life / f.total;
       g.globalAlpha = Math.min(1, a * 2);
       switch (f.type) {
+        case "impact":
+          circle(f, f.r, f.color, 4 + a * 5);
+          if (f.vx) circle(f, f.vx, f.color, 5);
+          if (f.text === "roots" || f.text === "pit")
+            for (const dx of [-24, 0, 24]) imageAt("thorn", f.x + dx, f.y - 28 * (1 - a), 54);
+          if (f.text === "stormbolt") line(f, f.x + 15, f.y - 250, "#eafaff", 6);
+          break;
         case "bit":
           g.fillStyle = f.color;
           g.fillRect(f.x, f.y, f.r, f.r);
@@ -486,4 +512,74 @@ function colonyPhoto(r) {
   link.download = "蘑菇大暴走-菌落-" + r.tick + ".png";
   link.href = out.toDataURL("image/png");
   link.click();
+}
+
+function drawDanger(r, h) {
+  const g = ctx,
+    c = hazardColors[h.kind],
+    p = clamp((r.tick - h.start) / (h.at - h.start), 0, 1);
+  g.save();
+  if (r.tick >= h.at) {
+    circle(h, h.radius, "#b674d52b");
+    for (let j = 0; j < 8; j++) {
+      const a = (TAU * j) / 8;
+      line(h, h.x + Math.cos(a) * h.radius, h.y + Math.sin(a) * h.radius, "#fac8ff71", 2);
+    }
+    for (const k of [0.35, 0.67, 1]) circle(h, h.radius * k, "#eaa8ff98", 1.6);
+  } else {
+    const w = h.radius - h.inner;
+    circle(h, (h.radius + h.inner) / 2, c + (p > 0.8 ? "78" : "45"), w);
+    circle(h, h.radius, "#41152cc7", 6);
+    circle(h, h.radius, c, 3);
+    if (h.inner) circle(h, h.inner, "#a2ffc6", 4);
+    circle(h, h.radius - w * p, "#fff6c8", 3);
+    g.strokeStyle = "#fff9c9";
+    g.lineWidth = 6;
+    g.beginPath();
+    g.arc(h.x, h.y, h.radius, -Math.PI / 2, -Math.PI / 2 + TAU * p);
+    g.stroke();
+    if (h.inner) {
+      g.font = "bold 16px Microsoft YaHei";
+      g.textAlign = "center";
+      g.lineWidth = 4;
+      g.strokeStyle = "#162e25";
+      g.strokeText("环内免震", h.x, h.y - 54);
+      g.fillStyle = "#a5ffd7";
+      g.fillText("环内免震", h.x, h.y - 54);
+    } else {
+      const glyph = {
+        brood: "spider",
+        stormbolt: "bolt",
+        burst: "fire",
+        pollen: "bloom",
+        pit: "mole",
+        web: "queen",
+        roots: "thorn",
+      }[h.kind];
+      imageAt(glyph, h.x, h.y - h.radius * 0.63, 28);
+    }
+  }
+  g.restore();
+}
+function drawAim(e) {
+  const angles = volleyAngles(e);
+  ctx.save();
+  ctx.setLineDash([13, 8]);
+  for (const a of angles) line(e, e.x + Math.cos(a) * 740, e.y + Math.sin(a) * 740, "#ffaf8ed6", 3);
+  ctx.restore();
+}
+function drawAffix(e) {
+  const c = affixes[e.affix],
+    g = ctx;
+  if (e.affix === "shell" && e.hp > e.max / 2) circle(e, e.r + 7, "#8bd7ff", 3);
+  g.save();
+  g.font = "bold 16px Microsoft YaHei";
+  g.textAlign = "center";
+  g.fillStyle = c.tone;
+  g.strokeStyle = "#170f1a";
+  g.lineWidth = 4;
+  const name = e.affix === "shell" && e.hp <= e.max / 2 ? "破甲" : c.name;
+  g.strokeText(name, e.x, e.y - e.r - 24);
+  g.fillText(name, e.x, e.y - e.r - 24);
+  g.restore();
 }

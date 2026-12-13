@@ -9,7 +9,7 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 2, data }, (_, value) =>
+  return JSON.stringify({ version: 3, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -21,7 +21,7 @@ function decodeRun(raw) {
   const validate = (ok) => {
     if (!ok) throw new Error("存档数据不完整");
   };
-  validate([1, 2].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state));
+  validate([1, 2, 3].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state));
   if (version === 1) {
     d.net = null;
     d.combos = {};
@@ -109,6 +109,45 @@ function decodeRun(raw) {
         types[e.type]?.[0] === e.id &&
         finite(e.hp),
     );
+  if (version < 3) {
+    d.webUntil = 0;
+    d.hazards = [];
+    d.eliteKills = 0;
+    for (const e of d.enemies) prepareEnemy(e);
+  }
+  validate(integer(d.webUntil) && integer(d.eliteKills) && Array.isArray(d.hazards));
+  for (const h of d.hazards)
+    validate(
+      Object.hasOwn(hazardColors, h.kind) &&
+        finite(h.x) &&
+        finite(h.y) &&
+        integer(h.owner) &&
+        integer(h.start) &&
+        integer(h.at) &&
+        integer(h.expires) &&
+        h.start < h.at &&
+        h.at <= h.expires &&
+        finite(h.damage) &&
+        finite(h.inner) &&
+        finite(h.radius) &&
+        h.radius > h.inner &&
+        h.inner >= 0,
+    );
+  for (const e of d.enemies) {
+    validate(
+      e.boss === Object.hasOwn(bossPatterns, e.id) &&
+        (e.boss ? [1, 2, 3].includes(e.phase) : e.phase === 0),
+    );
+    validate(
+      (e.elite ? Object.hasOwn(affixes, e.affix) : e.affix === "") &&
+        (e.cast === "" || Object.hasOwn(casts, e.cast)) &&
+        [0, 1, 2, 3].includes(e.castPhase) &&
+        integer(e.turn) &&
+        integer(e.landing) &&
+        integer(e.finishAt) &&
+        finite(e.nextSpell),
+    );
+  }
   for (const b of d.shots) {
     validate(Array.isArray(b.ids));
     b.ids = new Set(b.ids);

@@ -210,7 +210,7 @@ function resultPanel() {
     `
  <p>${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
  <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
- <p>首领 ${r.bosses}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
+ <p>首领 ${r.bosses}　·　精英 ${r.eliteKills}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
  <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}）</small></div>
  <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
  <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>

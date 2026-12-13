@@ -209,17 +209,27 @@ function drawHUD() {
   $("kills").textContent = r.kills;
   $("dash").lastElementChild.textContent =
     r.cool > 0 ? "冲刺 " + r.cool.toFixed(1) + " 秒" : "空格  冲刺";
-  const boss = r.enemies.find((e) => e.boss);
+  const boss = r.enemies.find((e) => e.boss && e.cast) || r.enemies.find((e) => e.boss);
   $("boss").hidden = !boss;
   if (boss) {
-    $("boss").firstElementChild.textContent = boss.name + "  " + Math.ceil(boss.hp);
+    $("boss").firstElementChild.textContent =
+      boss.name + "　" + stageNames[boss.phase - 1] + "　" + Math.ceil(boss.hp);
+    $("boss").classList.toggle("furious", boss.phase === 3);
+    $("cast").textContent = boss.cast
+      ? casts[boss.cast][0] +
+        "　·　" +
+        casts[boss.cast][1] +
+        "　" +
+        Math.max(0, (boss.finishAt - r.tick) / 60).toFixed(1) +
+        " 秒"
+      : "";
     $("boss").lastElementChild.style.width = (100 * boss.hp) / boss.max + "%";
   }
-  $("toast").hidden = r.t > r.until || !r.msg;
+  $("toast").hidden = !!boss?.cast || r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
-  $("tips").hidden = r.t > 13;
+  $("tips").hidden = r.t > 13 || !!boss;
   $("tips").innerHTML =
-    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>Esc</kbd> 暂停";
+    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>G</kbd> 魔物　<kbd>Esc</kbd> 暂停";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -342,7 +352,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 查看属性　·　N 共鸣　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 属性　·　N 共鸣　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -358,6 +368,8 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id === "guide") return openGuide();
+  if (id.startsWith("guide-")) return guideAction(id);
   if (/^mode\d$/.test(id)) return modePanel(modeIds[+id.at(-1)]);
   if (id.startsWith("detail")) return stats(+id.at(-1));
   if (id === "photo" && run?.net) return colonyPhoto(run);
@@ -441,6 +453,7 @@ async function full() {
     else await document.documentElement.requestFullscreen();
   } catch {}
 }
+$("guide").onclick = () => openGuide();
 $("badges").onclick = badgePanel;
 $("continue").onclick = () => {
   const slot = readSlot();
@@ -488,6 +501,18 @@ document.addEventListener("keydown", (e) => {
   if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "guide") {
+    if (["KeyG", "Escape"].includes(k)) return closeGuide();
+    if (["ArrowLeft", "ArrowRight"].includes(k))
+      return openGuide(guideTab + (k === "ArrowLeft" ? -1 : 1));
+    if (["ArrowUp", "ArrowDown"].includes(k))
+      return openGuide(guideTab, guidePos + (k === "ArrowUp" ? -1 : 1));
+    if (run?.sandbox && /^(Digit|Numpad)[123]$/.test(k))
+      return guideAction("guide-call" + (Number(k.at(-1)) - 1));
+    if (k === "Enter") return run?.sandbox ? guideAction("guide-call0") : closeGuide();
+    return;
+  }
+  if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
   if (screen === "lab" && k === "KeyI") return $("labItem").focus();
   if (screen === "lab" && k === "Enter" && cursor < 0) return resume();
   if (k === "KeyA" && screen === "home") return badgePanel();

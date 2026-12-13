@@ -1433,3 +1433,182 @@ button[data-action="end"] {
 .rootInfo p {
   font-size: 0.99cqw;
 }
+
+/* 魔物觉醒 */
+#tools #guide {
+  width: auto;
+  padding: 0.3cqw 0.82cqw 0.45cqw;
+  font-size: 1.23cqw;
+}
+#guide img {
+  width: 2.5cqw;
+  height: 2.5cqw;
+}
+#boss {
+  height: 1.92cqw;
+  border: 0.1cqw solid #ffbf92;
+  width: 30cqw;
+  font-size: 1.18cqw;
+  letter-spacing: 0.08cqw;
+  background: #30182b;
+}
+#boss::after,
+#boss::before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  width: 0.15cqw;
+  background: #ffdb9888;
+  top: 0;
+  left: 30%;
+}
+#boss::after {
+  left: 65%;
+}
+#boss span {
+  z-index: 1;
+  text-shadow:
+    0 0.1cqw #260d1b,
+    0 0 0.35cqw #220912;
+}
+#boss div {
+  background: linear-gradient(#ed604a, #ba263e);
+}
+#boss.furious div {
+  background: linear-gradient(#ffac37, #e53824);
+}
+#cast:not(:empty) {
+  position: absolute;
+  top: 2.45cqw;
+  background: #270e20e6;
+  color: #ffe3ab;
+  border: 0.13cqw solid #ffa275;
+  font-size: 1.12cqw;
+  padding: 0.33cqw 0.8cqw;
+  border-radius: 0.38cqw;
+}
+.plate:has(.guideBody) {
+  width: 73cqw;
+  padding-block: 1.6cqw;
+}
+.plate:has(.guideBody) .row {
+  margin-top: 1cqw;
+}
+.guideBody {
+  display: grid;
+  grid-template-columns: 25cqw 1fr;
+  gap: 1cqw;
+  margin-top: 1.1cqw;
+  height: 29cqw;
+}
+.guideTiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.66cqw;
+  align-content: start;
+}
+.guideTiles button {
+  flex-direction: column;
+  min-height: 0;
+  height: 6.67cqw;
+  gap: 0.1cqw;
+  font-size: 1.13cqw;
+  background: #102e2f;
+  border: 0.13cqw solid #4b746b;
+  box-shadow: 0 0.24cqw #081a19;
+  padding: 0.32cqw;
+}
+.guideTiles img {
+  height: 3.7cqw;
+  width: 3.7cqw;
+  filter: drop-shadow(0 0.3cqw 0 #07151988);
+}
+.guideTiles .picked {
+  border-color: var(--glow);
+  color: var(--glow);
+  background: linear-gradient(#31534b, #123b34);
+}
+.guideTiles.group0 button,
+.guideTiles.group1 button,
+.guideTiles.group2 button {
+  height: 14.15cqw;
+  font-size: 1.4cqw;
+  gap: 0.8cqw;
+}
+.guideTiles.group0 {
+  grid-template-columns: 1fr;
+}
+.guideTiles.group0 button {
+  flex-direction: row;
+  gap: 1.8cqw;
+}
+.guideTiles.group1 button:last-child {
+  grid-column: span 2;
+  flex-direction: row;
+}
+.guideTiles.group0 img,
+.guideTiles.group1 img,
+.guideTiles.group2 img {
+  width: 6.6cqw;
+  height: 6.6cqw;
+}
+.creature {
+  background: linear-gradient(145deg, #1b423d, #0b2227);
+  border: 0.15cqw solid #517966;
+  border-radius: 0.5cqw;
+  padding: 1.4cqw 1.65cqw;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.beastHead {
+  display: flex;
+  align-items: center;
+  gap: 1.55cqw;
+  font-size: 1.17cqw;
+  color: #d4e1ca;
+}
+.beastHead > div:first-child {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#5f6651, #0c2229);
+  width: 8.6cqw;
+  height: 8.6cqw;
+  border: 0.14cqw solid var(--glow);
+  border-radius: 0.6cqw;
+}
+.beastHead img {
+  width: 7cqw;
+  height: 7cqw;
+  filter: drop-shadow(0 0.34cqw 0.15cqw #081b1b);
+}
+.beastHead h3 {
+  font-size: 2.17cqw;
+  color: var(--glow);
+  margin: 0.2cqw 0;
+}
+.beastHead small,
+.threshold {
+  font-size: 1.12cqw;
+  color: #ffe095;
+}
+.creature p {
+  font-size: 1.2cqw;
+  line-height: 1.65;
+  color: #e1ead8;
+}
+.creature > p {
+  margin: 0.95cqw 0 0.74cqw;
+}
+.strategy {
+  background: #0a2426;
+  border-left: 0.26cqw solid #74e7b2;
+  padding: 0.6cqw 1cqw;
+  margin-top: auto;
+  color: #86edbf;
+  font-size: 1.17cqw;
+}
+.strategy p {
+  margin: 0.2cqw 0;
+  font-size: 1.12cqw;
+}

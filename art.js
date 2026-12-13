@@ -222,8 +222,8 @@ function sprite(id, frame = 0) {
       const bark = "#974835",
         wood = "#cb7444",
         base = "#592338",
-        moss = "#1f6753",
-        glow = "#ed3560";
+        moss = frame >= 4 ? wine : frame >= 2 ? "#90444a" : "#1f6753",
+        glow = frame >= 4 ? "#ffcf33" : "#ed3560";
       // Twisted branches, bark ridges and glowing heartwood.
       for (const x of [0, 1]) {
         g.save();
@@ -242,7 +242,7 @@ function sprite(id, frame = 0) {
         r(1, 20 - f, 4, 2, base);
         r(2, 20 - f, 3, 1, wood);
         oval(4, 5 + f, 3, 2, moss);
-        r(2, 3 + f, 4, 2, jade);
+        r(2, 3 + f, 4, 2, frame >= 4 ? orange : jade);
         r(3, 3 + f, 2, 1, lime);
         g.restore();
       }
@@ -299,14 +299,79 @@ function sprite(id, frame = 0) {
       oval(12, 12, 6, 5, dark);
       eyes(10, sky, 3);
       break;
+    case "bloom":
+      for (const x of [2, 15]) oval(x + 3, 18, 4, 2, jade);
+      line(11, 21, 11, 13, lime, 2);
+      for (let j = 0; j < 6; j++) {
+        const angle = (j * Math.PI) / 3;
+        const x = Math.round(12 + Math.cos(angle) * 7),
+          y = Math.round(10 + Math.sin(angle) * (6 + f));
+        oval(x, y, 3, 3, wine);
+        oval(x, y - 1, 2, 2, red);
+        r(x - 1, y - 2, 2, 1, pink);
+      }
+      oval(12, 10, 6, 6, orange);
+      oval(12, 10, 5, 5, ink);
+      for (const x of [9, 12, 15]) {
+        r(x, 6, 1, 3, cream);
+        r(x, 12, 1, 2, cream);
+      }
+      r(10, 10, 5, 1, lime);
+      break;
+    case "moth":
+      for (const s of [-1, 1]) {
+        const x = 12 + s * 6;
+        oval(x, 8 + f * 3, 5, 5, "#317677");
+        oval(x, 7 + f * 3, 4, 4, "#68efd6");
+        oval(x + s, 7 + f * 3, 2, 2, cream);
+        oval(x, 15, 3, 4, jade);
+        r(x - 1, 14, 2, 3, lime);
+        line(11, 7, 12 + s * 4, 2, cream);
+      }
+      oval(12, 11, 3, 7, dark);
+      orb(12, 15, 4, "#e9ff83", jade);
+      eyes(7, sky, 2);
+      break;
+    case "mole":
+      oval(12, 13, 8, 8, "#73434a");
+      oval(12, 11, 7, 6, tan);
+      for (const x of [2, 17]) {
+        oval(x + 2, 15 + f, 3, 4, "#ab5f3d");
+        for (let j = 0; j < 3; j++) r(x + 2 * j, 16 + f, 1, 4 - (j % 2), cream);
+      }
+      r(5, 8, 15, 5, ink);
+      eyes(9, gold, 4);
+      oval(12, 14, 4, 2, pink);
+      r(11, 14, 3, 1, wine);
+      for (let i = 0; i < 5; i++) r(12 - i, 2 + i, 2 * i + 1, 1, i % 2 ? orange : gold);
+      break;
+    case "queen": {
+      const trim = frame >= 4 ? orange : frame >= 2 ? pink : "#cf91ff";
+      for (const s of [-1, 1])
+        for (let j = 0; j < 4; j++) {
+          const y = 3 + j * 4 + (j % 2 ? f : -f);
+          line(11, 12, 11 + s * 8, y, ink, 2);
+          line(11 + s * 8, y, 11 + s * 10, y + 4, purple, 2);
+          r(11 + s * 8, y, 2, 2, trim);
+        }
+      oval(12, 9, 7, 7, "#522057");
+      oval(12, 9, 5, 6, wine);
+      for (const x of [7, 11, 15]) r(x, 2, 2, 4, gold);
+      r(7, 5, 10, 2, orange);
+      orb(12, 8, 3, trim, purple);
+      oval(12, 15, 7, 5, ink);
+      eyes(13, red, 4);
+      r(10, 14, 4, 2, gold);
+      for (const x of [8, 15]) r(x, 18, 2, 4, cream);
+      break;
+    }
     case "spider":
-    case "queen":
       for (let x of [1, 21])
         for (let y of [5, 10, 15]) {
           line(11, 12, x, y + f, ink, 2);
           r(x, y + f, 2, 4, purple);
         }
-      oval(12, 10, 7, 7, id === "queen" ? wine : purple);
+      oval(12, 10, 7, 7, purple);
       r(10, 5, 4, 5, pink);
       oval(12, 15, 7, 5, ink);
       eyes(13, red);

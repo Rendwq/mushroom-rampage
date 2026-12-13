@@ -85,6 +85,9 @@ class Run {
   totalDamage = 0;
   damageLog = {};
   bosses = 0;
+  eliteKills = 0;
+  webUntil = 0;
+  hazards = [];
   shrines = 0;
   shrine = null;
   reward = [];
@@ -112,7 +115,12 @@ class Run {
     );
   }
   get speed() {
-    return 225 * (this.l.moon ? 0.85 : 1) * (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0));
+    return (
+      225 *
+      (this.webUntil > this.tick ? 0.68 : 1) *
+      (this.l.moon ? 0.85 : 1) *
+      (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
+    );
   }
   get power() {
     return (
@@ -258,9 +266,9 @@ class Run {
       if (distance2(this, e) > (dist ? dist * 0.65 : 390) ** 2) break;
     }
   }
-  spawn(type, elite = false, dist, angle) {
+  spawn(type, elite = false, dist, angle, affix = "") {
     const [id, name, hp, speed, r, dmg, xp] = types[type],
-      boss = type >= 8;
+      boss = Object.hasOwn(bossPatterns, id);
     const depth = Math.max(0, this.round - 1);
     const scale =
       this.rules.hp *
@@ -295,8 +303,10 @@ class Run {
       ax: 0,
       ay: 0,
     });
+    prepareEnemy(e, affix);
     this.place(e, dist, angle);
-    if (boss || elite) this.message((boss ? "首领降临 · " : "精英出没 · ") + name);
+    if (boss || elite)
+      this.message((boss ? "首领降临 · " : "精英 · " + affixes[e.affix].name + " ") + name);
     return e;
   }
   director() {
@@ -310,7 +320,7 @@ class Run {
         time === 480 ||
         time === 540
       ) {
-        this.spawn(time === 120 ? 3 : 4, true, 350);
+        this.spawn({ 120: 3, 180: 4, 360: 10, 420: 12, 480: 4, 540: 7 }[time], true, 350);
         if (this.mode === "hard" || this.mode === "nightmare") this.spawn(6, true, 420);
       }
       if (time === 240 || time === 600) this.spawn(time === 240 ? 8 : 9, false, 355);
@@ -330,7 +340,7 @@ class Run {
         } else this.spawn(this.round % 2 ? 9 : 8, false, 355);
       }
       if (this.tick % 3600 === 1800 && this.enemies.length < 285)
-        this.spawn(choose([3, 4, 6, 7]), true, 360);
+        this.spawn(choose([3, 4, 6, 7, 10, 11, 12]), true, 360);
     }
     this.spawnClock += rate * STEP * this.rules.spawn;
     while (this.spawnClock >= 1) {
@@ -364,6 +374,7 @@ class Run {
   die(e) {
     this.kills++;
     if (this.net) nourish(this);
+    endEnemySpells(this, e);
     if (e.boss) this.bosses++;
     if (e.type === 8) this.queenSlain = true;
     if (this.relics.shock && this.kills % 25 === 0) this.pulses++;
@@ -391,7 +402,12 @@ class Run {
   hit(e, damage, proc = false, source = "spore") {
     if (e.hp <= 0) return;
     const crit = Math.random() < this.crit,
-      n = Math.ceil(damage * this.power * (crit ? this.critDamage : 1));
+      n = Math.ceil(
+        damage *
+          this.power *
+          (crit ? this.critDamage : 1) *
+          (e.affix === "shell" && e.hp > e.max / 2 ? 0.6 : 1),
+      );
     const dealt = Math.min(n, e.hp);
     this.totalDamage += dealt;
     this.damageLog[source] = (this.damageLog[source] || 0) + dealt;
@@ -537,7 +553,7 @@ class Run {
   enemyStep(e) {
     if (e.hp <= 0) return;
     const d = Math.sqrt(distance2(this, e)) || 1;
-    if (d > 1100 && !e.boss && !e.elite) {
+    if (d > 1100 && !e.boss && !e.elite && !e.landing) {
       this.place(e);
       return;
     }
@@ -549,7 +565,8 @@ class Run {
     e.slow -= STEP;
     let mult = e.slow > 0 ? 1 - e.frost : 1;
     e.cd -= STEP * mult;
-    let v = e.speed;
+    let v = monsterMotion(this, e, d);
+    if (e.affix === "swift") mult *= 1.42;
     if (e.type === 3) {
       if (e.wind > 0) {
         v = 0;
@@ -567,22 +584,18 @@ class Run {
         e.cd = 4;
       }
     }
-    if (e.type === 5 || e.type === 7 || e.boss) {
-      if (!e.boss && d < 285) v = d < 190 ? -60 : 0;
+    if (e.type === 5 || e.type === 7) {
+      if (d < 285) v = d < 190 ? -60 : 0;
       if (e.cd <= 0 && d < 610) {
-        const count = e.boss ? (e.type === 9 ? 14 : 9) : e.type === 7 ? 3 : 1;
+        const count = e.type === 7 ? 3 : 1;
         for (let i = 0; i < count; i++) {
-          const a = Math.atan2(dy, dx) + (e.boss ? (TAU * i) / count : (i - (count - 1) * 0.5) * 0.24);
+          const a = Math.atan2(dy, dx) + (i - (count - 1) * 0.5) * 0.24;
           this.shoot(e, a, 190 + e.type * 6, e.dmg, "enemy", 7);
         }
-        if (e.boss) {
-          this.ring(e, 90, "#ff5367");
-          if (e.type === 9 && this.enemies.length < 250) this.spawn(3, false, 400);
-        }
-        e.cd = e.boss ? (e.hp < e.max * 0.5 ? 1.7 : 2.6) : 4.2;
+        e.cd = 4.2;
       }
     }
-    if (d < e.r + 14) this.hurtBy(e.dmg);
+    if (d < e.r + 14 && !e.landing) this.hurtBy(e.dmg);
     if (this.tick % 3 === e.uid % 3)
       this.grid.near(e, e.r, (b) => {
         if (b === e || e.boss) return;
@@ -841,6 +854,8 @@ class Run {
     this.t = ++this.tick * STEP;
     this.director();
     this.move();
+    resolveHazards(this);
+    if (this.state !== "play") return;
     for (const e of this.enemies) this.enemyStep(e);
     if (this.state !== "play") return;
     this.grid.rebuild(this.enemies);
@@ -852,7 +867,7 @@ class Run {
     clean(this.enemies, (e) => e.hp <= 0);
     for (const fx of this.effects) {
       fx.life -= STEP;
-      if (fx.type !== "arc") {
+      if (fx.type !== "arc" && fx.type !== "impact") {
         fx.x += fx.vx * STEP;
         fx.y += fx.vy * STEP;
       }

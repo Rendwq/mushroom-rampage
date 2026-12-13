@@ -2,7 +2,15 @@
 const fs = require("node:fs"),
   vm = require("node:vm"),
   assert = require("node:assert/strict");
-const source = ["data.js", "game.js", "resonance.js", "checkpoint.js", "panels.js", "journal.js"]
+const source = [
+  "data.js",
+  "monsters.js",
+  "game.js",
+  "resonance.js",
+  "checkpoint.js",
+  "panels.js",
+  "journal.js",
+]
   .map((file) => fs.readFileSync(__dirname + "/" + file, "utf8"))
   .join("\n");
 vm.runInNewContext(source + "\n" + tests.toString() + "\n" + simulate.toString() + "\ntests()", {
@@ -258,6 +266,124 @@ function tests() {
   old.step();
   assert.equal(old.net, null);
   assert.equal(old.sporeBase, 21);
+  // Three distinct movesets, deterministic telegraphs, and checkpoint timing.
+  for (const type of [8, 9]) {
+    const g = new Run(),
+      e = g.spawn(type, false, 330);
+    const moves = new Set();
+    for (const [phase, fraction] of [
+      [1, 1],
+      [2, 0.6],
+      [3, 0.27],
+    ]) {
+      e.hp = e.max * fraction;
+      bossMotion(g, e, 330);
+      assert.equal(e.phase, phase);
+      for (let i = 0; i < 3; i++) {
+        e.cd = 0;
+        bossMotion(g, e, 330);
+        moves.add(e.cast);
+        assert.ok(e.finishAt > g.tick);
+        const copy = decodeRun(encodeRun(g, "play"));
+        assert.deepEqual(copy.hazards, g.hazards);
+        assert.equal(copy.enemies.at(-1).cast, e.cast);
+        g.tick = e.finishAt;
+        bossMotion(g, e, 330);
+        assert.equal(e.cast, "");
+        g.hazards = [];
+      }
+    }
+    assert.deepEqual([...moves].sort(), [...new Set(bossPatterns[e.id].flat())].sort());
+    assert.ok(g.shots.length);
+  }
+  for (const [distance, dash, hit] of [
+    [0, false, false],
+    [100, false, true],
+    [120, true, false],
+    [240, false, false],
+  ]) {
+    const g = new Run(),
+      boss = g.spawn(9, false, 320);
+    const h = markDanger(g, boss, "hollow", g.x + distance, g.y, 235, 79, 91);
+    g.tick = h.at - 1;
+    g.t = g.tick * STEP;
+    const copy = decodeRun(encodeRun(g, "play"));
+    copy.wantDash = dash;
+    copy.step();
+    assert.equal(copy.hp < copy.maxHP, hit);
+    assert.equal(copy.hazards.length, 0);
+  }
+  for (const affix of Object.keys(affixes)) {
+    const g = new Run(),
+      e = g.spawn(4, true, 300, 0, affix);
+    assert.equal(e.affix, affix);
+    e.nextSpell = 0;
+    const before = e.x;
+    g.enemyStep(e);
+    if (affix === "swift") assert.ok(before - e.x > e.speed * STEP);
+    if (affix === "thunderous") assert.equal(g.hazards[0].kind, "stormbolt");
+    if (affix === "shell") {
+      const roll = Math.random;
+      Math.random = () => 0.5;
+      g.hit(e, 100);
+      Math.random = roll;
+      assert.equal(e.max - e.hp, 60);
+    }
+    g.hit(e, 999999);
+    assert.equal(g.eliteKills, 1);
+    assert.equal(g.hazards.length, affix === "volatile" ? 1 : 0);
+  }
+  const mobRun = new Run();
+  for (const type of [10, 11, 12]) {
+    const e = mobRun.spawn(type, false, 280, 0);
+    assert.ok(!e.boss);
+    e.cd = 0;
+    const target = mobRun.spawn(4, false, 300, 0);
+    target.hp = 1;
+    mobRun.grid.rebuild(mobRun.enemies);
+    mobRun.enemyStep(e);
+    if (type === 10) assert.ok(mobRun.hazards.some((h) => h.kind === "pollen"));
+    if (type === 11) assert.ok(target.hp > 1);
+    if (type === 12) assert.ok(e.landing > 0);
+  }
+  // Crossing a health threshold while casting must not move the announced paths.
+  const volleyRun = new Run(),
+    caster = volleyRun.spawn(8, false, 300, 0);
+  caster.turn = 1;
+  openCast(volleyRun, caster);
+  const warning = volleyAngles(caster);
+  caster.hp = caster.max * 0.25;
+  bossMotion(volleyRun, caster, 300);
+  assert.deepEqual(volleyAngles(caster), warning);
+  volleyRun.tick = caster.finishAt;
+  bossMotion(volleyRun, caster, 300);
+  assert.equal(volleyRun.shots.length, warning.length);
+  // Each build has enough time to sidestep the opening pattern while returning fire.
+  for (const flow of Object.values(reactions))
+    for (const type of [8, 9]) {
+      const g = new Run();
+      g.enemies = [];
+      const enemy = g.spawn(type, false, 300, 0);
+      g.grid.rebuild(g.enemies);
+      for (const skill of flow.pair) g.l[skill] = 3;
+      syncFlow(g);
+      enemy.cd = 0;
+      g.step();
+      assert.ok(enemy.cast);
+      keys.add("KeyW");
+      for (let tick = 0; tick < 80; tick++) g.step();
+      keys.clear();
+      assert.equal(g.hp, g.maxHP);
+      assert.ok(enemy.hp < enemy.max);
+    }
+  const webRun = new Run();
+  const web = markDanger(webRun, webRun.spawn(8), "web", webRun.x, webRun.y, 82);
+  webRun.tick = web.at;
+  resolveHazards(webRun);
+  assert.ok(webRun.webUntil > webRun.tick);
+  webRun.tick = web.expires;
+  resolveHazards(webRun);
+  assert.equal(webRun.hazards.length, 0);
   const colony = simulate(1, true);
   console.log("Colony", colony);
   assert.equal(colony.state, "win");
