@@ -9,7 +9,7 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 4, data }, (_, value) =>
+  return JSON.stringify({ version: 5, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -22,7 +22,7 @@ function decodeRun(raw) {
     if (!ok) throw new Error("存档数据不完整");
   };
   validate(
-    [1, 2, 3, 4].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+    [1, 2, 3, 4, 5].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
   );
   if (version === 1) {
     d.net = null;
@@ -170,6 +170,17 @@ function decodeRun(raw) {
     d.trip = freshTrip("forest", (d.uid + d.tick * 997) >>> 0);
   }
   validate(validTrip(d));
+  if (version < 5) d.heroState = freshHeroState();
+  const h = d.heroState;
+  validate(
+    h &&
+      Object.keys(freshHeroState()).every((k) => integer(h[k])) &&
+      h.energy <= fullCharge &&
+      h.left <= heroes[d.hero].seconds * 60 &&
+      !(h.left && h.energy) &&
+      h.counter <= [4, 180, 3, 0, 0][d.hero] &&
+      (!h.pending || d.hero === 2 || d.hero === 4),
+  );
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;

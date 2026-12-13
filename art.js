@@ -150,10 +150,21 @@ function sprite(id, frame = 0) {
       r(12, 11, 1, 3, cream);
       break;
     case "hero":
+    case "honey":
+    case "rock":
     case "mint":
     case "star":
     case "size": {
-      let [k, v] = id === "mint" ? [sky, jade] : id === "star" ? [purple, dark] : [red, wine];
+      let [k, v] =
+        id === "honey"
+          ? [gold, "#c66418"]
+          : id === "rock"
+            ? ["#6289a5", "#384563"]
+            : id === "mint"
+              ? [sky, jade]
+              : id === "star"
+                ? [purple, dark]
+                : [red, wine];
       r(6, 20 - f, 4, 3, "#994029");
       r(14, 19 + f, 4, 3, "#994029");
       oval(12, 17, 6, 4, tan);
@@ -174,7 +185,44 @@ function sprite(id, frame = 0) {
       r(6, 15, 2, 1, pink);
       r(17, 15, 2, 1, pink);
       r(11, 15, 2, 1, ink);
-      sprout(12, 5);
+      if (id === "honey") {
+        line(6, 4, 4, 1, wine);
+        line(18, 4, 20, 1, wine);
+        oval(4, 1, 1, 1, gold);
+        oval(20, 1, 1, 1, gold);
+        for (const x of [6, 16]) {
+          r(x, 6, 2, 5, "#713d31");
+          r(x + 1, 5, 2, 3, "#713d31");
+        }
+        r(8, 17, 8, 2, "#713d31");
+        orb(12, 18, 2, gold, orange);
+        r(11, 19, 3, 1, wine);
+      } else if (id === "rock") {
+        r(3, 9, 18, 2, dark);
+        for (const x of [4, 10, 16]) {
+          const y = x === 10 ? 1 : 3;
+          r(x, y + 1, 5, 5, dark);
+          r(x, y, 4, 5, grey);
+          r(x, y, 4, 1, white);
+        }
+        orb(12, 8, 3, sky, blue);
+        r(4, 16, 4, 3, dark);
+        r(16, 16, 4, 3, dark);
+        r(4, 16, 4, 1, grey);
+        r(16, 16, 4, 1, grey);
+      } else if (id === "star") {
+        oval(12, 6, 4, 4, gold);
+        oval(14, 5, 3, 3, purple);
+        r(17, 2, 1, 5, white);
+        r(16, 4, 3, 1, white);
+      } else if (id === "mint") {
+        for (const x of [3, 17]) {
+          r(x, 3, 4, 4, jade);
+          r(x, 3, 4, 2, lime);
+          r(x + 1, 5, 2, 1, white);
+        }
+        sprout(12, 5);
+      } else sprout(12, 5);
       break;
     }
     case "trader":

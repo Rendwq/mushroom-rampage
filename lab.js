@@ -30,7 +30,7 @@ function labPanel() {
     "lab",
     "沙盒试炼",
     `
-    <div class="labIntro">${modeLabel(r)}　·　${fmt(r.t)}　·　独立试验，不存档也不发放奖励</div>
+    <div class="labIntro">${heroes[r.hero].name}　·　${modeLabel(r)}　·　${fmt(r.t)}　·　独立试验，不存档也不发放奖励</div>
     <div class="workbench">
     <h3>快速搭配 <small>叠加两项技能至 3 级</small></h3>
     <div class="row">${presets}</div>
@@ -43,7 +43,7 @@ function labPanel() {
     <div class="row">
     ${button("无敌 " + (s.god ? "开" : "关"), "lab-god", s.god ? "selected" : "")}
     ${button("锁级 " + (s.auto ? "开" : "关"), "lab-auto", s.auto ? "selected" : "")}
-    ${button("速度 ×" + s.speed, "lab-speed")}${button("恢复生命", "lab-heal")}${button("试选升级", "lab-up")}</div>
+    ${button("速度 ×" + s.speed, "lab-speed")}${button("恢复生命", "lab-heal")}${button("充能 R", "lab-charge", "", r.heroState.energy === fullCharge)}${button("试选升级", "lab-up")}</div>
     <div class="row">${button("跳到 04:00", "lab-240")}${button("跳到 10:00", "lab-600")}${button("召唤蛛后", "lab-queen")}${button("召唤树王", "lab-king")}
     ${button("养分 +30", "lab-grow", "", !r.net)}</div>
     </div>
@@ -80,6 +80,8 @@ function labJump(r, seconds) {
   r.t = r.tick * STEP;
   r.wave = waves.findIndex(([time]) => time === seconds) - 1;
   r.cd = {};
+  r.heroState.left = r.heroState.pending = r.heroState.counter = 0;
+  chargeHero(r, fullCharge);
   r.shieldCD = r.inv = r.dash = r.cool = r.until = r.spawnClock = r.pulses = 0;
   r.curse = r.shrine = null;
   r.trip.gateReady = Math.max(0, r.trip.gateReady + r.tick - before);
@@ -129,6 +131,10 @@ function labAction(cmd) {
         break;
       case "auto":
         s.auto = !s.auto;
+        break;
+      case "charge":
+        r.heroState.left = 0;
+        chargeHero(r, fullCharge);
         break;
       case "heal":
         r.hp = r.maxHP;

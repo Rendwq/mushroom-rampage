@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.6 · 未知领域</title>
+    <title>蘑菇大暴走 V0.7 · 英雄纪元</title>
     <style>* {
   box-sizing: border-box;
   user-select: none;
@@ -2011,13 +2011,279 @@ button[data-action="end"] {
 .deal .blood {
   color: #ffa59f;
 }
+
+/* 英雄图鉴及战斗能量 */
+.plate:has(.roster),
+.plate:has(.heroSheet) {
+  width: 79cqw;
+  padding: 1.45cqw 2.15cqw 1.9cqw;
+}
+.balance {
+  position: absolute;
+  top: 2cqw;
+  left: 2.3cqw;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+}
+.roster {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.7cqw;
+}
+.roster button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0.55cqw 0.5cqw 0.8cqw;
+  font-size: 1.33cqw;
+  min-height: 5.65cqw;
+  background: #112f2e;
+  gap: 0.5cqw;
+}
+.roster button.current {
+  background: color-mix(in srgb, var(--tone) 17%, #143535);
+  box-shadow:
+    inset 0 0 0 0.2cqw var(--tone),
+    inset 0 -0.51cqw #112323;
+}
+.roster img {
+  width: 4cqw;
+  height: 4cqw;
+}
+.roster small {
+  color: var(--tone);
+  display: block;
+  font-size: 1cqw;
+  margin-top: 0.24cqw;
+}
+.roster kbd {
+  position: absolute;
+  top: 0.52cqw;
+  right: 0.55cqw;
+  font-size: 0.94cqw;
+}
+.heroSheet {
+  display: grid;
+  grid-template-columns: 21cqw 1fr;
+  gap: 1.1cqw;
+  margin-top: 1.05cqw;
+}
+.showcase,
+.abilities {
+  border: 0.2cqw solid #061e20;
+  box-shadow: inset 0 0 0 0.1cqw #689677;
+  border-radius: 0.5cqw;
+  background: #0a2426;
+}
+.showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--tone) 45%, #09212c), transparent 66%),
+    #10292a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5cqw;
+}
+.showcase:before {
+  content: "";
+  position: absolute;
+  width: 14cqw;
+  height: 3cqw;
+  top: 54%;
+  background: #163a32;
+  border-radius: 50%;
+  border: 0.21cqw solid var(--tone);
+  z-index: -1;
+  box-shadow:
+    0 0.42cqw #215345,
+    0 0.8cqw #111d25,
+    0 1cqw #517260;
+}
+.showcase:after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: 7%;
+  width: 13cqw;
+  height: 13cqw;
+  border: 0.12cqw dashed var(--tone);
+  border-radius: 50%;
+  outline: 0.12cqw solid var(--tone);
+  outline-offset: 0.5cqw;
+  opacity: 0.45;
+}
+.stars {
+  position: absolute;
+  left: 10%;
+  top: 35%;
+  width: 0.32cqw;
+  height: 0.32cqw;
+  background: var(--tone);
+  color: var(--tone);
+  box-shadow:
+    1.9cqw -4.8cqw,
+    1cqw 3cqw,
+    13.3cqw -5cqw,
+    16cqw -2cqw,
+    14cqw 3.3cqw,
+    -0.2cqw -1.4cqw,
+    15cqw 0.9cqw;
+}
+.showcase img {
+  width: 11.6cqw;
+  height: 11.6cqw;
+  filter: drop-shadow(0 0.45cqw #081b237d);
+  margin: 0 0 1.55cqw;
+}
+.showcase strong {
+  color: var(--tone);
+  font-size: 1.96cqw;
+}
+.showcase small {
+  font-size: 1.08cqw;
+}
+.showcase strong small {
+  padding: 0.19cqw 0.48cqw;
+  background: var(--tone);
+  color: #0f282b;
+  text-shadow: none;
+  border-radius: 0.27cqw;
+  vertical-align: middle;
+}
+.abilities {
+  display: grid;
+  grid-template-rows: 1fr 1fr auto;
+  padding: 0.2cqw 1.35cqw;
+  text-align: left;
+}
+.abilities section {
+  min-height: 8.5cqw;
+  display: grid;
+  grid-template-columns: 4.5cqw 1fr;
+  align-items: center;
+  gap: 1cqw;
+  border-bottom: 0.1cqw solid #355952;
+}
+.abilities section img {
+  width: 4.45cqw;
+  height: 4.45cqw;
+  background: #1c3e39;
+  border: 0.11cqw solid #52816c;
+  border-radius: 0.55cqw;
+  padding: 0.36cqw;
+}
+.abilities section b {
+  color: var(--tone);
+  font-size: 1.1cqw;
+  margin-right: 0.84cqw;
+}
+.abilities em {
+  float: right;
+  font: bold 1.13cqw "Microsoft YaHei";
+  color: var(--tone);
+}
+.abilities p {
+  font-size: 1.16cqw;
+  margin: 0.32cqw 0 0;
+}
+.synergy,
+.synergy span {
+  display: flex;
+  align-items: center;
+  gap: 0.45cqw;
+  font-size: 1.1cqw;
+}
+.synergy {
+  justify-content: space-between;
+  color: var(--tone);
+  min-height: 4.2cqw;
+}
+.synergy span {
+  color: #fff3cb;
+}
+.row.loadout {
+  gap: 0.54cqw;
+  margin-top: 1cqw;
+}
+.loadout strong {
+  font-size: 1.2cqw;
+  margin-right: 0.25cqw;
+}
+.plate:has(.roster) .help {
+  margin: 0.9cqw 0;
+  color: #e1d496;
+}
+.deploy {
+  margin: 0 auto;
+  width: 53cqw;
+}
+.deploy button.primary {
+  flex: 1.65;
+  font-size: 1.45cqw;
+  letter-spacing: 0.05cqw;
+  white-space: nowrap;
+}
+#ultimate {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 5.58cqw;
+  left: 1.5cqw;
+  background: #0a2427ef;
+  border: 0.12cqw solid #799487;
+  box-shadow: 0 0.2cqw #061616aa;
+  width: 17cqw;
+  font-size: 1.08cqw;
+  text-align: left;
+  padding: 0.54cqw 0.6cqw;
+  gap: 0.49cqw;
+}
+#ultimate span {
+  flex: 1;
+  white-space: nowrap;
+  background: linear-gradient(#3c5150, #3c5150) 0 1.66cqw/100% 0.48cqw no-repeat;
+}
+#ultimate strong {
+  float: right;
+  color: var(--tone);
+  font-size: 1cqw;
+}
+#ultimate i {
+  display: block;
+  height: 0.48cqw;
+  background: var(--tone);
+  margin: 0.29cqw 0;
+}
+#ultimate small {
+  font-size: 0.87cqw;
+  color: #bfd9cc;
+  display: block;
+}
+#ultimate.charged,
+#ultimate.casting {
+  border-color: var(--tone);
+  box-shadow: 0 0 0.8cqw color-mix(in srgb, var(--tone) 45%, transparent);
+}
+#ultimate.charged kbd {
+  color: #0b282a;
+  background: var(--tone);
+  text-shadow: none;
+}
+#ultimate img {
+  width: 2.75cqw;
+  height: 2.75cqw;
+}
 </style>
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>未知领域　V0.6</div>
+        <div class="version"><i data-icon="crystal"></i>英雄纪元　V0.7</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -2025,7 +2291,7 @@ button[data-action="end"] {
             <button id="continue" disabled>继续游戏</button
             ><button id="start" class="primary"><i data-icon="play"></i>新游戏</button>
             <div class="pair">
-              <button id="heroes"><i data-icon="hero"></i>角色选择</button
+              <button id="heroes"><i data-icon="hero"></i>角色选择 <kbd>H</kbd></button
               ><button id="book"><i data-icon="book"></i>道具图鉴</button>
             </div>
           </div>
@@ -2056,6 +2322,7 @@ button[data-action="end"] {
         <div id="terrainNote" hidden></div>
         <button id="roots" hidden></button>
         <button id="lab" hidden></button>
+        <button id="ultimate"></button>
         <button id="profile"><i data-icon="hero"></i>人物面板 <kbd>Tab</kbd></button>
         <div id="event" hidden></div>
         <div class="counts">
@@ -2149,11 +2416,6 @@ register(
   recipes.map(([id, n, , , d]) => [id, n, 3, 1, d, id]),
   "进化",
 );
-const heroes = [
-  { name: "红帽菇", price: 0, desc: "生命上限 +20", icon: "hero", start: "spore" },
-  { name: "薄荷菇", price: 100, desc: "移速 +10% · 自带旋转叶片", icon: "mint", start: "leaf" },
-  { name: "星夜菇", price: 220, desc: "暴击率 +10% · 自带闪电果实", icon: "star", start: "bolt" },
-];
 const charms = [
   ["无", 0, ""],
   ["生命果实", 60, "life"],
@@ -2198,7 +2460,7 @@ const drops = {
   chest: "宝箱 · 金币 +10，经验 +50%",
 };
 const choose = (a) => a[Math.floor(Math.random() * a.length)];
-function draft(level, avoid = []) {
+function draft(level, avoid = [], hero) {
   const full = (id) => (level[id] || 0) >= catalog[id].max;
   const eligible = recipes.filter(([id, , a, b]) => level[a] && level[b] && !full(id)).map((r) => r[0]);
   const result = eligible.slice(0, 3);
@@ -2210,7 +2472,10 @@ function draft(level, avoid = []) {
   while (result.length < 3) {
     let options = pool.filter((c) => !result.includes(c.id) && (result.length || c.attack));
     const weight = (c) =>
-      [10, 7, 3, 1.8][c.q] * (level[c.id] ? 1.4 : 1) * (avoid.includes(c.id) ? 0.06 : 1);
+      [10, 7, 3, 1.8][c.q] *
+      (heroes[hero]?.picks.includes(c.id) ? 1.5 : 1) *
+      (level[c.id] ? 1.4 : 1) *
+      (avoid.includes(c.id) ? 0.06 : 1);
     let roll = Math.random() * options.reduce((s, c) => s + weight(c), 0);
     result.push((options.find((c) => (roll -= weight(c)) <= 0) || options[0]).id);
   }
@@ -2319,6 +2584,174 @@ const badges = [
   ["eternal", "永夜之星", "echo", "无尽模式生存 15 分钟", (r) => r.mode === "endless" && r.t >= 900],
 ];
 const badgeCharm = charms.push(["双生孢子", 0, "multi"]) - 1;
+</script>
+    <script>"use strict";
+// 英雄序号同时用于永久解锁与战局快照，新英雄只追加。
+const heroes = [
+  {
+    name: "红帽菇",
+    role: "爆发",
+    price: 0,
+    hp: 120,
+    desc: "生命上限 +20",
+    icon: "hero",
+    start: "spore",
+    color: "#ff9972",
+    art: "fire",
+    talent: "爆裂菌种",
+    skill: "赤焰盛放",
+    seconds: 4,
+    passive: "每 5 轮射击，正中孢子首次命中时炸开，额外造成 150% 孢子伤害。",
+    active: "每半秒释放一次火环，清除圈内敌弹，造成 200% 孢子伤害。每级火焰孢子再加 10 点。",
+    picks: ["spore", "fire", "bomb"],
+  },
+  {
+    name: "薄荷菇",
+    role: "游击",
+    price: 100,
+    hp: 100,
+    desc: "移速 +10% · 自带旋转叶片",
+    icon: "mint",
+    start: "leaf",
+    color: "#74f4c9",
+    art: "leaf",
+    talent: "踏风",
+    skill: "风暴之眼",
+    seconds: 6,
+    passive: "冲刺后额外获得 2 片旋转叶片，持续 3 秒。再次冲刺刷新时间。",
+    active: "移速再提升 25%，每半秒切割周围敌人并减速 50%。基础伤害 24，每级旋转叶片 +8。",
+    picks: ["leaf", "boots", "haste"],
+  },
+  {
+    name: "星夜菇",
+    role: "雷击",
+    price: 220,
+    hp: 100,
+    desc: "暴击率 +10% · 自带闪电果实",
+    icon: "star",
+    start: "bolt",
+    color: "#d8a1ff",
+    art: "bolt",
+    talent: "星火",
+    skill: "群星坠落",
+    seconds: 5,
+    passive: "每 4 次暴击召来一道连锁雷，最多命中 3 个目标。天赋和大招暴击不计数。",
+    active: "每半秒落下一颗星，优先轰击附近的首领和精英。基础伤害 60，每 1% 暴击率 +2。",
+    picks: ["bolt", "crit", "crystal"],
+  },
+  {
+    name: "蜜铃菇",
+    role: "召唤",
+    price: 280,
+    hp: 95,
+    desc: "初始生命 95 · 自带召唤小菇",
+    icon: "honey",
+    start: "ally",
+    color: "#ffd060",
+    art: "bell",
+    talent: "共生花园",
+    skill: "金铃集结",
+    seconds: 8,
+    passive: "额外召唤 1 位伙伴。三种推荐卡的总等级每提高 3 级，再增加 1 位。",
+    active: "召来 5 位金铃伙伴。所有小菇伙伴的射击间隔减半，立刻发动新一轮齐射。",
+    picks: ["ally", "life", "seed"],
+  },
+  {
+    name: "磐岩菇",
+    role: "守卫",
+    price: 320,
+    hp: 140,
+    desc: "生命上限 +40 · 自带橡木甲",
+    icon: "rock",
+    start: "armor",
+    color: "#8cdcff",
+    art: "armor",
+    talent: "岩甲反震",
+    skill: "山岳壁垒",
+    seconds: 5,
+    passive: "损失生命或消耗护盾时，震击附近敌人，造成生命上限 50% 的基础伤害。",
+    active: "免疫伤害并保留护盾。每秒引发一次地震，基础伤害等于生命上限的 80%。",
+    picks: ["armor", "life", "guard"],
+  },
+];
+
+const fullCharge = 6000;
+function freshHeroState() {
+  return { energy: 3600, left: 0, casts: 0, counter: 0, pending: 0 };
+}
+function chargeHero(r, n) {
+  const h = r.heroState;
+  if (!h.left) h.energy = Math.min(fullCharge, h.energy + n);
+}
+function castUltimate(r) {
+  const h = r.heroState,
+    hero = heroes[r.hero];
+  if (r.state !== "play" || h.left || h.energy < fullCharge) return false;
+  h.energy = 0;
+  h.left = hero.seconds * 60;
+  h.casts++;
+  if (r.hero === 3) r.cd.ally = 0;
+  r.ring(r, 94, hero.color);
+  r.burst(r, hero.color, 18);
+  r.message(hero.name + " · " + hero.skill);
+  sound("dash");
+  return true;
+}
+function gardenBonus(r) {
+  return 1 + Math.floor((r.l.ally + r.l.life + r.l.seed) / 3);
+}
+function heroRadius(r) {
+  return [245, 192, 106, 105, 230][r.hero] * (r.hero === 3 ? 1 : r.size);
+}
+function starTarget(r) {
+  let target,
+    best = Infinity;
+  for (const e of r.enemies) {
+    if (e.hp <= 0) continue;
+    const d = distance2(r, e);
+    if (d > 760 ** 2) continue;
+    const score = d - (e.boss ? 2 : e.elite ? 1 : 0) * 760 ** 2;
+    if (score < best) {
+      target = e;
+      best = score;
+    }
+  }
+  return target;
+}
+// 先完成本帧的空间索引，再结算反震和连锁雷，避免在命中回调中递归。
+function heroStep(r) {
+  const h = r.heroState,
+    color = heroes[r.hero].color;
+  chargeHero(r, 2);
+  if (h.pending) {
+    if (r.hero === 2) r.chain(r, 3, 25 + 5 * r.l.bolt, 680, "talent");
+    if (r.hero === 4) r.area(r, 165 * r.size, r.maxHP * 0.5, color, "talent");
+    h.pending--;
+  }
+  if (!h.left || h.left % 30) return;
+  const radius = heroRadius(r);
+  switch (r.hero) {
+    case 0:
+      for (const b of r.shots) if (b.type === "enemy" && distance2(b, r) <= radius ** 2) b.life = 0;
+      r.area(r, radius, 2 * r.sporeBase + 10 * r.l.fire, color, "ultimate");
+      break;
+    case 1:
+      r.grid.near(r, radius, (e) => r.slow(e, 0.5, 0.6));
+      r.area(r, radius, 24 + 8 * r.l.leaf, color, "ultimate");
+      break;
+    case 2: {
+      const e = starTarget(r);
+      if (!e) break;
+      r.effect("arc", { x: e.x - 85, y: e.y - 550 }, color, 0.24, 0, "", e.x, e.y);
+      r.burst(e, color, 9);
+      r.area(e, radius, 60 + 200 * r.crit, color, "ultimate");
+      break;
+    }
+    case 4:
+      if (h.left % 60 === 0) r.area(r, radius, r.maxHP * 0.8, color, "ultimate");
+      break;
+  }
+}
 </script>
     <script>"use strict";
 // All sprites share a 24-pixel grid. The same atlas is used by the HUD and the simulation.
@@ -2472,10 +2905,21 @@ function sprite(id, frame = 0) {
       r(12, 11, 1, 3, cream);
       break;
     case "hero":
+    case "honey":
+    case "rock":
     case "mint":
     case "star":
     case "size": {
-      let [k, v] = id === "mint" ? [sky, jade] : id === "star" ? [purple, dark] : [red, wine];
+      let [k, v] =
+        id === "honey"
+          ? [gold, "#c66418"]
+          : id === "rock"
+            ? ["#6289a5", "#384563"]
+            : id === "mint"
+              ? [sky, jade]
+              : id === "star"
+                ? [purple, dark]
+                : [red, wine];
       r(6, 20 - f, 4, 3, "#994029");
       r(14, 19 + f, 4, 3, "#994029");
       oval(12, 17, 6, 4, tan);
@@ -2496,7 +2940,44 @@ function sprite(id, frame = 0) {
       r(6, 15, 2, 1, pink);
       r(17, 15, 2, 1, pink);
       r(11, 15, 2, 1, ink);
-      sprout(12, 5);
+      if (id === "honey") {
+        line(6, 4, 4, 1, wine);
+        line(18, 4, 20, 1, wine);
+        oval(4, 1, 1, 1, gold);
+        oval(20, 1, 1, 1, gold);
+        for (const x of [6, 16]) {
+          r(x, 6, 2, 5, "#713d31");
+          r(x + 1, 5, 2, 3, "#713d31");
+        }
+        r(8, 17, 8, 2, "#713d31");
+        orb(12, 18, 2, gold, orange);
+        r(11, 19, 3, 1, wine);
+      } else if (id === "rock") {
+        r(3, 9, 18, 2, dark);
+        for (const x of [4, 10, 16]) {
+          const y = x === 10 ? 1 : 3;
+          r(x, y + 1, 5, 5, dark);
+          r(x, y, 4, 5, grey);
+          r(x, y, 4, 1, white);
+        }
+        orb(12, 8, 3, sky, blue);
+        r(4, 16, 4, 3, dark);
+        r(16, 16, 4, 3, dark);
+        r(4, 16, 4, 1, grey);
+        r(16, 16, 4, 1, grey);
+      } else if (id === "star") {
+        oval(12, 6, 4, 4, gold);
+        oval(14, 5, 3, 3, purple);
+        r(17, 2, 1, 5, white);
+        r(16, 4, 3, 1, white);
+      } else if (id === "mint") {
+        for (const x of [3, 17]) {
+          r(x, 3, 4, 4, jade);
+          r(x, 3, 4, 2, lime);
+          r(x + 1, 5, 2, 1, white);
+        }
+        sprout(12, 5);
+      } else sprout(12, 5);
       break;
     }
     case "trader":
@@ -3855,6 +4336,7 @@ class Run {
   reward = [];
   curse = null;
   pulses = 0;
+  heroState = freshHeroState();
   combos = {};
   focus = "";
   constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest") {
@@ -3873,7 +4355,7 @@ class Run {
   }
   get maxHP() {
     return Math.round(
-      ((this.hero ? 100 : 120) + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25) *
+      (heroes[this.hero].hp + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25) *
         (this.l.pact ? 0.7 : 1),
     );
   }
@@ -3882,6 +4364,7 @@ class Run {
       225 *
       (this.webUntil > this.tick ? 0.68 : 1) *
       (this.l.moon ? 0.85 : 1) *
+      (this.hero === 1 && this.heroState.left ? 1.25 : 1) *
       (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
     );
   }
@@ -3914,10 +4397,22 @@ class Run {
     return Math.floor(14 + 3 * (this.level - 1) + 0.32 * (this.level - 1) ** 2);
   }
   get leaves() {
-    return this.l.leaf * (1 + this.l.wheel);
+    return this.l.leaf * (1 + this.l.wheel) + (this.hero === 1 && this.heroState.counter ? 2 : 0);
+  }
+  get swarm() {
+    return this.hero === 3 && this.heroState.left ? 5 : 0;
+  }
+  get allyPeriod() {
+    return this.swarm ? 0.405 : 0.81;
   }
   get allies() {
-    return (this.focus === "spark" ? 2 : 0) + 3 * this.l.hive + this.l.ally + 4 * this.l.army;
+    return (
+      (this.focus === "spark" ? 2 : 0) +
+      3 * this.l.hive +
+      this.l.ally +
+      4 * this.l.army +
+      (this.hero === 3 ? gardenBonus(this) + this.swarm : 0)
+    );
   }
   get round() {
     return this.mode === "endless" && this.t >= 600 ? 1 + Math.floor((this.t - 600) / 120) : 0;
@@ -3983,7 +4478,7 @@ class Run {
     this.xp -= this.need;
     this.level++;
     this.state = "draft";
-    this.cards = draft(this.l);
+    this.cards = draft(this.l, [], this.hero);
     sound("up");
   }
   take(i) {
@@ -4018,7 +4513,7 @@ class Run {
   reroll() {
     if (this.state === "draft" && !artifactOffer(this) && this.rolls) {
       this.rolls--;
-      this.cards = draft(this.l, this.cards);
+      this.cards = draft(this.l, this.cards, this.hero);
       sound("select");
     }
   }
@@ -4137,6 +4632,7 @@ class Run {
   }
   die(e) {
     this.kills++;
+    chargeHero(this, e.boss ? 1200 : e.elite ? 300 : 30);
     this.trip.sand += Number(this.kills % 15 === 0) + (e.elite ? 4 : e.boss ? 10 : 0);
     if (this.net) nourish(this);
     endEnemySpells(this, e);
@@ -4178,6 +4674,16 @@ class Run {
     this.damageLog[source] = (this.damageLog[source] || 0) + dealt;
     e.hp -= n;
     e.flash = 0.09;
+    if (
+      this.hero === 2 &&
+      crit &&
+      source !== "talent" &&
+      source !== "ultimate" &&
+      ++this.heroState.counter === 4
+    ) {
+      this.heroState.counter = 0;
+      this.heroState.pending++;
+    }
     if (crit || e.boss || this.effects.length < 115)
       this.effect(
         "num",
@@ -4199,6 +4705,10 @@ class Run {
   }
   hurtBy(n) {
     if (this.sandbox?.god || this.inv > 0 || this.state !== "play") return;
+    if (this.hero === 4) {
+      if (this.heroState.left) return;
+      this.heroState.pending++;
+    }
     if (this.shield) {
       this.shield = false;
       this.shieldCD = this.l.guard === 1 ? 20 : 12;
@@ -4301,6 +4811,7 @@ class Run {
     }
     if (this.wantDash && this.cool <= 0) {
       this.cool = this.dashCD;
+      if (this.hero === 1) this.heroState.counter = 180;
       if (this.relics.comet)
         this.area(this, 215 * this.size, 90 * this.relics.comet, "#ffe569", "comet");
       this.dash = 0.17;
@@ -4388,7 +4899,7 @@ class Run {
       }
     return best;
   }
-  shoot(p, a, speed, dmg, type, r, skip = 0) {
+  shoot(p, a, speed, dmg, type, r, skip = 0, ember = false) {
     let b = add(this.shots, "shot", {
       x: p.x,
       y: p.y,
@@ -4398,12 +4909,14 @@ class Run {
       r,
       dmg,
       life: type === "enemy" ? 4 : 1.45,
+      ember,
       left: type === "normal" ? this.l.pierce : 0,
     });
     (b.ids ??= new Set()).clear();
     if (skip) b.ids.add(skip);
   }
   bullet(b) {
+    if (b.life <= 0) return;
     b.x += b.vx * STEP;
     b.y += b.vy * STEP;
     b.life -= STEP;
@@ -4419,7 +4932,17 @@ class Run {
       b.ids.add(e.uid);
       const l = this.l,
         normal = b.type === "normal";
-      this.hit(e, b.dmg, normal, normal ? "spore" : b.type === "ally" ? "ally" : "split");
+      this.hit(
+        e,
+        b.dmg,
+        normal,
+        normal ? "spore" : b.type === "ally" ? "ally" : b.type === "swarm" ? "ultimate" : "split",
+      );
+      if (b.type === "swarm") markElement(this, e, "ally");
+      if (b.ember) {
+        b.ember = false;
+        this.area(b, 92 * this.size, b.dmg * 1.5, heroes[0].color, "talent");
+      }
       if (normal) {
         if (l.cold) this.slow(e, 0.12 * l.cold, 1);
         if (l.bomb) this.area(b, 56 * this.size, b.dmg * 0.25 * l.bomb, "#ff9c4a", "bomb");
@@ -4452,15 +4975,19 @@ class Run {
     }
   }
   orbit(i, ally = false) {
-    let a = (TAU * i) / (ally ? this.allies : this.leaves) + this.t * (ally ? 1.3 : 4.6);
-    let r = ally ? 55 : 86 * (1 + 0.5 * this.l.wheel) * this.size;
+    const outer = ally && (i < this.swarm || i >= this.swarm + 10);
+    const count = ally ? this.allies - this.swarm : this.leaves;
+    const slots = outer ? this.swarm + Math.max(0, count - 10) : ally ? Math.min(count, 10) : count;
+    const index = outer ? (i < this.swarm ? i : i - 10) : ally ? i - this.swarm : i;
+    const a = (TAU * index) / slots + this.t * (outer ? -1 : ally ? 1.3 : 4.6);
+    const r = ally ? (outer ? 85 : 55) : 86 * (1 + 0.5 * this.l.wheel) * this.size;
     return { x: this.x + Math.cos(a) * r, y: this.y + Math.sin(a) * r };
   }
   cloud(p, time) {
     if (this.fog.length < 70) add(this.fog, "fog", { x: p.x, y: p.y, life: time, r: 74 * this.size });
   }
   ready(id, period) {
-    if (!(this.l[id] || (id === "ally" && this.l.hive)) || this.cd[id] > this.t) return false;
+    if (!(this.l[id] || (id === "ally" && this.allies)) || this.cd[id] > this.t) return false;
     this.cd[id] = this.t + period / this.rate;
     return true;
   }
@@ -4472,6 +4999,8 @@ class Run {
       this.chain(this, 8, this.relics.shock * 45, 760, "shock");
     }
     if (target && this.ready("spore", this.sporePeriod)) {
+      const ember = this.hero === 0 && ++this.heroState.counter === 5;
+      if (ember) this.heroState.counter = 0;
       for (let i = 0; i < this.sporeCount; i++)
         this.shoot(
           this,
@@ -4480,13 +5009,15 @@ class Run {
           this.sporeBase,
           "normal",
           8 * this.size,
+          0,
+          ember && i === 0,
         );
     }
-    if (target && this.ready("ally", 0.81)) {
+    if (target && this.ready("ally", this.allyPeriod)) {
       for (let i = 0; i < this.allies; i++) {
         const p = this.orbit(i, true),
           e = this.nearest(p) || target;
-        this.shoot(p, Math.atan2(e.y - p.y, e.x - p.x), 580, 18, "ally", 6);
+        this.shoot(p, Math.atan2(e.y - p.y, e.x - p.x), 580, 18, i < this.swarm ? "swarm" : "ally", 6);
       }
     }
     for (const [id, period] of [
@@ -4630,6 +5161,7 @@ class Run {
     if (this.state !== "play") return;
     this.grid.rebuild(this.enemies);
     if (this.net) colonyStep(this);
+    heroStep(this);
     this.attack();
     for (const b of this.shots) this.bullet(b);
     clean(this.shots, (b) => b.life <= 0);
@@ -4643,6 +5175,8 @@ class Run {
       }
     }
     clean(this.effects, (fx) => fx.life <= 0);
+    if (this.heroState.left) this.heroState.left--;
+    if (this.hero === 1 && this.heroState.counter) this.heroState.counter--;
     if (this.state === "play") this.events();
     if (this.state === "play") this.upgrade();
   }
@@ -4977,6 +5511,32 @@ function shadow(p, r) {
   ctx.ellipse(p.x, p.y + r * 0.77, r, 0.36 * r, 0, 0, TAU);
   ctx.fill();
 }
+function drawHeroAura(r) {
+  const h = heroes[r.hero],
+    g = ctx,
+    radius = r.hero === 2 ? 66 : heroRadius(r);
+  const n = r.hero === 4 ? 8 : 6,
+    spin = r.t * (r.hero === 1 ? 2.6 : 0.7);
+  circle(r, radius, h.color + "12");
+  circle(r, radius, h.color + "99", 2);
+  g.save();
+  g.translate(r.x, r.y);
+  g.rotate(spin);
+  for (let i = 0; i < n; i++) {
+    g.rotate(TAU / n);
+    g.beginPath();
+    g.arc(0, 0, radius - 7, 0.1, TAU / n - 0.1);
+    g.strokeStyle = h.color + "aa";
+    g.lineWidth = 3;
+    g.stroke();
+    g.fillStyle = h.color;
+    g.fillRect(radius - 11, -4, 8, 8);
+    if (r.hero === 4) g.fillRect(radius - 19, -14, 3, 28);
+    else if (r.hero === 2) g.fillRect(radius - 8, -10, 2, 20);
+    else if (r.hero !== 3) imageAt(h.art, radius - 20, 27, 22);
+  }
+  g.restore();
+}
 function render(run) {
   const g = ctx,
     cam = run.camera,
@@ -5113,6 +5673,7 @@ function render(run) {
         g.fillRect(e.x - r, e.y - r - 18, (2 * r * e.hp) / e.max, 5);
       }
     }
+  if (run.heroState.left) drawHeroAura(run);
   for (let i = 0; i < run.leaves; i++) {
     const p = run.orbit(i);
     g.save();
@@ -5123,7 +5684,7 @@ function render(run) {
   }
   for (let i = 0; i < run.allies; i++) {
     let p = run.orbit(i, true);
-    imageAt("hero", p.x, p.y, 28);
+    imageAt(i < run.swarm ? "honey" : "hero", p.x, p.y, 28);
   }
   shadow(run, 20);
   if (run.webUntil > run.tick) circle(run, 28, "#f2a4ff", 3);
@@ -5156,7 +5717,7 @@ function render(run) {
         circle(b, 3, "#fff1bb");
       } else {
         line(b, b.x - b.vx * 0.035, b.y - b.vy * 0.035, "#ffcf5890", b.r);
-        imageAt("spore", b.x, b.y, b.r * 2.6);
+        imageAt(b.ember ? "fire" : "spore", b.x, b.y, b.r * (b.ember ? 4 : 2.6));
       }
     }
   for (const f of run.effects)
@@ -5447,7 +6008,7 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 4, data }, (_, value) =>
+  return JSON.stringify({ version: 5, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -5460,7 +6021,7 @@ function decodeRun(raw) {
     if (!ok) throw new Error("存档数据不完整");
   };
   validate(
-    [1, 2, 3, 4].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+    [1, 2, 3, 4, 5].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
   );
   if (version === 1) {
     d.net = null;
@@ -5608,6 +6169,17 @@ function decodeRun(raw) {
     d.trip = freshTrip("forest", (d.uid + d.tick * 997) >>> 0);
   }
   validate(validTrip(d));
+  if (version < 5) d.heroState = freshHeroState();
+  const h = d.heroState;
+  validate(
+    h &&
+      Object.keys(freshHeroState()).every((k) => integer(h[k])) &&
+      h.energy <= fullCharge &&
+      h.left <= heroes[d.hero].seconds * 60 &&
+      !(h.left && h.energy) &&
+      h.counter <= [4, 180, 3, 0, 0][d.hero] &&
+      (!h.pending || d.hero === 2 || d.hero === 4),
+  );
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;
@@ -5770,7 +6342,7 @@ function measures(r, id) {
       return { 每跳伤害: dmg(6 + 6 * l.gas), 毒雾半径: radius(74), 伤害间隔: "0.4 秒" };
     case "army":
     case "ally":
-      return { 伙伴数量: r.allies, 单枚伤害: dmg(18), 发射间隔: time(0.81) };
+      return { 伙伴数量: r.allies, 单枚伤害: dmg(18), 发射间隔: time(r.allyPeriod) };
     case "thorn":
       return { 攻击目标: n, 地刺伤害: dmg(34 + 5 * n), 触发间隔: time(1.6) };
     case "bomb":
@@ -5880,7 +6452,7 @@ function choiceCard(r, id, i) {
             : "升至 Lv." + (lv + 1)
           : "新获得";
   return `<button data-action="${relic ? "relic" : "take"}${i}" class="card offer" style="--q:${hue(id)}"><kbd>${i + 1}</kbd>
- <small>${grade(id)}</small><div class="aura">${icon(c.icon)}</div>
+ <small>${grade(id)}${heroes[r.hero].picks.includes(id) ? " · 推荐" : ""}</small><div class="aura">${icon(c.icon)}</div>
  <strong>${c.name}</strong><p>${c.desc}</p>
  <div class="gain">${pair ? catalog[pair[2]].name + " ＋ " + catalog[pair[3]].name : nextEffect(r, id)}</div>
  <b>${name}</b></button>`;
@@ -6122,12 +6694,17 @@ function overview(r) {
   ])}</div><p class="help">攻击力为单枚普通孢子的非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
 }
 function damageReport(r) {
+  const h = heroes[r.hero],
+    names = { talent: { name: h.talent, icon: h.icon }, ultimate: { name: h.skill, icon: h.art } };
   const list = Object.entries(r.damageLog).sort((a, b) => b[1] - a[1]);
   return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.t ? r.totalDamage / r.t : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
  <div class="bars">${
    list
      .map(([id, n]) => {
-       const c = catalog[id] || relics[id] || damageNames[id] || { icon: "bomb", name: "森林净化" };
+       const c = catalog[id] ||
+         relics[id] ||
+         damageNames[id] ||
+         names[id] || { icon: "bomb", name: "森林净化" };
        return `<div>${icon(c.icon)}<span>${c.name}</span><div class="track"><div style="width:${(100 * n) / list[0][1]}%;background:${colors[c.q ?? 3]}"></div></div><b>${scoreText(n)}</b><small>${pct(n / r.totalDamage)}</small></div>`;
      })
      .join("") || "<p>造成伤害后，这里会显示每项技能的贡献。</p>"
@@ -6144,13 +6721,14 @@ function stats(n = 0, initial) {
   }
   const r = prevScreen === "modes" ? preview : run,
     hero = heroes[r.hero];
-  detail = (n + 4) % 4;
-  const content = [overview, equipment, damageReport, resonancePanel][detail](r, initial);
+  const tabs = [overview, equipment, damageReport, resonancePanel, talentPanel];
+  detail = (n + tabs.length) % tabs.length;
+  const content = tabs[detail](r, initial);
   panel(
     "stats",
     "人物面板",
     `<div class="identity">${icon(hero.icon)}<strong>${hero.name}</strong>等级 ${r.level}　·　${modeLabel(r)}　·　经验 ${Math.floor(r.xp)} / ${r.need}</div>
- <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计", "万物共鸣"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
+ <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计", "万物共鸣", "英雄天赋"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
  ${content}<p class="help">${detail === 1 ? "↑ ↓ 查看详情　·　" : ""}← → 切换分页　·　Tab / Esc 返回</p>`,
     "back",
   );
@@ -6324,7 +6902,7 @@ function labPanel() {
     "lab",
     "沙盒试炼",
     `
-    <div class="labIntro">${modeLabel(r)}　·　${fmt(r.t)}　·　独立试验，不存档也不发放奖励</div>
+    <div class="labIntro">${heroes[r.hero].name}　·　${modeLabel(r)}　·　${fmt(r.t)}　·　独立试验，不存档也不发放奖励</div>
     <div class="workbench">
     <h3>快速搭配 <small>叠加两项技能至 3 级</small></h3>
     <div class="row">${presets}</div>
@@ -6337,7 +6915,7 @@ function labPanel() {
     <div class="row">
     ${button("无敌 " + (s.god ? "开" : "关"), "lab-god", s.god ? "selected" : "")}
     ${button("锁级 " + (s.auto ? "开" : "关"), "lab-auto", s.auto ? "selected" : "")}
-    ${button("速度 ×" + s.speed, "lab-speed")}${button("恢复生命", "lab-heal")}${button("试选升级", "lab-up")}</div>
+    ${button("速度 ×" + s.speed, "lab-speed")}${button("恢复生命", "lab-heal")}${button("充能 R", "lab-charge", "", r.heroState.energy === fullCharge)}${button("试选升级", "lab-up")}</div>
     <div class="row">${button("跳到 04:00", "lab-240")}${button("跳到 10:00", "lab-600")}${button("召唤蛛后", "lab-queen")}${button("召唤树王", "lab-king")}
     ${button("养分 +30", "lab-grow", "", !r.net)}</div>
     </div>
@@ -6374,6 +6952,8 @@ function labJump(r, seconds) {
   r.t = r.tick * STEP;
   r.wave = waves.findIndex(([time]) => time === seconds) - 1;
   r.cd = {};
+  r.heroState.left = r.heroState.pending = r.heroState.counter = 0;
+  chargeHero(r, fullCharge);
   r.shieldCD = r.inv = r.dash = r.cool = r.until = r.spawnClock = r.pulses = 0;
   r.curse = r.shrine = null;
   r.trip.gateReady = Math.max(0, r.trip.gateReady + r.tick - before);
@@ -6423,6 +7003,10 @@ function labAction(cmd) {
         break;
       case "auto":
         s.auto = !s.auto;
+        break;
+      case "charge":
+        r.heroState.left = 0;
+        chargeHero(r, fullCharge);
         break;
       case "heal":
         r.hp = r.maxHP;
@@ -7050,6 +7634,120 @@ function tripAction(cmd) {
 }
 </script>
     <script>"use strict";
+let featured = 0;
+function showHeroes(i = save.hero) {
+  featured = i;
+  const h = heroes[i],
+    owned = save.heroes.includes(i),
+    equipped = i === save.hero;
+  const choices = heroes
+    .map(
+      (
+        hero,
+        j,
+      ) => `<button data-action="pickHero${j}" class="${j === i ? "current" : ""}" style="--tone:${hero.color}">
+    ${icon(hero.icon)}<span>${hero.name}<small>${j === save.hero ? "出战中" : save.heroes.includes(j) ? "已解锁" : hero.price + " 金币"}</small></span><kbd>${j + 1}</kbd></button>`,
+    )
+    .join("");
+  const gear = charms
+    .map(([name, cost, id], j) =>
+      button(
+        (id ? icon(catalog[id].icon) : "") +
+          name +
+          (save.charms.includes(j) ? "" : j === badgeCharm ? " · 成就" : " · " + cost),
+        "charm" + j,
+        save.charm === j ? "selected" : "",
+      ),
+    )
+    .join("");
+  panel(
+    "heroes",
+    "英雄图鉴",
+    `
+    <div class="balance">${icon("coin")}${save.money}</div>
+    <div class="roster">${choices}</div>
+    ${heroSheet(i)}
+    <div class="row tabs loadout"><strong>初始能力</strong>${gear}</div>
+    <p id="notice" class="help">1 – 5 预览英雄　·　方向键选择按钮　·　金币购买后永久解锁　·　试用不影响冒险存档</p>
+    <div class="row deploy">
+      ${button("免费试用　B", "trial")}
+      ${button(equipped ? "选择模式　Enter" : owned ? "设为出战　Enter" : "解锁并出战 · " + h.price + " 金币　Enter", equipped ? "modes" : "hero" + i, "primary")}
+    </div>`,
+    "home",
+  );
+}
+function talentStatus(r) {
+  const n = r.heroState.counter;
+  switch (r.hero) {
+    case 0:
+      return "射击 " + n + " / 5";
+    case 1:
+      return n ? "剩余 " + (n / 60).toFixed(1) + " 秒" : "冲刺后生效";
+    case 2:
+      return "暴击 " + n + " / 4";
+    case 3:
+      return "伙伴 +" + gardenBonus(r);
+    case 4:
+      return "基础伤害 " + Math.ceil(r.maxHP * 0.5);
+  }
+}
+function chargeText(r) {
+  const h = r.heroState;
+  return h.left
+    ? (Math.ceil(h.left / 6) / 10).toFixed(1) + " 秒"
+    : h.energy === fullCharge
+      ? "就绪"
+      : Math.floor(h.energy / 60) + "%";
+}
+function heroSheet(i, r) {
+  const h = heroes[i];
+  return `<div class="heroSheet" style="--tone:${h.color}">
+    <div class="showcase">
+      <div class="stars"></div>${icon(h.icon)}
+      <strong>${h.name} <small>${h.role}</small></strong>
+      <small>${h.desc}</small>
+    </div>
+    <div class="abilities">
+      <section>${icon(h.icon)}<div><b>被动</b><strong>${h.talent}</strong>${r ? "<em>" + talentStatus(r) + "</em>" : ""}
+      <p>${h.passive}</p></div></section>
+      <section>${icon(h.art)}<div><b>大招 Q</b><strong>${h.skill}${r ? " · " + h.seconds + " 秒" : ""}</strong><em>${r ? (r.heroState.left ? "剩余 " : "蓄能 ") + chargeText(r) + "　·　已用 " + r.heroState.casts + " 次" : "持续 " + h.seconds + " 秒"}</em>
+      <p>${h.active}</p></div></section>
+      <div class="synergy">推荐搭配${h.picks.map((id) => "<span>" + icon(catalog[id].icon) + catalog[id].name + (r ? " ×" + r.l[id] : "") + "</span>").join("")}</div>
+    </div>
+  </div>`;
+}
+function talentPanel(r) {
+  return (
+    heroSheet(r.hero, r) +
+    `<p class="help">冒险开局能量 60%，每秒 +2%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
+  <p class="help">战斗按 Q 释放大招，按 H 查看本页。推荐卡抽取权重 ×1.5，进化卡依然优先。</p>`
+  );
+}
+function initUltimate(r) {
+  const btn = $("ultimate"),
+    h = heroes[r.hero];
+  btn.style.setProperty("--tone", h.color);
+  btn.title = h.skill + " · " + h.active + "（H 查看天赋）";
+  btn.innerHTML =
+    icon(h.art) + `<span>${h.skill}<strong></strong><i></i><small></small></span><kbd>Q</kbd>`;
+}
+function updateUltimate(r) {
+  const btn = $("ultimate"),
+    h = r.heroState;
+  btn.classList.toggle("charged", h.energy === fullCharge);
+  btn.classList.toggle("casting", h.left > 0);
+  btn.querySelector("strong").textContent = chargeText(r);
+  btn.querySelector("small").textContent = heroes[r.hero].talent + " · " + talentStatus(r);
+  btn.querySelector("i").style.width =
+    (h.left ? h.left / (heroes[r.hero].seconds * 60) : h.energy / fullCharge) * 100 + "%";
+}
+function useUltimate() {
+  if (screen !== "play") return;
+  if (castUltimate(run)) updateUltimate(run);
+  else if (!run.heroState.left) run.message("能量 " + chargeText(run) + " · 击败敌人加速蓄能");
+}
+</script>
+    <script>"use strict";
 const saveKey = "mushrun.v1";
 let save = {
   money: 0,
@@ -7072,6 +7770,8 @@ try {
   persistent = false;
 }
 if (!Object.hasOwn(modes, save.mode)) save.mode = "normal";
+if (!Array.isArray(save.heroes)) save.heroes = [0];
+if (!heroes[save.hero] || !save.heroes.includes(save.hero)) save.hero = 0;
 networkChoice = !!save.network;
 regionChoice = regionIds.includes(save.region) ? save.region : "forest";
 save.records ??= {};
@@ -7165,7 +7865,7 @@ function home() {
   $("hud").hidden = true;
   updateMenu();
 }
-function start(restored = null, sandbox = false) {
+function start(restored = null, sandbox = false, hero = save.hero) {
   initAudio();
   keys.clear();
   hideModal();
@@ -7174,11 +7874,12 @@ function start(restored = null, sandbox = false) {
   $("hud").hidden = false;
   screen = "play";
   run =
-    restored ??
-    new Run(save.hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
+    restored ?? new Run(hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
   regionChoice = run.trip.region;
   networkChoice = !!run.net;
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
+  if (sandbox) chargeHero(run, fullCharge);
+  initUltimate(run);
   $("lab").hidden = !sandbox;
   $("roots").hidden = !run.net;
   acc = 0;
@@ -7229,6 +7930,7 @@ function button(label, action, cls = "", disabled = false) {
 function drawHUD() {
   const r = run;
   drawRadar(r);
+  updateUltimate(r);
   $("hp").firstElementChild.style.width = (100 * r.hp) / r.maxHP + "%";
   $("hp").lastElementChild.textContent = Math.ceil(r.hp) + " / " + r.maxHP;
   $("xp").firstElementChild.style.width = clamp((100 * r.xp) / r.need, 0, 100) + "%";
@@ -7286,7 +7988,7 @@ function drawHUD() {
   $("toast").textContent = r.msg;
   $("tips").hidden = r.t > 13 || !!boss || !$("interact").hidden;
   $("tips").innerHTML =
-    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
+    "<kbd>WASD</kbd> 移动　<kbd>Q</kbd> 大招　<kbd>H</kbd> 天赋　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -7317,57 +8019,6 @@ function drawHUD() {
 function draftPanel() {
   rewardPanel(false);
 }
-function showHeroes() {
-  panel(
-    "heroes",
-    "角色选择",
-    "<p>每局携带一项初始能力　·　可用金币 " +
-      save.money +
-      '</p><div class="cards">' +
-      heroes
-        .map(
-          (h, i) =>
-            '<button class="card ' +
-            (save.hero === i ? "selected" : "") +
-            '" data-action="hero' +
-            i +
-            '" style="--q:' +
-            colors[i] +
-            '"><small>' +
-            ["森林旅者", "风之使者", "雷电法师"][i] +
-            "</small>" +
-            icon(h.icon) +
-            "<strong>" +
-            h.name +
-            "</strong><p>" +
-            h.desc +
-            "</p><b>" +
-            (save.hero === i
-              ? "已选择"
-              : save.heroes.includes(i)
-                ? "选择角色"
-                : "解锁 · " + h.price + " 金币") +
-            "</b></button>",
-        )
-        .join("") +
-      '</div><h3>初始能力</h3><div class="row tabs">' +
-      charms
-        .map(([name, cost, id], i) =>
-          button(
-            (id ? icon(catalog[id].icon) : "") +
-              name +
-              (save.charms.includes(i) ? "" : i === badgeCharm ? " · 成就" : " · " + cost),
-            "charm" + i,
-            save.charm === i ? "selected" : "",
-          ),
-        )
-        .join("") +
-      '</div><p id="notice" class="help">购买后永久解锁，数字为所需金币。</p><div class="row">' +
-      button("选择模式", "modes", "primary") +
-      "</div>",
-    "home",
-  );
-}
 function unlock(type, i) {
   const list = type === "hero" ? save.heroes : save.charms;
   if (!list.includes(i)) {
@@ -7387,7 +8038,7 @@ function unlock(type, i) {
   save[type] = i;
   storeSave();
   updateMenu();
-  showHeroes();
+  showHeroes(featured);
   if (keyboard >= 0) focusChoice(keyboard);
 }
 function pause() {
@@ -7411,7 +8062,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招　·　H 天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -7452,7 +8103,12 @@ function action(id) {
     networkChoice = !networkChoice;
     return modePanel(selection);
   }
-  if (id === "sandbox") return start(null, true);
+  if (id.startsWith("pickHero")) return showHeroes(+id.at(-1));
+  if (id === "trial") {
+    selection = save.mode;
+    return start(null, true, featured);
+  }
+  if (id === "sandbox") return start(null, true, run?.sandbox ? run.hero : save.hero);
   if (id.startsWith("lab-")) return labAction(id.slice(4));
   if (id === "modes") return modePanel();
   if (id === "preview") return stats();
@@ -7532,7 +8188,8 @@ $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
 $("profile").onclick = () => stats();
-$("heroes").onclick = showHeroes;
+$("heroes").onclick = () => showHeroes();
+$("ultimate").onclick = useUltimate;
 $("book").onclick = () => showBook();
 $("sound").onclick = mute;
 $("full").onclick = full;
@@ -7594,6 +8251,16 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
+  if (k === "KeyH" && screen === "home") return showHeroes();
+  if (k === "KeyH" && ["play", "lab", "pause"].includes(screen)) return stats(4);
+  if (k === "KeyH" && screen === "stats" && detail === 4) return back();
+  if (screen === "heroes") {
+    if (/^(Digit|Numpad)[1-5]$/.test(k)) return showHeroes(+k.at(-1) - 1);
+    if (k === "KeyB") return action("trial");
+    if ((k === "Enter" || k === "NumpadEnter") && cursor < 0)
+      return action(featured === save.hero ? "modes" : "hero" + featured);
+  }
+  if (screen === "lab" && k === "KeyR") return labAction("charge");
   if (screen === "lab" && k === "KeyI") return $("labItem").focus();
   if (screen === "lab" && k === "Enter" && cursor < 0) return resume();
   if (k === "KeyA" && screen === "home") return badgePanel();
@@ -7618,6 +8285,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (screen === "play") {
+    if (k === "KeyQ") return useUltimate();
     if (k === "KeyN") return stats(3);
     if (k === "KeyI") return stats(1);
     if (k === "Space") run.wantDash = true;

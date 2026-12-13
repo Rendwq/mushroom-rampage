@@ -21,6 +21,8 @@ try {
   persistent = false;
 }
 if (!Object.hasOwn(modes, save.mode)) save.mode = "normal";
+if (!Array.isArray(save.heroes)) save.heroes = [0];
+if (!heroes[save.hero] || !save.heroes.includes(save.hero)) save.hero = 0;
 networkChoice = !!save.network;
 regionChoice = regionIds.includes(save.region) ? save.region : "forest";
 save.records ??= {};
@@ -114,7 +116,7 @@ function home() {
   $("hud").hidden = true;
   updateMenu();
 }
-function start(restored = null, sandbox = false) {
+function start(restored = null, sandbox = false, hero = save.hero) {
   initAudio();
   keys.clear();
   hideModal();
@@ -123,11 +125,12 @@ function start(restored = null, sandbox = false) {
   $("hud").hidden = false;
   screen = "play";
   run =
-    restored ??
-    new Run(save.hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
+    restored ?? new Run(hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
   regionChoice = run.trip.region;
   networkChoice = !!run.net;
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
+  if (sandbox) chargeHero(run, fullCharge);
+  initUltimate(run);
   $("lab").hidden = !sandbox;
   $("roots").hidden = !run.net;
   acc = 0;
@@ -178,6 +181,7 @@ function button(label, action, cls = "", disabled = false) {
 function drawHUD() {
   const r = run;
   drawRadar(r);
+  updateUltimate(r);
   $("hp").firstElementChild.style.width = (100 * r.hp) / r.maxHP + "%";
   $("hp").lastElementChild.textContent = Math.ceil(r.hp) + " / " + r.maxHP;
   $("xp").firstElementChild.style.width = clamp((100 * r.xp) / r.need, 0, 100) + "%";
@@ -235,7 +239,7 @@ function drawHUD() {
   $("toast").textContent = r.msg;
   $("tips").hidden = r.t > 13 || !!boss || !$("interact").hidden;
   $("tips").innerHTML =
-    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
+    "<kbd>WASD</kbd> 移动　<kbd>Q</kbd> 大招　<kbd>H</kbd> 天赋　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -266,57 +270,6 @@ function drawHUD() {
 function draftPanel() {
   rewardPanel(false);
 }
-function showHeroes() {
-  panel(
-    "heroes",
-    "角色选择",
-    "<p>每局携带一项初始能力　·　可用金币 " +
-      save.money +
-      '</p><div class="cards">' +
-      heroes
-        .map(
-          (h, i) =>
-            '<button class="card ' +
-            (save.hero === i ? "selected" : "") +
-            '" data-action="hero' +
-            i +
-            '" style="--q:' +
-            colors[i] +
-            '"><small>' +
-            ["森林旅者", "风之使者", "雷电法师"][i] +
-            "</small>" +
-            icon(h.icon) +
-            "<strong>" +
-            h.name +
-            "</strong><p>" +
-            h.desc +
-            "</p><b>" +
-            (save.hero === i
-              ? "已选择"
-              : save.heroes.includes(i)
-                ? "选择角色"
-                : "解锁 · " + h.price + " 金币") +
-            "</b></button>",
-        )
-        .join("") +
-      '</div><h3>初始能力</h3><div class="row tabs">' +
-      charms
-        .map(([name, cost, id], i) =>
-          button(
-            (id ? icon(catalog[id].icon) : "") +
-              name +
-              (save.charms.includes(i) ? "" : i === badgeCharm ? " · 成就" : " · " + cost),
-            "charm" + i,
-            save.charm === i ? "selected" : "",
-          ),
-        )
-        .join("") +
-      '</div><p id="notice" class="help">购买后永久解锁，数字为所需金币。</p><div class="row">' +
-      button("选择模式", "modes", "primary") +
-      "</div>",
-    "home",
-  );
-}
 function unlock(type, i) {
   const list = type === "hero" ? save.heroes : save.charms;
   if (!list.includes(i)) {
@@ -336,7 +289,7 @@ function unlock(type, i) {
   save[type] = i;
   storeSave();
   updateMenu();
-  showHeroes();
+  showHeroes(featured);
   if (keyboard >= 0) focusChoice(keyboard);
 }
 function pause() {
@@ -360,7 +313,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招　·　H 天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -401,7 +354,12 @@ function action(id) {
     networkChoice = !networkChoice;
     return modePanel(selection);
   }
-  if (id === "sandbox") return start(null, true);
+  if (id.startsWith("pickHero")) return showHeroes(+id.at(-1));
+  if (id === "trial") {
+    selection = save.mode;
+    return start(null, true, featured);
+  }
+  if (id === "sandbox") return start(null, true, run?.sandbox ? run.hero : save.hero);
   if (id.startsWith("lab-")) return labAction(id.slice(4));
   if (id === "modes") return modePanel();
   if (id === "preview") return stats();
@@ -481,7 +439,8 @@ $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
 $("profile").onclick = () => stats();
-$("heroes").onclick = showHeroes;
+$("heroes").onclick = () => showHeroes();
+$("ultimate").onclick = useUltimate;
 $("book").onclick = () => showBook();
 $("sound").onclick = mute;
 $("full").onclick = full;
@@ -543,6 +502,16 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
+  if (k === "KeyH" && screen === "home") return showHeroes();
+  if (k === "KeyH" && ["play", "lab", "pause"].includes(screen)) return stats(4);
+  if (k === "KeyH" && screen === "stats" && detail === 4) return back();
+  if (screen === "heroes") {
+    if (/^(Digit|Numpad)[1-5]$/.test(k)) return showHeroes(+k.at(-1) - 1);
+    if (k === "KeyB") return action("trial");
+    if ((k === "Enter" || k === "NumpadEnter") && cursor < 0)
+      return action(featured === save.hero ? "modes" : "hero" + featured);
+  }
+  if (screen === "lab" && k === "KeyR") return labAction("charge");
   if (screen === "lab" && k === "KeyI") return $("labItem").focus();
   if (screen === "lab" && k === "Enter" && cursor < 0) return resume();
   if (k === "KeyA" && screen === "home") return badgePanel();
@@ -567,6 +536,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (screen === "play") {
+    if (k === "KeyQ") return useUltimate();
     if (k === "KeyN") return stats(3);
     if (k === "KeyI") return stats(1);
     if (k === "Space") run.wantDash = true;

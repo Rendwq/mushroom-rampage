@@ -110,12 +110,17 @@ function overview(r) {
   ])}</div><p class="help">攻击力为单枚普通孢子的非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
 }
 function damageReport(r) {
+  const h = heroes[r.hero],
+    names = { talent: { name: h.talent, icon: h.icon }, ultimate: { name: h.skill, icon: h.art } };
   const list = Object.entries(r.damageLog).sort((a, b) => b[1] - a[1]);
   return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.t ? r.totalDamage / r.t : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
  <div class="bars">${
    list
      .map(([id, n]) => {
-       const c = catalog[id] || relics[id] || damageNames[id] || { icon: "bomb", name: "森林净化" };
+       const c = catalog[id] ||
+         relics[id] ||
+         damageNames[id] ||
+         names[id] || { icon: "bomb", name: "森林净化" };
        return `<div>${icon(c.icon)}<span>${c.name}</span><div class="track"><div style="width:${(100 * n) / list[0][1]}%;background:${colors[c.q ?? 3]}"></div></div><b>${scoreText(n)}</b><small>${pct(n / r.totalDamage)}</small></div>`;
      })
      .join("") || "<p>造成伤害后，这里会显示每项技能的贡献。</p>"
@@ -132,13 +137,14 @@ function stats(n = 0, initial) {
   }
   const r = prevScreen === "modes" ? preview : run,
     hero = heroes[r.hero];
-  detail = (n + 4) % 4;
-  const content = [overview, equipment, damageReport, resonancePanel][detail](r, initial);
+  const tabs = [overview, equipment, damageReport, resonancePanel, talentPanel];
+  detail = (n + tabs.length) % tabs.length;
+  const content = tabs[detail](r, initial);
   panel(
     "stats",
     "人物面板",
     `<div class="identity">${icon(hero.icon)}<strong>${hero.name}</strong>等级 ${r.level}　·　${modeLabel(r)}　·　经验 ${Math.floor(r.xp)} / ${r.need}</div>
- <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计", "万物共鸣"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
+ <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计", "万物共鸣", "英雄天赋"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
  ${content}<p class="help">${detail === 1 ? "↑ ↓ 查看详情　·　" : ""}← → 切换分页　·　Tab / Esc 返回</p>`,
     "back",
   );

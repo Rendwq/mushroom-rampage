@@ -126,6 +126,32 @@ function shadow(p, r) {
   ctx.ellipse(p.x, p.y + r * 0.77, r, 0.36 * r, 0, 0, TAU);
   ctx.fill();
 }
+function drawHeroAura(r) {
+  const h = heroes[r.hero],
+    g = ctx,
+    radius = r.hero === 2 ? 66 : heroRadius(r);
+  const n = r.hero === 4 ? 8 : 6,
+    spin = r.t * (r.hero === 1 ? 2.6 : 0.7);
+  circle(r, radius, h.color + "12");
+  circle(r, radius, h.color + "99", 2);
+  g.save();
+  g.translate(r.x, r.y);
+  g.rotate(spin);
+  for (let i = 0; i < n; i++) {
+    g.rotate(TAU / n);
+    g.beginPath();
+    g.arc(0, 0, radius - 7, 0.1, TAU / n - 0.1);
+    g.strokeStyle = h.color + "aa";
+    g.lineWidth = 3;
+    g.stroke();
+    g.fillStyle = h.color;
+    g.fillRect(radius - 11, -4, 8, 8);
+    if (r.hero === 4) g.fillRect(radius - 19, -14, 3, 28);
+    else if (r.hero === 2) g.fillRect(radius - 8, -10, 2, 20);
+    else if (r.hero !== 3) imageAt(h.art, radius - 20, 27, 22);
+  }
+  g.restore();
+}
 function render(run) {
   const g = ctx,
     cam = run.camera,
@@ -262,6 +288,7 @@ function render(run) {
         g.fillRect(e.x - r, e.y - r - 18, (2 * r * e.hp) / e.max, 5);
       }
     }
+  if (run.heroState.left) drawHeroAura(run);
   for (let i = 0; i < run.leaves; i++) {
     const p = run.orbit(i);
     g.save();
@@ -272,7 +299,7 @@ function render(run) {
   }
   for (let i = 0; i < run.allies; i++) {
     let p = run.orbit(i, true);
-    imageAt("hero", p.x, p.y, 28);
+    imageAt(i < run.swarm ? "honey" : "hero", p.x, p.y, 28);
   }
   shadow(run, 20);
   if (run.webUntil > run.tick) circle(run, 28, "#f2a4ff", 3);
@@ -305,7 +332,7 @@ function render(run) {
         circle(b, 3, "#fff1bb");
       } else {
         line(b, b.x - b.vx * 0.035, b.y - b.vy * 0.035, "#ffcf5890", b.r);
-        imageAt("spore", b.x, b.y, b.r * 2.6);
+        imageAt(b.ember ? "fire" : "spore", b.x, b.y, b.r * (b.ember ? 4 : 2.6));
       }
     }
   for (const f of run.effects)

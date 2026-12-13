@@ -67,7 +67,7 @@ function measures(r, id) {
       return { 每跳伤害: dmg(6 + 6 * l.gas), 毒雾半径: radius(74), 伤害间隔: "0.4 秒" };
     case "army":
     case "ally":
-      return { 伙伴数量: r.allies, 单枚伤害: dmg(18), 发射间隔: time(0.81) };
+      return { 伙伴数量: r.allies, 单枚伤害: dmg(18), 发射间隔: time(r.allyPeriod) };
     case "thorn":
       return { 攻击目标: n, 地刺伤害: dmg(34 + 5 * n), 触发间隔: time(1.6) };
     case "bomb":
@@ -177,7 +177,7 @@ function choiceCard(r, id, i) {
             : "升至 Lv." + (lv + 1)
           : "新获得";
   return `<button data-action="${relic ? "relic" : "take"}${i}" class="card offer" style="--q:${hue(id)}"><kbd>${i + 1}</kbd>
- <small>${grade(id)}</small><div class="aura">${icon(c.icon)}</div>
+ <small>${grade(id)}${heroes[r.hero].picks.includes(id) ? " · 推荐" : ""}</small><div class="aura">${icon(c.icon)}</div>
  <strong>${c.name}</strong><p>${c.desc}</p>
  <div class="gain">${pair ? catalog[pair[2]].name + " ＋ " + catalog[pair[3]].name : nextEffect(r, id)}</div>
  <b>${name}</b></button>`;

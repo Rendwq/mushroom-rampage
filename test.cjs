@@ -4,6 +4,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const source = [
   "data.js",
+  "heroes.js",
   "monsters.js",
   "expedition.js",
   "game.js",
@@ -18,6 +19,7 @@ vm.runInNewContext(source + "\n" + tests.toString() + "\n" + simulate.toString()
   assert,
   console,
   sound() {},
+  extended: process.argv.includes("--heroes"),
 });
 function tests() {
   let seed = 7;
@@ -531,6 +533,136 @@ function tests() {
   delete old5.data.trip;
   assert.equal(decodeRun(JSON.stringify(old5)).trip.region, "forest");
   assert.equal(recordKey("normal", true, "forest"), "normal.net");
+  // V0.7: each hero has a passive and a timed, manually triggered ultimate.
+  assert.equal(heroes.length, 5);
+  for (let i = 0; i < heroes.length; i++) {
+    const g = new Run(i),
+      h = heroes[i];
+    assert.equal(g.maxHP, h.hp);
+    assert.equal(g.l[h.start], 1);
+    assert.equal(castUltimate(g), false);
+    assert.equal(g.heroState.energy, 3600);
+    g.hit(g.enemies[7], 9999);
+    assert.equal(g.heroState.energy, 3630);
+    chargeHero(g, fullCharge);
+    g.state = "draft";
+    assert.equal(castUltimate(g), false);
+    g.state = "play";
+    assert.ok(castUltimate(g));
+    assert.equal(castUltimate(g), false);
+    assert.equal(g.heroState.casts, 1);
+    if (i === 0) {
+      g.shoot(g, 0, 0, 10, "enemy", 5);
+      g.step();
+      assert.equal(g.hp, g.maxHP);
+      assert.ok(!g.shots.some((b) => b.type === "enemy"));
+    } else g.step();
+    assert.equal(g.heroState.energy, 0);
+    const left = h.seconds * 60 - 1;
+    g.state = "pause";
+    g.step();
+    assert.equal(g.heroState.left, left);
+    const restored = decodeRun(encodeRun(g, "play"));
+    assert.deepEqual(restored.heroState, g.heroState);
+    assert.equal(restored.hero, i);
+    for (let j = 0; j < 24; j++) restored.step();
+    assert.ok(restored.damageLog.ultimate > 0, h.name);
+    restored.heroState.left = 1;
+    restored.step();
+    assert.equal(restored.heroState.left, 0);
+    restored.step();
+    assert.ok(restored.heroState.energy >= 2);
+    let normal = 0,
+      favored = 0;
+    for (let n = 0; n < 1400; n++) {
+      const count = (ids) => ids.filter((id) => h.picks.includes(id)).length;
+      normal += count(draft(g.l));
+      const cards = draft(g.l, [], i);
+      assert.equal(new Set(cards).size, 3);
+      assert.ok(cards.some((id) => catalog[id].attack));
+      favored += count(cards);
+    }
+    assert.ok(favored > normal, h.name);
+    console.log(h.name, "recommended picks", normal, "->", favored);
+  }
+  {
+    const g = new Run();
+    g.l.multi = 2;
+    g.enemies[0].hp = g.enemies[0].max = 500;
+    g.heroState.counter = 4;
+    g.attack();
+    assert.equal(g.shots.filter((b) => b.ember).length, 1);
+    const copy = decodeRun(encodeRun(g, "play"));
+    for (let j = 0; j < 15; j++) copy.step();
+    assert.ok(copy.damageLog.talent > 0);
+    const obj = JSON.parse(encodeRun(g, "play"));
+    obj.data.heroState.energy = fullCharge + 1;
+    assert.throws(() => decodeRun(JSON.stringify(obj)));
+    obj.version = 4;
+    delete obj.data.heroState;
+    assert.deepEqual(decodeRun(JSON.stringify(obj)).heroState, freshHeroState());
+  }
+  {
+    const g = new Run(1),
+      before = g.speed;
+    g.wantDash = true;
+    g.step();
+    assert.equal(g.leaves, 3);
+    assert.equal(g.heroState.counter, 179);
+    g.heroState.counter = 1;
+    g.step();
+    assert.equal(g.leaves, 1);
+    chargeHero(g, fullCharge);
+    castUltimate(g);
+    assert.ok(Math.abs(g.speed - before * 1.25) < 1e-8);
+    heroStep(g);
+    assert.ok(g.enemies.some((e) => e.slow > 0));
+  }
+  {
+    const g = new Run(2),
+      target = g.enemies[0];
+    g.l.crit = 9;
+    target.hp = 5000;
+    for (let n = 0; n < 4; n++) g.hit(target, 1);
+    assert.equal(g.heroState.pending, 1);
+    heroStep(g);
+    assert.ok(g.damageLog.talent > 0);
+    assert.equal(g.heroState.counter, 0);
+    const boss = g.spawn(8, false, 400);
+    assert.equal(starTarget(g), boss);
+  }
+  {
+    const g = new Run(3);
+    assert.equal(g.allies, 2);
+    g.l.life = g.l.seed = 1;
+    assert.equal(g.allies, 3);
+    const period = g.allyPeriod;
+    chargeHero(g, fullCharge);
+    castUltimate(g);
+    assert.equal(g.allies, 8);
+    assert.equal(g.allyPeriod, period / 2);
+    g.heroState.left = 0;
+    assert.equal(g.allies, 3);
+  }
+  {
+    const g = new Run(4);
+    g.shield = true;
+    g.hurtBy(10);
+    assert.equal(g.shield, false);
+    heroStep(g);
+    assert.ok(g.damageLog.talent > 0);
+    g.inv = 0;
+    g.hurtBy(10);
+    assert.ok(g.hp < g.maxHP);
+    const hp = g.hp;
+    g.shield = true;
+    g.inv = 0;
+    chargeHero(g, fullCharge);
+    castUltimate(g);
+    g.hurtBy(9999);
+    assert.equal(g.hp, hp);
+    assert.ok(g.shield);
+  }
   for (const region of ["cave", "forge"]) {
     const sample = simulate(1, false, region);
     console.log(region, sample.state, sample.time, sample.level);
@@ -546,12 +678,19 @@ function tests() {
   assert.ok(full.bosses.length === 2);
   assert.ok(full.first > 0 && full.first <= 15);
   assert.ok(full.level >= 26 && full.level <= 36);
+  if (extended)
+    for (let i = 0; i < heroes.length; i++) {
+      const sample = simulate(1, false, "forest", i, true);
+      console.log(heroes[i].name, sample.state, sample.time, sample.level, sample.casts);
+      assert.equal(sample.state, "win", heroes[i].name);
+      assert.ok(sample.casts > 0 && sample.level >= 26 && sample.level <= 36);
+    }
   console.log("All checks passed.");
 }
-function simulate(seed, network = false, region = "forest") {
+function simulate(seed, network = false, region = "forest", hero = 0, useSkill = false) {
   const layoutSeed = seed;
   Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-  const g = new Run(0, 0, "normal", network, region),
+  const g = new Run(hero, 0, "normal", network, region),
     timeline = [],
     reward = [],
     bosses = new Set();
@@ -591,12 +730,14 @@ function simulate(seed, network = false, region = "forest") {
       g.take(Math.max(0, pick));
     }
     if (g.state === "lose" || g.state === "win") break;
+    if (useSkill && g.heroState.energy === fullCharge) castUltimate(g);
     g.step();
     for (const e of g.enemies) if (e.boss) bosses.add(e.id);
     if (t % 3600 === 0) timeline.push(g.level);
   }
   keys.clear();
   return {
+    casts: g.heroState.casts,
     sprouts: g.net?.sprouts,
     coverage: g.net?.count,
     state: g.state,

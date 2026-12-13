@@ -2005,3 +2005,269 @@ button[data-action="end"] {
 .deal .blood {
   color: #ffa59f;
 }
+
+/* 英雄图鉴及战斗能量 */
+.plate:has(.roster),
+.plate:has(.heroSheet) {
+  width: 79cqw;
+  padding: 1.45cqw 2.15cqw 1.9cqw;
+}
+.balance {
+  position: absolute;
+  top: 2cqw;
+  left: 2.3cqw;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+}
+.roster {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.7cqw;
+}
+.roster button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0.55cqw 0.5cqw 0.8cqw;
+  font-size: 1.33cqw;
+  min-height: 5.65cqw;
+  background: #112f2e;
+  gap: 0.5cqw;
+}
+.roster button.current {
+  background: color-mix(in srgb, var(--tone) 17%, #143535);
+  box-shadow:
+    inset 0 0 0 0.2cqw var(--tone),
+    inset 0 -0.51cqw #112323;
+}
+.roster img {
+  width: 4cqw;
+  height: 4cqw;
+}
+.roster small {
+  color: var(--tone);
+  display: block;
+  font-size: 1cqw;
+  margin-top: 0.24cqw;
+}
+.roster kbd {
+  position: absolute;
+  top: 0.52cqw;
+  right: 0.55cqw;
+  font-size: 0.94cqw;
+}
+.heroSheet {
+  display: grid;
+  grid-template-columns: 21cqw 1fr;
+  gap: 1.1cqw;
+  margin-top: 1.05cqw;
+}
+.showcase,
+.abilities {
+  border: 0.2cqw solid #061e20;
+  box-shadow: inset 0 0 0 0.1cqw #689677;
+  border-radius: 0.5cqw;
+  background: #0a2426;
+}
+.showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--tone) 45%, #09212c), transparent 66%),
+    #10292a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5cqw;
+}
+.showcase:before {
+  content: "";
+  position: absolute;
+  width: 14cqw;
+  height: 3cqw;
+  top: 54%;
+  background: #163a32;
+  border-radius: 50%;
+  border: 0.21cqw solid var(--tone);
+  z-index: -1;
+  box-shadow:
+    0 0.42cqw #215345,
+    0 0.8cqw #111d25,
+    0 1cqw #517260;
+}
+.showcase:after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  top: 7%;
+  width: 13cqw;
+  height: 13cqw;
+  border: 0.12cqw dashed var(--tone);
+  border-radius: 50%;
+  outline: 0.12cqw solid var(--tone);
+  outline-offset: 0.5cqw;
+  opacity: 0.45;
+}
+.stars {
+  position: absolute;
+  left: 10%;
+  top: 35%;
+  width: 0.32cqw;
+  height: 0.32cqw;
+  background: var(--tone);
+  color: var(--tone);
+  box-shadow:
+    1.9cqw -4.8cqw,
+    1cqw 3cqw,
+    13.3cqw -5cqw,
+    16cqw -2cqw,
+    14cqw 3.3cqw,
+    -0.2cqw -1.4cqw,
+    15cqw 0.9cqw;
+}
+.showcase img {
+  width: 11.6cqw;
+  height: 11.6cqw;
+  filter: drop-shadow(0 0.45cqw #081b237d);
+  margin: 0 0 1.55cqw;
+}
+.showcase strong {
+  color: var(--tone);
+  font-size: 1.96cqw;
+}
+.showcase small {
+  font-size: 1.08cqw;
+}
+.showcase strong small {
+  padding: 0.19cqw 0.48cqw;
+  background: var(--tone);
+  color: #0f282b;
+  text-shadow: none;
+  border-radius: 0.27cqw;
+  vertical-align: middle;
+}
+.abilities {
+  display: grid;
+  grid-template-rows: 1fr 1fr auto;
+  padding: 0.2cqw 1.35cqw;
+  text-align: left;
+}
+.abilities section {
+  min-height: 8.5cqw;
+  display: grid;
+  grid-template-columns: 4.5cqw 1fr;
+  align-items: center;
+  gap: 1cqw;
+  border-bottom: 0.1cqw solid #355952;
+}
+.abilities section img {
+  width: 4.45cqw;
+  height: 4.45cqw;
+  background: #1c3e39;
+  border: 0.11cqw solid #52816c;
+  border-radius: 0.55cqw;
+  padding: 0.36cqw;
+}
+.abilities section b {
+  color: var(--tone);
+  font-size: 1.1cqw;
+  margin-right: 0.84cqw;
+}
+.abilities em {
+  float: right;
+  font: bold 1.13cqw "Microsoft YaHei";
+  color: var(--tone);
+}
+.abilities p {
+  font-size: 1.16cqw;
+  margin: 0.32cqw 0 0;
+}
+.synergy,
+.synergy span {
+  display: flex;
+  align-items: center;
+  gap: 0.45cqw;
+  font-size: 1.1cqw;
+}
+.synergy {
+  justify-content: space-between;
+  color: var(--tone);
+  min-height: 4.2cqw;
+}
+.synergy span {
+  color: #fff3cb;
+}
+.row.loadout {
+  gap: 0.54cqw;
+  margin-top: 1cqw;
+}
+.loadout strong {
+  font-size: 1.2cqw;
+  margin-right: 0.25cqw;
+}
+.plate:has(.roster) .help {
+  margin: 0.9cqw 0;
+  color: #e1d496;
+}
+.deploy {
+  margin: 0 auto;
+  width: 53cqw;
+}
+.deploy button.primary {
+  flex: 1.65;
+  font-size: 1.45cqw;
+  letter-spacing: 0.05cqw;
+  white-space: nowrap;
+}
+#ultimate {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 5.58cqw;
+  left: 1.5cqw;
+  background: #0a2427ef;
+  border: 0.12cqw solid #799487;
+  box-shadow: 0 0.2cqw #061616aa;
+  width: 17cqw;
+  font-size: 1.08cqw;
+  text-align: left;
+  padding: 0.54cqw 0.6cqw;
+  gap: 0.49cqw;
+}
+#ultimate span {
+  flex: 1;
+  white-space: nowrap;
+  background: linear-gradient(#3c5150, #3c5150) 0 1.66cqw/100% 0.48cqw no-repeat;
+}
+#ultimate strong {
+  float: right;
+  color: var(--tone);
+  font-size: 1cqw;
+}
+#ultimate i {
+  display: block;
+  height: 0.48cqw;
+  background: var(--tone);
+  margin: 0.29cqw 0;
+}
+#ultimate small {
+  font-size: 0.87cqw;
+  color: #bfd9cc;
+  display: block;
+}
+#ultimate.charged,
+#ultimate.casting {
+  border-color: var(--tone);
+  box-shadow: 0 0 0.8cqw color-mix(in srgb, var(--tone) 45%, transparent);
+}
+#ultimate.charged kbd {
+  color: #0b282a;
+  background: var(--tone);
+  text-shadow: none;
+}
+#ultimate img {
+  width: 2.75cqw;
+  height: 2.75cqw;
+}

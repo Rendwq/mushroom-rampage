@@ -93,6 +93,7 @@ class Run {
   reward = [];
   curse = null;
   pulses = 0;
+  heroState = freshHeroState();
   combos = {};
   focus = "";
   constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest") {
@@ -111,7 +112,7 @@ class Run {
   }
   get maxHP() {
     return Math.round(
-      ((this.hero ? 100 : 120) + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25) *
+      (heroes[this.hero].hp + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25) *
         (this.l.pact ? 0.7 : 1),
     );
   }
@@ -120,6 +121,7 @@ class Run {
       225 *
       (this.webUntil > this.tick ? 0.68 : 1) *
       (this.l.moon ? 0.85 : 1) *
+      (this.hero === 1 && this.heroState.left ? 1.25 : 1) *
       (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
     );
   }
@@ -152,10 +154,22 @@ class Run {
     return Math.floor(14 + 3 * (this.level - 1) + 0.32 * (this.level - 1) ** 2);
   }
   get leaves() {
-    return this.l.leaf * (1 + this.l.wheel);
+    return this.l.leaf * (1 + this.l.wheel) + (this.hero === 1 && this.heroState.counter ? 2 : 0);
+  }
+  get swarm() {
+    return this.hero === 3 && this.heroState.left ? 5 : 0;
+  }
+  get allyPeriod() {
+    return this.swarm ? 0.405 : 0.81;
   }
   get allies() {
-    return (this.focus === "spark" ? 2 : 0) + 3 * this.l.hive + this.l.ally + 4 * this.l.army;
+    return (
+      (this.focus === "spark" ? 2 : 0) +
+      3 * this.l.hive +
+      this.l.ally +
+      4 * this.l.army +
+      (this.hero === 3 ? gardenBonus(this) + this.swarm : 0)
+    );
   }
   get round() {
     return this.mode === "endless" && this.t >= 600 ? 1 + Math.floor((this.t - 600) / 120) : 0;
@@ -221,7 +235,7 @@ class Run {
     this.xp -= this.need;
     this.level++;
     this.state = "draft";
-    this.cards = draft(this.l);
+    this.cards = draft(this.l, [], this.hero);
     sound("up");
   }
   take(i) {
@@ -256,7 +270,7 @@ class Run {
   reroll() {
     if (this.state === "draft" && !artifactOffer(this) && this.rolls) {
       this.rolls--;
-      this.cards = draft(this.l, this.cards);
+      this.cards = draft(this.l, this.cards, this.hero);
       sound("select");
     }
   }
@@ -375,6 +389,7 @@ class Run {
   }
   die(e) {
     this.kills++;
+    chargeHero(this, e.boss ? 1200 : e.elite ? 300 : 30);
     this.trip.sand += Number(this.kills % 15 === 0) + (e.elite ? 4 : e.boss ? 10 : 0);
     if (this.net) nourish(this);
     endEnemySpells(this, e);
@@ -416,6 +431,16 @@ class Run {
     this.damageLog[source] = (this.damageLog[source] || 0) + dealt;
     e.hp -= n;
     e.flash = 0.09;
+    if (
+      this.hero === 2 &&
+      crit &&
+      source !== "talent" &&
+      source !== "ultimate" &&
+      ++this.heroState.counter === 4
+    ) {
+      this.heroState.counter = 0;
+      this.heroState.pending++;
+    }
     if (crit || e.boss || this.effects.length < 115)
       this.effect(
         "num",
@@ -437,6 +462,10 @@ class Run {
   }
   hurtBy(n) {
     if (this.sandbox?.god || this.inv > 0 || this.state !== "play") return;
+    if (this.hero === 4) {
+      if (this.heroState.left) return;
+      this.heroState.pending++;
+    }
     if (this.shield) {
       this.shield = false;
       this.shieldCD = this.l.guard === 1 ? 20 : 12;
@@ -539,6 +568,7 @@ class Run {
     }
     if (this.wantDash && this.cool <= 0) {
       this.cool = this.dashCD;
+      if (this.hero === 1) this.heroState.counter = 180;
       if (this.relics.comet)
         this.area(this, 215 * this.size, 90 * this.relics.comet, "#ffe569", "comet");
       this.dash = 0.17;
@@ -626,7 +656,7 @@ class Run {
       }
     return best;
   }
-  shoot(p, a, speed, dmg, type, r, skip = 0) {
+  shoot(p, a, speed, dmg, type, r, skip = 0, ember = false) {
     let b = add(this.shots, "shot", {
       x: p.x,
       y: p.y,
@@ -636,12 +666,14 @@ class Run {
       r,
       dmg,
       life: type === "enemy" ? 4 : 1.45,
+      ember,
       left: type === "normal" ? this.l.pierce : 0,
     });
     (b.ids ??= new Set()).clear();
     if (skip) b.ids.add(skip);
   }
   bullet(b) {
+    if (b.life <= 0) return;
     b.x += b.vx * STEP;
     b.y += b.vy * STEP;
     b.life -= STEP;
@@ -657,7 +689,17 @@ class Run {
       b.ids.add(e.uid);
       const l = this.l,
         normal = b.type === "normal";
-      this.hit(e, b.dmg, normal, normal ? "spore" : b.type === "ally" ? "ally" : "split");
+      this.hit(
+        e,
+        b.dmg,
+        normal,
+        normal ? "spore" : b.type === "ally" ? "ally" : b.type === "swarm" ? "ultimate" : "split",
+      );
+      if (b.type === "swarm") markElement(this, e, "ally");
+      if (b.ember) {
+        b.ember = false;
+        this.area(b, 92 * this.size, b.dmg * 1.5, heroes[0].color, "talent");
+      }
       if (normal) {
         if (l.cold) this.slow(e, 0.12 * l.cold, 1);
         if (l.bomb) this.area(b, 56 * this.size, b.dmg * 0.25 * l.bomb, "#ff9c4a", "bomb");
@@ -690,15 +732,19 @@ class Run {
     }
   }
   orbit(i, ally = false) {
-    let a = (TAU * i) / (ally ? this.allies : this.leaves) + this.t * (ally ? 1.3 : 4.6);
-    let r = ally ? 55 : 86 * (1 + 0.5 * this.l.wheel) * this.size;
+    const outer = ally && (i < this.swarm || i >= this.swarm + 10);
+    const count = ally ? this.allies - this.swarm : this.leaves;
+    const slots = outer ? this.swarm + Math.max(0, count - 10) : ally ? Math.min(count, 10) : count;
+    const index = outer ? (i < this.swarm ? i : i - 10) : ally ? i - this.swarm : i;
+    const a = (TAU * index) / slots + this.t * (outer ? -1 : ally ? 1.3 : 4.6);
+    const r = ally ? (outer ? 85 : 55) : 86 * (1 + 0.5 * this.l.wheel) * this.size;
     return { x: this.x + Math.cos(a) * r, y: this.y + Math.sin(a) * r };
   }
   cloud(p, time) {
     if (this.fog.length < 70) add(this.fog, "fog", { x: p.x, y: p.y, life: time, r: 74 * this.size });
   }
   ready(id, period) {
-    if (!(this.l[id] || (id === "ally" && this.l.hive)) || this.cd[id] > this.t) return false;
+    if (!(this.l[id] || (id === "ally" && this.allies)) || this.cd[id] > this.t) return false;
     this.cd[id] = this.t + period / this.rate;
     return true;
   }
@@ -710,6 +756,8 @@ class Run {
       this.chain(this, 8, this.relics.shock * 45, 760, "shock");
     }
     if (target && this.ready("spore", this.sporePeriod)) {
+      const ember = this.hero === 0 && ++this.heroState.counter === 5;
+      if (ember) this.heroState.counter = 0;
       for (let i = 0; i < this.sporeCount; i++)
         this.shoot(
           this,
@@ -718,13 +766,15 @@ class Run {
           this.sporeBase,
           "normal",
           8 * this.size,
+          0,
+          ember && i === 0,
         );
     }
-    if (target && this.ready("ally", 0.81)) {
+    if (target && this.ready("ally", this.allyPeriod)) {
       for (let i = 0; i < this.allies; i++) {
         const p = this.orbit(i, true),
           e = this.nearest(p) || target;
-        this.shoot(p, Math.atan2(e.y - p.y, e.x - p.x), 580, 18, "ally", 6);
+        this.shoot(p, Math.atan2(e.y - p.y, e.x - p.x), 580, 18, i < this.swarm ? "swarm" : "ally", 6);
       }
     }
     for (const [id, period] of [
@@ -868,6 +918,7 @@ class Run {
     if (this.state !== "play") return;
     this.grid.rebuild(this.enemies);
     if (this.net) colonyStep(this);
+    heroStep(this);
     this.attack();
     for (const b of this.shots) this.bullet(b);
     clean(this.shots, (b) => b.life <= 0);
@@ -881,6 +932,8 @@ class Run {
       }
     }
     clean(this.effects, (fx) => fx.life <= 0);
+    if (this.heroState.left) this.heroState.left--;
+    if (this.hero === 1 && this.heroState.counter) this.heroState.counter--;
     if (this.state === "play") this.events();
     if (this.state === "play") this.upgrade();
   }

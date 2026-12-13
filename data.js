@@ -73,11 +73,6 @@ register(
   recipes.map(([id, n, , , d]) => [id, n, 3, 1, d, id]),
   "进化",
 );
-const heroes = [
-  { name: "红帽菇", price: 0, desc: "生命上限 +20", icon: "hero", start: "spore" },
-  { name: "薄荷菇", price: 100, desc: "移速 +10% · 自带旋转叶片", icon: "mint", start: "leaf" },
-  { name: "星夜菇", price: 220, desc: "暴击率 +10% · 自带闪电果实", icon: "star", start: "bolt" },
-];
 const charms = [
   ["无", 0, ""],
   ["生命果实", 60, "life"],
@@ -122,7 +117,7 @@ const drops = {
   chest: "宝箱 · 金币 +10，经验 +50%",
 };
 const choose = (a) => a[Math.floor(Math.random() * a.length)];
-function draft(level, avoid = []) {
+function draft(level, avoid = [], hero) {
   const full = (id) => (level[id] || 0) >= catalog[id].max;
   const eligible = recipes.filter(([id, , a, b]) => level[a] && level[b] && !full(id)).map((r) => r[0]);
   const result = eligible.slice(0, 3);
@@ -134,7 +129,10 @@ function draft(level, avoid = []) {
   while (result.length < 3) {
     let options = pool.filter((c) => !result.includes(c.id) && (result.length || c.attack));
     const weight = (c) =>
-      [10, 7, 3, 1.8][c.q] * (level[c.id] ? 1.4 : 1) * (avoid.includes(c.id) ? 0.06 : 1);
+      [10, 7, 3, 1.8][c.q] *
+      (heroes[hero]?.picks.includes(c.id) ? 1.5 : 1) *
+      (level[c.id] ? 1.4 : 1) *
+      (avoid.includes(c.id) ? 0.06 : 1);
     let roll = Math.random() * options.reduce((s, c) => s + weight(c), 0);
     result.push((options.find((c) => (roll -= weight(c)) <= 0) || options[0]).id);
   }
