@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.7 · 英雄纪元</title>
+    <title>蘑菇大暴走 V0.8 · 永恒生长</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>英雄纪元　V0.7</div>
+        <div class="version"><i data-icon="crystal"></i>永恒生长　V0.8</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -20,6 +20,10 @@
             <div class="pair">
               <button id="heroes"><i data-icon="hero"></i>角色选择 <kbd>H</kbd></button
               ><button id="book"><i data-icon="book"></i>道具图鉴</button>
+            </div>
+            <div class="pair evergreen">
+              <button id="growth"><i data-icon="colony"></i>永久天赋 <kbd>T</kbd></button>
+              <button id="album"><i data-icon="chest"></i>收集册 <kbd>C</kbd></button>
             </div>
           </div>
         </section>
@@ -75,6 +79,7 @@
     <script src="expedition.js"></script>
     <script src="game.js"></script>
     <script src="resonance.js"></script>
+    <script src="growth.js"></script>
     <script src="render.js"></script>
     <script src="checkpoint.js"></script>
     <script src="journal.js"></script>
@@ -84,6 +89,7 @@
     <script src="terrain.js"></script>
     <script src="atlas.js"></script>
     <script src="roster.js"></script>
+    <script src="garden.js"></script>
     <script src="ui.js"></script>
   </body>
 </html>

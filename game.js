@@ -96,8 +96,15 @@ class Run {
   heroState = freshHeroState();
   combos = {};
   focus = "";
-  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest") {
+  usedBud = false;
+  defeated = [];
+  newFinds = [];
+  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest", growth) {
+    this.growth = readGrowth(growth);
     this.trip = freshTrip(region);
+    this.trip.sand += bonus(this.growth, "purse");
+    this.rolls += bonus(this.growth, "foresight");
+    chargeHero(this, 60 * bonus(this.growth, "awaken"));
     this.net = network ? newColony() : null;
     this.mode = mode;
     this.rules = modes[mode];
@@ -112,7 +119,11 @@ class Run {
   }
   get maxHP() {
     return Math.round(
-      (heroes[this.hero].hp + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25) *
+      (heroes[this.hero].hp +
+        bonus(this.growth, "bark") +
+        this.l.life * 20 +
+        this.l.vital * 10 +
+        this.relics.nectar * 25) *
         (this.l.pact ? 0.7 : 1),
     );
   }
@@ -122,12 +133,13 @@ class Run {
       (this.webUntil > this.tick ? 0.68 : 1) *
       (this.l.moon ? 0.85 : 1) *
       (this.hero === 1 && this.heroState.left ? 1.25 : 1) *
-      (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
+      (1 + bonus(this.growth, "stride") / 100 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
     );
   }
   get power() {
     return (
       (1 +
+        bonus(this.growth, "might") / 100 +
         this.l.power * 0.2 +
         this.l.force * 0.1 +
         this.relics.sun * 0.25 +
@@ -138,11 +150,18 @@ class Run {
     );
   }
   get crit() {
-    return 0.05 + 0.35 * this.l.fangs + this.l.crit * 0.1 + (this.hero === 2 ? 0.1 : 0);
+    return Math.min(
+      1,
+      0.05 +
+        0.35 * this.l.fangs +
+        this.l.crit * 0.1 +
+        (this.hero === 2 ? 0.1 : 0) +
+        bonus(this.growth, "keen") / 100,
+    );
   }
   get rate() {
     return (
-      (1 + this.l.rapid * 0.15 + this.l.quick * 0.05) *
+      (1 + bonus(this.growth, "rhythm") / 100 + this.l.rapid * 0.15 + this.l.quick * 0.05) *
       (this.l.clockwork ? 1.45 : 1) *
       (this.net?.active ? 1.15 : 1)
     );
@@ -175,7 +194,7 @@ class Run {
     return this.mode === "endless" && this.t >= 600 ? 1 + Math.floor((this.t - 600) / 120) : 0;
   }
   get payout() {
-    return Math.floor(this.gold * this.rules.coins);
+    return Math.floor((this.gold * this.rules.coins * (100 + bonus(this.growth, "yield"))) / 100);
   }
   get critDamage() {
     return 2 + 0.5 * this.relics.fang;
@@ -194,12 +213,13 @@ class Run {
     return (
       (this.net?.active ? 1.5 : 0) +
       (this.mode === "easy" ? 1 : 0) +
+      bonus(this.growth, "dew") +
       0.6 * this.l.regen +
       0.8 * this.relics.nectar
     );
   }
   get pickupRadius() {
-    return (this.level === 1 ? 540 : 155) + 45 * this.l.range;
+    return (this.level === 1 ? 540 : 155) + bonus(this.growth, "reach") + 45 * this.l.range;
   }
   get dashCD() {
     return 3 + this.l.clockwork - this.l.haste * 0.5;
@@ -389,6 +409,7 @@ class Run {
   }
   die(e) {
     this.kills++;
+    if (!this.defeated.includes(e.type)) this.defeated.push(e.type);
     chargeHero(this, e.boss ? 1200 : e.elite ? 300 : 30);
     this.trip.sand += Number(this.kills % 15 === 0) + (e.elite ? 4 : e.boss ? 10 : 0);
     if (this.net) nourish(this);
@@ -483,6 +504,12 @@ class Run {
         this.hp = this.maxHP;
         this.inv = 4;
         this.message("不死之花 · 满血重生");
+      } else if (this.growth.rebirth && !this.usedBud) {
+        this.usedBud = true;
+        this.hp = Math.ceil(this.maxHP * 0.3);
+        this.inv = 3;
+        this.message("新芽 · 恢复 30% 生命");
+        this.ring(this, 130, "#90eea3");
       } else {
         this.hp = 0;
         this.state = "lose";

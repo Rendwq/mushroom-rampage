@@ -9,7 +9,7 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 5, data }, (_, value) =>
+  return JSON.stringify({ version: 6, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -22,7 +22,7 @@ function decodeRun(raw) {
     if (!ok) throw new Error("存档数据不完整");
   };
   validate(
-    [1, 2, 3, 4, 5].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+    [1, 2, 3, 4, 5, 6].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
   );
   if (version === 1) {
     d.net = null;
@@ -181,6 +181,27 @@ function decodeRun(raw) {
       h.counter <= [4, 180, 3, 0, 0][d.hero] &&
       (!h.pending || d.hero === 2 || d.hero === 4),
   );
+  if (version < 6) {
+    d.growth = readGrowth();
+    d.usedBud = false;
+    d.defeated = d.queenSlain ? [8] : [];
+    d.newFinds = [];
+  }
+  const ranks = readGrowth(d.growth);
+  validate(
+    d.growth &&
+      talents.every((n) => d.growth[n.id] === ranks[n.id]) &&
+      typeof d.usedBud === "boolean" &&
+      (!d.usedBud || ranks.rebirth) &&
+      Array.isArray(d.defeated) &&
+      d.defeated.length <= types.length &&
+      d.defeated.every((i) => integer(i) && types[i]) &&
+      Array.isArray(d.newFinds) &&
+      d.newFinds.length <= collectionList.length &&
+      new Set(d.newFinds).size === d.newFinds.length &&
+      d.newFinds.every((key) => collectionKeys.has(key)),
+  );
+  d.growth = ranks;
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;
@@ -217,6 +238,7 @@ function writeSlot() {
   if (!playable.includes(phase) && phase !== "pause") return false;
   nextCheckpoint = run.tick + 300;
   try {
+    if (discover(save, run)) storeSave();
     localStorage.setItem(slotKey, encodeRun(run, phase === "pause" ? "play" : phase));
     checkpointStatus = "";
     return true;

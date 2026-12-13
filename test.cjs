@@ -9,6 +9,7 @@ const source = [
   "expedition.js",
   "game.js",
   "resonance.js",
+  "growth.js",
   "checkpoint.js",
   "panels.js",
   "journal.js",
@@ -663,6 +664,121 @@ function tests() {
     assert.equal(g.hp, hp);
     assert.ok(g.shield);
   }
+  // V0.8: balance, prerequisites, snapshotted bonuses, collection and refund invariants.
+  const profile = { money: 2250 };
+  initGrowth(profile);
+  assert.equal(talents.length, 12);
+  assert.equal(growthPoints(profile.growth), 0);
+  assert.equal(buyTalent(profile, "keen"), false);
+  assert.equal(buyTalent(profile, "awaken"), false);
+  assert.equal(buyTalent({ ...profile, money: 39 }, "might"), false);
+  assert.equal(profile.money, 2250);
+  for (const n of talents) {
+    if (n.pos === 2) assert.equal(buyTalent(profile, talents[n.tree * 4 + 3].id), false);
+    for (const price of n.costs) {
+      const before = profile.money;
+      assert.ok(buyTalent(profile, n.id));
+      assert.equal(before - profile.money, price);
+    }
+    assert.equal(buyTalent(profile, n.id), false);
+  }
+  assert.equal(profile.money, 0);
+  assert.equal(growthSpent(profile.growth), 2250);
+  assert.equal(growthPoints(profile.growth), 24);
+  const fullyGrown = readGrowth(profile.growth);
+  {
+    const g = new Run(0, 0, "normal", false, "cave", activeGrowth(profile));
+    assert.equal(g.hp, 144);
+    assert.equal(g.regen, 0.6);
+    assert.ok(Math.abs(g.speed - 243) < 1e-7);
+    assert.equal(g.power, 1.12);
+    assert.equal(g.rate, 1.1);
+    assert.equal(g.crit, 0.11);
+    assert.equal(g.heroState.energy, 6000);
+    assert.equal(g.rolls, 5);
+    assert.equal(g.trip.sand, 20);
+    assert.equal(g.pickupRadius, 590);
+    g.l.fangs = 1;
+    assert.equal(g.regen, 0);
+    g.gold = 100;
+    assert.equal(g.payout, 115);
+    g.l.revive = 1;
+    g.hurtBy(9999);
+    assert.ok(g.usedLife && !g.usedBud);
+    g.inv = 0;
+    g.hurtBy(9999);
+    assert.ok(g.usedBud && g.hp === 44 && g.inv === 3);
+    const raw = encodeRun(g, "play");
+    profile.growthOff = true;
+    assert.equal(growthPoints(activeGrowth(profile)), 0);
+    assert.equal(growthPoints(profile.growth), 24);
+    assert.ok(refundGrowth(profile));
+    assert.equal(refundGrowth(profile), false);
+    assert.equal(profile.money, 2250);
+    assert.equal(growthPoints(g.growth), 24);
+    const copy = decodeRun(raw);
+    assert.ok(copy.usedBud);
+    assert.equal(copy.rolls, 5);
+    assert.equal(copy.trip.sand, 20);
+    assert.deepEqual(copy.growth, fullyGrown);
+    copy.inv = 0;
+    copy.hurtBy(9999);
+    assert.equal(copy.state, "lose");
+    const malformed = JSON.parse(raw);
+    malformed.data.growth.might = 0;
+    assert.throws(() => decodeRun(JSON.stringify(malformed)));
+    const old = JSON.parse(encodeRun(new Run(), "play"));
+    old.version = 5;
+    for (const k of ["growth", "defeated", "newFinds", "usedBud"]) delete old.data[k];
+    assert.equal(growthPoints(decodeRun(JSON.stringify(old)).growth), 0);
+  }
+  {
+    const p = { money: 0 },
+      g = new Run();
+    initGrowth(p);
+    assert.equal(collectionList.length, 73);
+    assert.equal(new Set(collectionList.map((c) => c.key)).size, 73);
+    g.sandbox = {};
+    assert.equal(discover(p, g), false);
+    delete g.sandbox;
+    g.cards = ["fire", "bolt", "ice"];
+    assert.ok(discover(p, g));
+    assert.deepEqual(g.newFinds, ["piece.spore"]);
+    assert.ok(!p.collection["piece.fire"]);
+    g.cards = [];
+    g.hit(g.enemies[0], 999);
+    const copy = decodeRun(encodeRun(g, "play"));
+    assert.ok(discover(p, copy));
+    assert.ok(p.collection["mob.slime"]);
+    assert.deepEqual(copy.newFinds, ["piece.spore", "mob.slime"]);
+    assert.equal(discover(p, copy), false);
+    assert.equal(claimGift(p, 10), false);
+    for (let i = 0; i < heroes.length; i++) {
+      const r = new Run(i, 0, "normal", false, regionIds[i % 3]);
+      r.state = "win";
+      for (const id in catalog) r.l[id] = 1;
+      for (const id in relics) r.grantRelic(id);
+      for (const id in reactions) r.combos[id] = 1;
+      r.defeated = types.map((_, j) => j);
+      discover(p, r);
+    }
+    assert.equal(Object.keys(p.collection).length, 73);
+    assert.equal(claimGift(p, 73), false);
+    for (const [n] of giftLevels) {
+      assert.ok(claimGift(p, n));
+      initGrowth(p);
+      assert.equal(claimGift(p, n), false);
+    }
+    assert.equal(p.money, 880);
+    assert.equal(availableGift(p), null);
+    const legacyProfile = { wins: 1, badges: ["hunt"], records: { "normal.net.forge": { wins: 1 } } };
+    initGrowth(legacyProfile);
+    assert.deepEqual(Object.keys(legacyProfile.collection).sort(), [
+      "mob.king",
+      "mob.queen",
+      "region.forge",
+    ]);
+  }
   for (const region of ["cave", "forge"]) {
     const sample = simulate(1, false, region);
     console.log(region, sample.state, sample.time, sample.level);
@@ -685,16 +801,22 @@ function tests() {
       assert.equal(sample.state, "win", heroes[i].name);
       assert.ok(sample.casts > 0 && sample.level >= 26 && sample.level <= 36);
     }
+  if (extended) {
+    const max = simulate(1, false, "forest", 0, true, fullyGrown);
+    console.log("Max talents", max.state, max.time, max.level, max.casts);
+    assert.equal(max.state, "win");
+  }
   console.log("All checks passed.");
 }
-function simulate(seed, network = false, region = "forest", hero = 0, useSkill = false) {
+function simulate(seed, network = false, region = "forest", hero = 0, useSkill = false, growth) {
   const layoutSeed = seed;
   Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-  const g = new Run(hero, 0, "normal", network, region),
+  const g = new Run(hero, 0, "normal", network, region, growth),
     timeline = [],
     reward = [],
     bosses = new Set();
   g.trip = freshTrip(region, layoutSeed);
+  g.trip.sand += bonus(g.growth, "purse");
   let first = 0;
   const priority = [
     "revive",

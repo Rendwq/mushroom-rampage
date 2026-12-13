@@ -2271,3 +2271,423 @@ button[data-action="end"] {
   width: 2.75cqw;
   height: 2.75cqw;
 }
+
+/* 永恒生长 */
+#menu {
+  top: 15.4%;
+}
+#menu .actions {
+  margin-top: 1.65cqw;
+}
+#menu .pair {
+  margin-top: 0.86cqw;
+}
+#menu .pair button {
+  height: 4.12cqw;
+  font-size: 1.38cqw;
+}
+#menu .evergreen button {
+  background: #234d40;
+  color: #ffedaa;
+}
+#album.giftReady:after {
+  content: "";
+  position: absolute;
+  right: 0.34cqw;
+  top: 0.35cqw;
+  background: #ffcf3e;
+  border: 0.13cqw solid #fff5ce;
+  border-radius: 50%;
+  width: 0.65cqw;
+  height: 0.65cqw;
+  box-shadow: 0 0 0.6cqw #ffce31;
+}
+.modeGrowth,
+.gardenMeta,
+.prizeTrack {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.3cqw;
+  color: #bcd8ca;
+  font-size: 1.06cqw;
+}
+.modeGrowth {
+  margin-top: 0.85cqw;
+}
+.modeGrowth button,
+.gardenMeta button {
+  font-size: 1.04cqw;
+  min-height: 2.65cqw;
+  padding: 0.25cqw 1.1cqw 0.5cqw;
+}
+.plate:has(.plantInfo) {
+  width: 87cqw;
+  padding: 1.45cqw 2.1cqw 1.6cqw;
+}
+.gardenMeta {
+  background: #0c2a27;
+  border-top: 0.1cqw solid #51755c;
+  border-bottom: 0.1cqw solid #51755c;
+  min-height: 3.5cqw;
+}
+.gardenMeta b {
+  color: #ffdf84;
+  font-size: 1.26cqw;
+}
+.planting,
+.archive {
+  display: grid;
+  gap: 0.76cqw;
+  grid-template-columns: repeat(3, 1fr) 23cqw;
+  margin-top: 0.9cqw;
+}
+.grove,
+.plantInfo,
+.shelf,
+.prizeTrack {
+  border: 0.15cqw solid #061c22;
+  border-radius: 0.52cqw;
+  background: #0a2426;
+  box-shadow: inset 0 0 0 0.1cqw #4e7264;
+}
+.grove {
+  padding: 0.65cqw 0.4cqw 0.8cqw;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--tone) 11%, #071c20),
+    #0b2424
+  );
+}
+.grove h3 {
+  display: flex;
+  align-items: center;
+  color: var(--tone);
+  gap: 0.55cqw;
+  letter-spacing: 0.15cqw;
+  margin: 0.3cqw 0.7cqw 0.75cqw;
+  font-size: 1.47cqw;
+}
+.grove h3 small {
+  margin-left: auto;
+  font-size: 1.04cqw;
+  letter-spacing: 0.03cqw;
+}
+.branchMap {
+  height: 28cqw;
+  position: relative;
+}
+.branchMap svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: #527060;
+  stroke-width: 1.7;
+}
+.branchMap path.lit {
+  stroke: var(--tone);
+}
+.bud {
+  width: 7.35cqw;
+  height: 7.15cqw;
+  padding: 0.46cqw 0 0.65cqw;
+  gap: 0.12cqw;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  flex-direction: column;
+  background: #183c35;
+  box-shadow:
+    inset 0 0 0 0.11cqw #728d72,
+    inset 0 -0.32cqw #102323,
+    0 0.24cqw #051719;
+  border-color: #091e1f;
+  font-size: 1.16cqw;
+}
+.bud img {
+  width: 3cqw;
+  height: 3cqw;
+}
+.bud0 {
+  top: 83.33%;
+}
+.bud3 {
+  top: 16.67%;
+}
+.bud1 {
+  left: 26%;
+}
+.bud2 {
+  left: 74%;
+}
+.bud small {
+  display: flex;
+  gap: 0.23cqw;
+  margin-top: 0.24cqw;
+}
+.bud i {
+  width: 0.94cqw;
+  height: 0.38cqw;
+  background: #061e1d;
+  border: 0.07cqw solid #799684;
+}
+.bud i.lit {
+  background: var(--tone);
+  border-color: var(--tone);
+}
+.bud.dormant {
+  background: #142e30;
+  color: #9fafab;
+}
+.bud.dormant img,
+.sample:not(.inked) img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.bud.grown {
+  background: color-mix(in srgb, var(--tone) 21%, #0d2a2a);
+  color: var(--tone);
+  border-color: var(--tone);
+}
+.bud.marked,
+.sample.marked {
+  outline: 0.19cqw solid var(--tone);
+  outline-offset: 0.13cqw;
+  box-shadow: 0 0 1.2cqw color-mix(in srgb, var(--tone) 42%, transparent);
+}
+.plantInfo {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.66cqw;
+  padding: 1.3cqw 1.1cqw;
+  background: linear-gradient(color-mix(in srgb, var(--tone) 11%, #102d2a), #081f22 44%);
+}
+.badgeArt {
+  height: 7.1cqw;
+  width: 7.1cqw;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tone) 35%, transparent), #122c2d);
+  border-radius: 50%;
+  border: 0.12cqw dashed var(--tone);
+  outline: 0.08cqw solid var(--tone);
+  outline-offset: 0.28cqw;
+  margin: 0.64cqw 0;
+}
+.badgeArt img {
+  height: 5.9cqw;
+  width: 5.9cqw;
+  filter: drop-shadow(0 0.25cqw #122627);
+}
+.plantInfo > strong {
+  font-size: 1.68cqw;
+  color: var(--tone);
+}
+.plantInfo small {
+  font-size: 1.08cqw;
+  color: #d6e3c9;
+}
+.plantInfo p {
+  font-size: 1.16cqw;
+  margin: 0.06cqw 0;
+  line-height: 1.56;
+}
+.growthEffect,
+.clue {
+  background: #163633;
+  border: 0.1cqw solid #37605a;
+  padding: 0.6cqw 0.8cqw;
+  width: 100%;
+  border-radius: 0.32cqw;
+  font-size: 1.16cqw;
+  line-height: 1.54;
+}
+.growthEffect b {
+  margin-top: 0.13cqw;
+  display: block;
+  color: var(--tone);
+  font-size: 1.37cqw;
+}
+.plantInfo small:last-of-type {
+  margin-top: auto;
+  color: #f7dd96;
+}
+.plantInfo button {
+  width: 100%;
+  font-size: 1.3cqw;
+  letter-spacing: 0;
+  min-height: 3.7cqw;
+}
+.plantInfo button:disabled,
+.prizeTrack button:disabled {
+  background: #1e3934;
+  box-shadow: inset 0 0 0 0.1cqw #52715f;
+  color: #d8e1cb;
+  opacity: 0.82;
+}
+.plate:has(.plantInfo) .help {
+  margin: 0.96cqw 0 0.1cqw;
+}
+.archive {
+  grid-template-columns: 1fr 23cqw;
+  height: 29.4cqw;
+}
+.shelfTabs {
+  margin-top: 0.5cqw;
+  gap: 0.66cqw;
+}
+.shelfTabs button {
+  min-height: 3.36cqw;
+  font-size: 1.18cqw;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-auto-rows: 5.08cqw;
+  align-content: start;
+  gap: 0.52cqw;
+  padding: 0.83cqw;
+  background: linear-gradient(#0d2927, #0a2225);
+}
+.sample {
+  --tone: #ffe07b;
+  padding: 0.22cqw 0.12cqw 0.42cqw;
+  gap: 0.08cqw;
+  font-size: 1.02cqw;
+  flex-direction: column;
+  background: #173330;
+  box-shadow: inset 0 0 0 0.1cqw #39524c;
+  color: #abbbb4;
+  border: 0.12cqw solid #071f22;
+}
+.sample img {
+  width: 2.84cqw;
+  height: 2.84cqw;
+}
+.shelf:is(.group0, .group4) {
+  grid-auto-rows: 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.9cqw;
+  padding: 1.25cqw;
+}
+.shelf:is(.group1, .group3) {
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.78cqw;
+  padding: 1.1cqw;
+}
+.shelf:is(.group0, .group4) .sample img {
+  width: 7cqw;
+  height: 7cqw;
+}
+.shelf:is(.group1, .group3) .sample img {
+  width: 4.7cqw;
+  height: 4.7cqw;
+}
+.shelf:not(.group2) .sample {
+  gap: 0.48cqw;
+  font-size: 1.18cqw;
+}
+.shelf.group4 .sample {
+  background: radial-gradient(ellipse at center, #25403c, #0d2729);
+}
+.shelf.group4 .sample.inked {
+  background: radial-gradient(ellipse at center, #377054, #123935);
+}
+.shelf.group4 .sample img {
+  filter: drop-shadow(0 0.27cqw #071719);
+}
+.sample.inked {
+  background: #28523e;
+  color: #fff6c3;
+  box-shadow: inset 0 0 0 0.1cqw #79b481;
+}
+.sample.inked:after {
+  content: "✓";
+  position: absolute;
+  right: 0.43cqw;
+  top: 0.17cqw;
+  color: #acfc9f;
+}
+.archive .plantInfo {
+  gap: 0.52cqw;
+  padding: 1cqw;
+}
+.archive .plantInfo small {
+  margin-top: 0;
+  color: var(--tone);
+}
+.clue {
+  margin-top: auto;
+  color: #ffdfa4;
+  font-size: 1.1cqw;
+}
+.prizeTrack {
+  margin-top: 0.82cqw;
+  padding: 0.58cqw 1.13cqw;
+  justify-content: space-between;
+}
+.prizeTrack strong {
+  font-size: 1.45cqw;
+  color: #ffdb6c;
+}
+.prizeTrack div {
+  flex: 1;
+  border-left: 0.1cqw solid #335954;
+  font-size: 1.14cqw;
+}
+.prizeTrack small {
+  display: block;
+  color: #a8bdb1;
+  font-size: 1cqw;
+  margin-top: 0.13cqw;
+}
+.prizeTrack img {
+  width: 1.33cqw;
+  height: 1.33cqw;
+}
+.prizeTrack .collected,
+.prizeTrack .collected small {
+  color: #99f4a9;
+}
+.prizeTrack .available,
+.prizeTrack .available small {
+  color: #ffde73;
+}
+.prizeTrack button {
+  font-size: 1.22cqw;
+  min-height: 3.45cqw;
+  letter-spacing: 0;
+}
+.foundLine {
+  color: #a5f0c5;
+  font-size: 1.08cqw;
+}
+
+.sample.inked.found:after {
+  content: "新";
+  color: var(--gold);
+  font-size: 0.94cqw;
+}
+.unseen {
+  position: absolute;
+  top: 3.55cqw;
+  right: 0.72cqw;
+  color: #ffe395;
+  border: 0.1cqw solid #967738;
+  background: #403720;
+  border-radius: 0.24cqw;
+  font-size: 0.91cqw;
+  padding: 0.15cqw 0.3cqw;
+  z-index: 1;
+}
+.plate:has(.foundLine) .row button:not(.primary) {
+  padding-inline: 0.48cqw;
+  font-size: 1.24cqw;
+}
+.plate:has(.foundLine) .row {
+  margin-top: 1.14cqw;
+}

@@ -31,6 +31,7 @@ if (!save.records.normal) {
   if (save.wins && !save.badges.includes("clear")) save.badges.push("clear");
 }
 save.records.normal ??= { best: save.best, kills: save.bestKills, wins: save.wins, round: 0 };
+initGrowth(save);
 function storeSave() {
   try {
     localStorage.setItem(saveKey, JSON.stringify(save));
@@ -89,6 +90,13 @@ document.querySelectorAll("[data-icon]").forEach((e) => (e.innerHTML = icon(e.da
 function updateMenu() {
   refreshContinue();
   $("money").textContent = save.money;
+  $("album").classList.toggle("giftReady", !!availableGift(save));
+  $("album").title =
+    "已收集 " +
+    Object.keys(save.collection).length +
+    " / " +
+    collectionList.length +
+    (availableGift(save) ? " · 有奖励可领取" : "");
   $("badges").innerHTML =
     icon("cup") + "成就 " + save.badges.length + "/" + badges.length + " <kbd>A</kbd>";
   $("best").textContent =
@@ -125,7 +133,15 @@ function start(restored = null, sandbox = false, hero = save.hero) {
   $("hud").hidden = false;
   screen = "play";
   run =
-    restored ?? new Run(hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
+    restored ??
+    new Run(
+      hero,
+      save.charm,
+      sandbox ? selection : save.mode,
+      networkChoice,
+      regionChoice,
+      sandbox ? undefined : activeGrowth(save),
+    );
   regionChoice = run.trip.region;
   networkChoice = !!run.net;
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
@@ -313,7 +329,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招　·　H 天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招<br>H 英雄天赋　·　T 永久天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -329,6 +345,12 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id === "growthSwitch" && screen === "modes") {
+    save.growthOff = !save.growthOff;
+    storeSave();
+    return modePanel(selection);
+  }
+  if (id.startsWith("garden-")) return gardenAction(id.slice(7));
   if (id === "atlas") return atlasPanel();
   if (id.startsWith("trip-")) return tripAction(id.slice(5));
   if (id.startsWith("region")) {
@@ -439,6 +461,8 @@ $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
 $("profile").onclick = () => stats();
+$("growth").onclick = () => openTree();
+$("album").onclick = () => openAlbum();
 $("heroes").onclick = () => showHeroes();
 $("ultimate").onclick = useUltimate;
 $("book").onclick = () => showBook();
@@ -501,6 +525,12 @@ document.addEventListener("keydown", (e) => {
     if (k === "Enter") return run?.sandbox ? guideAction("guide-call0") : closeGuide();
     return;
   }
+  if (["growth", "refund", "album"].includes(screen) && !["KeyM", "KeyF"].includes(k))
+    return gardenKey(k);
+  if (k === "KeyT" && screen === "modes") return action("growthSwitch");
+  if (k === "KeyT" && ["home", "play", "pause"].includes(screen)) return openTree();
+  if (k === "KeyC" && screen === "home") return openAlbum();
+  if (k === "KeyC" && screen === "result" && !run.sandbox) return gardenAction("log");
   if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
   if (k === "KeyH" && screen === "home") return showHeroes();
   if (k === "KeyH" && ["play", "lab", "pause"].includes(screen)) return stats(4);

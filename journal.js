@@ -177,6 +177,7 @@ function choiceCard(r, id, i) {
             : "升至 Lv." + (lv + 1)
           : "新获得";
   return `<button data-action="${relic ? "relic" : "take"}${i}" class="card offer" style="--q:${hue(id)}"><kbd>${i + 1}</kbd>
+ ${!r.sandbox && collectionKeys.has("piece." + id) && !save.collection["piece." + id] ? '<span class="unseen">待收集</span>' : ""}
  <small>${grade(id)}${heroes[r.hero].picks.includes(id) ? " · 推荐" : ""}</small><div class="aura">${icon(c.icon)}</div>
  <strong>${c.name}</strong><p>${c.desc}</p>
  <div class="gain">${pair ? catalog[pair[2]].name + " ＋ " + catalog[pair[3]].name : nextEffect(r, id)}</div>

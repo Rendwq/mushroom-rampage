@@ -61,7 +61,7 @@ function modePanel(id = save.mode) {
     <div class="row"><button data-action="preview">${icon(hero.icon)}${hero.name} · 人物面板</button>
     ${button(icon("crystal") + "沙盒试炼　B", "sandbox", "labBtn")}
     ${button("出发　Enter", "launch", "primary")}</div>
-    <p class="help">V 查看区域地图　·　E 与地点互动　·　沙盒可自由传送，不影响冒险存档</p>`,
+    <div class="modeGrowth">${button("永久天赋　T　" + (save.growthOff ? "已关闭" : "已开启 · " + growthPoints(save.growth) + " 级"), "growthSwitch", save.growthOff ? "" : "selected")}<span>V 区域地图　·　E 互动　·　沙盒不带天赋，也不记录收集</span></div>`,
     "home",
   );
   drawRegions();
@@ -98,7 +98,7 @@ function overview(r) {
     ["移动速度", Math.round(r.speed)],
     ["冲刺冷却", r.dashCD.toFixed(1) + " 秒"],
     ["抵挡护盾", r.shield ? "就绪" : l.guard ? Math.ceil(r.shieldCD) + " 秒" : "无"],
-    ["复活次数", l.revive && !r.usedLife ? 1 : 0],
+    ["复活次数", Number(!!l.revive && !r.usedLife) + Number(!!r.growth.rebirth && !r.usedBud)],
   ])}${statGroup("增益", "luck", [
     ["伤害倍率", pct(r.power)],
     ["攻速加成", "+" + pct(r.rate - 1)],
@@ -107,7 +107,7 @@ function overview(r) {
     ["经验倍率", pct(r.xpRate)],
     ["普通怪掉宝", pct(r.dropChance)],
     ["剩余刷新", r.rolls + " 次"],
-  ])}</div><p class="help">攻击力为单枚普通孢子的非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
+  ])}</div><p class="help">永久天赋 ${growthPoints(r.growth)} 级　·　单枚孢子非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
 }
 function damageReport(r) {
   const h = heroes[r.hero],
@@ -131,7 +131,14 @@ function stats(n = 0, initial) {
     prevScreen = screen;
     if (screen === "play") writeSlot();
     if (screen === "modes")
-      preview = new Run(save.hero, save.charm, selection, networkChoice, regionChoice);
+      preview = new Run(
+        save.hero,
+        save.charm,
+        selection,
+        networkChoice,
+        regionChoice,
+        activeGrowth(save),
+      );
     else if (screen !== "result") run.state = "stats";
     keys.clear();
   }
@@ -194,6 +201,7 @@ function finish() {
   }
   save.best = Math.max(save.best, Math.floor(r.t));
   save.bestKills = Math.max(save.bestKills, r.kills);
+  discover(save, r);
   awardBadges(r);
   save.money += r.payout;
   storeSave();
@@ -225,10 +233,11 @@ function resultPanel() {
  <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
  <p>首领 ${r.bosses}　·　精英 ${r.eliteKills}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
  <p>宝匣 ${r.trip.opened}　·　奇遇 ${r.trip.completed}　·　购买 ${r.trip.purchases} 件</p>
- <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}）</small></div>
+ <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}${r.growth.yield ? " × " + pct(1 + bonus(r.growth, "yield") / 100) : ""}）</small></div>
+ <p class="foundLine">永久天赋 ${growthPoints(r.growth)} 级　·　新增收集 ${r.newFinds.length} 项${availableGift(save) ? "　·　收集册有奖励可领" : ""}</p>
  <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
  <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>
- <div class="row">${button("换个模式", "modes")}${button("主菜单", "home")}</div>`,
+ <div class="row">${button("换个模式", "modes")}${button("收集册 C", "garden-log", availableGift(save) ? "selected" : "")}${button("主菜单", "home")}</div>`,
     "",
     true,
   );

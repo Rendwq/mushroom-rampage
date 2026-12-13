@@ -84,7 +84,7 @@ function heroSheet(i, r) {
 function talentPanel(r) {
   return (
     heroSheet(r.hero, r) +
-    `<p class="help">冒险开局能量 60%，每秒 +2%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
+    `<p class="help">开局能量 ${r.sandbox || r.growth.awaken ? 100 : 60}%，每秒 +2%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
   <p class="help">战斗按 Q 释放大招，按 H 查看本页。推荐卡抽取权重 ×1.5，进化卡依然优先。</p>`
   );
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.7 · 英雄纪元</title>
+    <title>蘑菇大暴走 V0.8 · 永恒生长</title>
     <style>* {
   box-sizing: border-box;
   user-select: none;
@@ -2277,13 +2277,433 @@ button[data-action="end"] {
   width: 2.75cqw;
   height: 2.75cqw;
 }
+
+/* 永恒生长 */
+#menu {
+  top: 15.4%;
+}
+#menu .actions {
+  margin-top: 1.65cqw;
+}
+#menu .pair {
+  margin-top: 0.86cqw;
+}
+#menu .pair button {
+  height: 4.12cqw;
+  font-size: 1.38cqw;
+}
+#menu .evergreen button {
+  background: #234d40;
+  color: #ffedaa;
+}
+#album.giftReady:after {
+  content: "";
+  position: absolute;
+  right: 0.34cqw;
+  top: 0.35cqw;
+  background: #ffcf3e;
+  border: 0.13cqw solid #fff5ce;
+  border-radius: 50%;
+  width: 0.65cqw;
+  height: 0.65cqw;
+  box-shadow: 0 0 0.6cqw #ffce31;
+}
+.modeGrowth,
+.gardenMeta,
+.prizeTrack {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.3cqw;
+  color: #bcd8ca;
+  font-size: 1.06cqw;
+}
+.modeGrowth {
+  margin-top: 0.85cqw;
+}
+.modeGrowth button,
+.gardenMeta button {
+  font-size: 1.04cqw;
+  min-height: 2.65cqw;
+  padding: 0.25cqw 1.1cqw 0.5cqw;
+}
+.plate:has(.plantInfo) {
+  width: 87cqw;
+  padding: 1.45cqw 2.1cqw 1.6cqw;
+}
+.gardenMeta {
+  background: #0c2a27;
+  border-top: 0.1cqw solid #51755c;
+  border-bottom: 0.1cqw solid #51755c;
+  min-height: 3.5cqw;
+}
+.gardenMeta b {
+  color: #ffdf84;
+  font-size: 1.26cqw;
+}
+.planting,
+.archive {
+  display: grid;
+  gap: 0.76cqw;
+  grid-template-columns: repeat(3, 1fr) 23cqw;
+  margin-top: 0.9cqw;
+}
+.grove,
+.plantInfo,
+.shelf,
+.prizeTrack {
+  border: 0.15cqw solid #061c22;
+  border-radius: 0.52cqw;
+  background: #0a2426;
+  box-shadow: inset 0 0 0 0.1cqw #4e7264;
+}
+.grove {
+  padding: 0.65cqw 0.4cqw 0.8cqw;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    color-mix(in srgb, var(--tone) 11%, #071c20),
+    #0b2424
+  );
+}
+.grove h3 {
+  display: flex;
+  align-items: center;
+  color: var(--tone);
+  gap: 0.55cqw;
+  letter-spacing: 0.15cqw;
+  margin: 0.3cqw 0.7cqw 0.75cqw;
+  font-size: 1.47cqw;
+}
+.grove h3 small {
+  margin-left: auto;
+  font-size: 1.04cqw;
+  letter-spacing: 0.03cqw;
+}
+.branchMap {
+  height: 28cqw;
+  position: relative;
+}
+.branchMap svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: #527060;
+  stroke-width: 1.7;
+}
+.branchMap path.lit {
+  stroke: var(--tone);
+}
+.bud {
+  width: 7.35cqw;
+  height: 7.15cqw;
+  padding: 0.46cqw 0 0.65cqw;
+  gap: 0.12cqw;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  flex-direction: column;
+  background: #183c35;
+  box-shadow:
+    inset 0 0 0 0.11cqw #728d72,
+    inset 0 -0.32cqw #102323,
+    0 0.24cqw #051719;
+  border-color: #091e1f;
+  font-size: 1.16cqw;
+}
+.bud img {
+  width: 3cqw;
+  height: 3cqw;
+}
+.bud0 {
+  top: 83.33%;
+}
+.bud3 {
+  top: 16.67%;
+}
+.bud1 {
+  left: 26%;
+}
+.bud2 {
+  left: 74%;
+}
+.bud small {
+  display: flex;
+  gap: 0.23cqw;
+  margin-top: 0.24cqw;
+}
+.bud i {
+  width: 0.94cqw;
+  height: 0.38cqw;
+  background: #061e1d;
+  border: 0.07cqw solid #799684;
+}
+.bud i.lit {
+  background: var(--tone);
+  border-color: var(--tone);
+}
+.bud.dormant {
+  background: #142e30;
+  color: #9fafab;
+}
+.bud.dormant img,
+.sample:not(.inked) img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.bud.grown {
+  background: color-mix(in srgb, var(--tone) 21%, #0d2a2a);
+  color: var(--tone);
+  border-color: var(--tone);
+}
+.bud.marked,
+.sample.marked {
+  outline: 0.19cqw solid var(--tone);
+  outline-offset: 0.13cqw;
+  box-shadow: 0 0 1.2cqw color-mix(in srgb, var(--tone) 42%, transparent);
+}
+.plantInfo {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.66cqw;
+  padding: 1.3cqw 1.1cqw;
+  background: linear-gradient(color-mix(in srgb, var(--tone) 11%, #102d2a), #081f22 44%);
+}
+.badgeArt {
+  height: 7.1cqw;
+  width: 7.1cqw;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tone) 35%, transparent), #122c2d);
+  border-radius: 50%;
+  border: 0.12cqw dashed var(--tone);
+  outline: 0.08cqw solid var(--tone);
+  outline-offset: 0.28cqw;
+  margin: 0.64cqw 0;
+}
+.badgeArt img {
+  height: 5.9cqw;
+  width: 5.9cqw;
+  filter: drop-shadow(0 0.25cqw #122627);
+}
+.plantInfo > strong {
+  font-size: 1.68cqw;
+  color: var(--tone);
+}
+.plantInfo small {
+  font-size: 1.08cqw;
+  color: #d6e3c9;
+}
+.plantInfo p {
+  font-size: 1.16cqw;
+  margin: 0.06cqw 0;
+  line-height: 1.56;
+}
+.growthEffect,
+.clue {
+  background: #163633;
+  border: 0.1cqw solid #37605a;
+  padding: 0.6cqw 0.8cqw;
+  width: 100%;
+  border-radius: 0.32cqw;
+  font-size: 1.16cqw;
+  line-height: 1.54;
+}
+.growthEffect b {
+  margin-top: 0.13cqw;
+  display: block;
+  color: var(--tone);
+  font-size: 1.37cqw;
+}
+.plantInfo small:last-of-type {
+  margin-top: auto;
+  color: #f7dd96;
+}
+.plantInfo button {
+  width: 100%;
+  font-size: 1.3cqw;
+  letter-spacing: 0;
+  min-height: 3.7cqw;
+}
+.plantInfo button:disabled,
+.prizeTrack button:disabled {
+  background: #1e3934;
+  box-shadow: inset 0 0 0 0.1cqw #52715f;
+  color: #d8e1cb;
+  opacity: 0.82;
+}
+.plate:has(.plantInfo) .help {
+  margin: 0.96cqw 0 0.1cqw;
+}
+.archive {
+  grid-template-columns: 1fr 23cqw;
+  height: 29.4cqw;
+}
+.shelfTabs {
+  margin-top: 0.5cqw;
+  gap: 0.66cqw;
+}
+.shelfTabs button {
+  min-height: 3.36cqw;
+  font-size: 1.18cqw;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-auto-rows: 5.08cqw;
+  align-content: start;
+  gap: 0.52cqw;
+  padding: 0.83cqw;
+  background: linear-gradient(#0d2927, #0a2225);
+}
+.sample {
+  --tone: #ffe07b;
+  padding: 0.22cqw 0.12cqw 0.42cqw;
+  gap: 0.08cqw;
+  font-size: 1.02cqw;
+  flex-direction: column;
+  background: #173330;
+  box-shadow: inset 0 0 0 0.1cqw #39524c;
+  color: #abbbb4;
+  border: 0.12cqw solid #071f22;
+}
+.sample img {
+  width: 2.84cqw;
+  height: 2.84cqw;
+}
+.shelf:is(.group0, .group4) {
+  grid-auto-rows: 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.9cqw;
+  padding: 1.25cqw;
+}
+.shelf:is(.group1, .group3) {
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.78cqw;
+  padding: 1.1cqw;
+}
+.shelf:is(.group0, .group4) .sample img {
+  width: 7cqw;
+  height: 7cqw;
+}
+.shelf:is(.group1, .group3) .sample img {
+  width: 4.7cqw;
+  height: 4.7cqw;
+}
+.shelf:not(.group2) .sample {
+  gap: 0.48cqw;
+  font-size: 1.18cqw;
+}
+.shelf.group4 .sample {
+  background: radial-gradient(ellipse at center, #25403c, #0d2729);
+}
+.shelf.group4 .sample.inked {
+  background: radial-gradient(ellipse at center, #377054, #123935);
+}
+.shelf.group4 .sample img {
+  filter: drop-shadow(0 0.27cqw #071719);
+}
+.sample.inked {
+  background: #28523e;
+  color: #fff6c3;
+  box-shadow: inset 0 0 0 0.1cqw #79b481;
+}
+.sample.inked:after {
+  content: "✓";
+  position: absolute;
+  right: 0.43cqw;
+  top: 0.17cqw;
+  color: #acfc9f;
+}
+.archive .plantInfo {
+  gap: 0.52cqw;
+  padding: 1cqw;
+}
+.archive .plantInfo small {
+  margin-top: 0;
+  color: var(--tone);
+}
+.clue {
+  margin-top: auto;
+  color: #ffdfa4;
+  font-size: 1.1cqw;
+}
+.prizeTrack {
+  margin-top: 0.82cqw;
+  padding: 0.58cqw 1.13cqw;
+  justify-content: space-between;
+}
+.prizeTrack strong {
+  font-size: 1.45cqw;
+  color: #ffdb6c;
+}
+.prizeTrack div {
+  flex: 1;
+  border-left: 0.1cqw solid #335954;
+  font-size: 1.14cqw;
+}
+.prizeTrack small {
+  display: block;
+  color: #a8bdb1;
+  font-size: 1cqw;
+  margin-top: 0.13cqw;
+}
+.prizeTrack img {
+  width: 1.33cqw;
+  height: 1.33cqw;
+}
+.prizeTrack .collected,
+.prizeTrack .collected small {
+  color: #99f4a9;
+}
+.prizeTrack .available,
+.prizeTrack .available small {
+  color: #ffde73;
+}
+.prizeTrack button {
+  font-size: 1.22cqw;
+  min-height: 3.45cqw;
+  letter-spacing: 0;
+}
+.foundLine {
+  color: #a5f0c5;
+  font-size: 1.08cqw;
+}
+
+.sample.inked.found:after {
+  content: "新";
+  color: var(--gold);
+  font-size: 0.94cqw;
+}
+.unseen {
+  position: absolute;
+  top: 3.55cqw;
+  right: 0.72cqw;
+  color: #ffe395;
+  border: 0.1cqw solid #967738;
+  background: #403720;
+  border-radius: 0.24cqw;
+  font-size: 0.91cqw;
+  padding: 0.15cqw 0.3cqw;
+  z-index: 1;
+}
+.plate:has(.foundLine) .row button:not(.primary) {
+  padding-inline: 0.48cqw;
+  font-size: 1.24cqw;
+}
+.plate:has(.foundLine) .row {
+  margin-top: 1.14cqw;
+}
 </style>
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>英雄纪元　V0.7</div>
+        <div class="version"><i data-icon="crystal"></i>永恒生长　V0.8</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -2293,6 +2713,10 @@ button[data-action="end"] {
             <div class="pair">
               <button id="heroes"><i data-icon="hero"></i>角色选择 <kbd>H</kbd></button
               ><button id="book"><i data-icon="book"></i>道具图鉴</button>
+            </div>
+            <div class="pair evergreen">
+              <button id="growth"><i data-icon="colony"></i>永久天赋 <kbd>T</kbd></button>
+              <button id="album"><i data-icon="chest"></i>收集册 <kbd>C</kbd></button>
             </div>
           </div>
         </section>
@@ -4339,8 +4763,15 @@ class Run {
   heroState = freshHeroState();
   combos = {};
   focus = "";
-  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest") {
+  usedBud = false;
+  defeated = [];
+  newFinds = [];
+  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest", growth) {
+    this.growth = readGrowth(growth);
     this.trip = freshTrip(region);
+    this.trip.sand += bonus(this.growth, "purse");
+    this.rolls += bonus(this.growth, "foresight");
+    chargeHero(this, 60 * bonus(this.growth, "awaken"));
     this.net = network ? newColony() : null;
     this.mode = mode;
     this.rules = modes[mode];
@@ -4355,7 +4786,11 @@ class Run {
   }
   get maxHP() {
     return Math.round(
-      (heroes[this.hero].hp + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25) *
+      (heroes[this.hero].hp +
+        bonus(this.growth, "bark") +
+        this.l.life * 20 +
+        this.l.vital * 10 +
+        this.relics.nectar * 25) *
         (this.l.pact ? 0.7 : 1),
     );
   }
@@ -4365,12 +4800,13 @@ class Run {
       (this.webUntil > this.tick ? 0.68 : 1) *
       (this.l.moon ? 0.85 : 1) *
       (this.hero === 1 && this.heroState.left ? 1.25 : 1) *
-      (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
+      (1 + bonus(this.growth, "stride") / 100 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0))
     );
   }
   get power() {
     return (
       (1 +
+        bonus(this.growth, "might") / 100 +
         this.l.power * 0.2 +
         this.l.force * 0.1 +
         this.relics.sun * 0.25 +
@@ -4381,11 +4817,18 @@ class Run {
     );
   }
   get crit() {
-    return 0.05 + 0.35 * this.l.fangs + this.l.crit * 0.1 + (this.hero === 2 ? 0.1 : 0);
+    return Math.min(
+      1,
+      0.05 +
+        0.35 * this.l.fangs +
+        this.l.crit * 0.1 +
+        (this.hero === 2 ? 0.1 : 0) +
+        bonus(this.growth, "keen") / 100,
+    );
   }
   get rate() {
     return (
-      (1 + this.l.rapid * 0.15 + this.l.quick * 0.05) *
+      (1 + bonus(this.growth, "rhythm") / 100 + this.l.rapid * 0.15 + this.l.quick * 0.05) *
       (this.l.clockwork ? 1.45 : 1) *
       (this.net?.active ? 1.15 : 1)
     );
@@ -4418,7 +4861,7 @@ class Run {
     return this.mode === "endless" && this.t >= 600 ? 1 + Math.floor((this.t - 600) / 120) : 0;
   }
   get payout() {
-    return Math.floor(this.gold * this.rules.coins);
+    return Math.floor((this.gold * this.rules.coins * (100 + bonus(this.growth, "yield"))) / 100);
   }
   get critDamage() {
     return 2 + 0.5 * this.relics.fang;
@@ -4437,12 +4880,13 @@ class Run {
     return (
       (this.net?.active ? 1.5 : 0) +
       (this.mode === "easy" ? 1 : 0) +
+      bonus(this.growth, "dew") +
       0.6 * this.l.regen +
       0.8 * this.relics.nectar
     );
   }
   get pickupRadius() {
-    return (this.level === 1 ? 540 : 155) + 45 * this.l.range;
+    return (this.level === 1 ? 540 : 155) + bonus(this.growth, "reach") + 45 * this.l.range;
   }
   get dashCD() {
     return 3 + this.l.clockwork - this.l.haste * 0.5;
@@ -4632,6 +5076,7 @@ class Run {
   }
   die(e) {
     this.kills++;
+    if (!this.defeated.includes(e.type)) this.defeated.push(e.type);
     chargeHero(this, e.boss ? 1200 : e.elite ? 300 : 30);
     this.trip.sand += Number(this.kills % 15 === 0) + (e.elite ? 4 : e.boss ? 10 : 0);
     if (this.net) nourish(this);
@@ -4726,6 +5171,12 @@ class Run {
         this.hp = this.maxHP;
         this.inv = 4;
         this.message("不死之花 · 满血重生");
+      } else if (this.growth.rebirth && !this.usedBud) {
+        this.usedBud = true;
+        this.hp = Math.ceil(this.maxHP * 0.3);
+        this.inv = 3;
+        this.message("新芽 · 恢复 30% 生命");
+        this.ring(this, 130, "#90eea3");
       } else {
         this.hp = 0;
         this.state = "lose";
@@ -5384,6 +5835,243 @@ function colonyStep(r) {
 }
 </script>
     <script>"use strict";
+// 数组顺序为根、左右分支、树冠。存档只记稳定的节点 ID 和等级。
+const groves = [
+  {
+    name: "战斗",
+    tone: "#ff996f",
+    buds: [
+      ["might", "赤焰", "power", [40, 70, 100], "全部伤害", "%", 4],
+      ["keen", "鹰眼", "eye", [70, 110], "暴击率", "%", 3],
+      ["rhythm", "疾奏", "bell", [70, 110], "自动攻击速度", "%", 5],
+      ["awaken", "朝阳", "sun", [180], "开局能量", "%", 40, "满能量开局，进入战斗即可按 Q 释放大招。"],
+    ],
+  },
+  {
+    name: "生存",
+    tone: "#90eea3",
+    buds: [
+      ["bark", "厚皮", "heart", [40, 70, 100], "基础生命上限", "", 8],
+      ["stride", "轻步", "boots", [70, 110], "移动速度", "%", 4],
+      ["dew", "晨露", "drop", [70, 110], "每秒恢复生命", "", 0.3, "枯荣之眼会停用自动回复。"],
+      [
+        "rebirth",
+        "新芽",
+        "flower",
+        [180],
+        "每局额外复生",
+        " 次",
+        1,
+        "致命伤时恢复 30% 生命，无敌 3 秒。优先消耗不死之花。",
+      ],
+    ],
+  },
+  {
+    name: "财富",
+    tone: "#ffda69",
+    buds: [
+      [
+        "yield",
+        "丰收",
+        "coin",
+        [40, 70, 100],
+        "结算金币",
+        "%",
+        5,
+        "先计算难度倍率，再叠加丰收，最后向下取整。",
+      ],
+      ["reach", "聚光", "light", [70, 110], "拾取半径", "", 25],
+      ["purse", "行囊", "sand", [70, 110], "初始星砂", "", 4, "星砂可用于商店和林野奇遇，仅限本局。"],
+      [
+        "foresight",
+        "先知",
+        "echo",
+        [180],
+        "每局免费刷新",
+        " 次",
+        2,
+        "升级选卡时按 R 刷新，神器和遗物除外。",
+      ],
+    ],
+  },
+];
+const talents = groves.flatMap(({ buds, tone, name: branch }, tree) =>
+  buds.map(([id, name, icon, costs, stat, unit, step, tip], pos) => ({
+    id,
+    name,
+    icon,
+    costs,
+    stat,
+    unit,
+    step,
+    tip,
+    tone,
+    branch,
+    tree,
+    pos,
+    requires: (pos === 3 ? [1, 2] : pos ? [0] : []).map((j) => buds[j][0]),
+  })),
+);
+const talentById = Object.fromEntries(talents.map((n) => [n.id, n]));
+function readGrowth(source = {}) {
+  const ranks = {};
+  for (const n of talents) {
+    const level = source?.[n.id];
+    ranks[n.id] =
+      Number.isInteger(level) &&
+      level >= 0 &&
+      level <= n.costs.length &&
+      n.requires.every((id) => ranks[id])
+        ? level
+        : 0;
+  }
+  return ranks;
+}
+function growthPoints(ranks) {
+  return talents.reduce((sum, n) => sum + ranks[n.id], 0);
+}
+function growthSpent(ranks) {
+  return talents.reduce((sum, n) => n.costs.slice(0, ranks[n.id]).reduce((v, c) => v + c, sum), 0);
+}
+function buyTalent(profile, id) {
+  const n = talentById[id],
+    ranks = profile.growth;
+  if (!n || !n.requires.every((key) => ranks[key])) return false;
+  const cost = n.costs[ranks[id]];
+  if (!cost || !Number.isSafeInteger(profile.money) || profile.money < cost) return false;
+  profile.money -= cost;
+  ranks[id]++;
+  return true;
+}
+function refundGrowth(profile) {
+  const coins = growthSpent(profile.growth);
+  if (!coins) return false;
+  profile.money += coins;
+  profile.growth = readGrowth();
+  return true;
+}
+function activeGrowth(profile) {
+  return profile.growthOff ? readGrowth() : profile.growth;
+}
+function bonus(ranks, id) {
+  return ranks[id] * talentById[id].step;
+}
+
+// 收集册按事实解锁。预览、沙盒和未选择的卡片不会计入。
+const collectionGroups = [
+  [
+    "远征",
+    [
+      ...heroes.map((h, i) => ({
+        key: "hero." + h.icon,
+        name: h.name,
+        icon: h.icon,
+        desc: h.talent + " · " + h.skill,
+        hint: "使用" + h.name + "在任一区域通关。",
+        earned: (r) => r.hero === i && r.state === "win",
+      })),
+      ...regionIds.map((id) => ({
+        ...regions[id],
+        key: "region." + id,
+        hint: "在" + regions[id].name + "击败腐化树王并通关。",
+        earned: (r) => r.trip.region === id && r.state === "win",
+      })),
+    ],
+  ],
+  [
+    "魔物",
+    types.map(([id, name, hp, speed], i) => ({
+      key: "mob." + id,
+      icon: id,
+      name,
+      desc: "基础生命 " + hp + "　·　移速 " + speed,
+      hint: "在正式冒险中击败" + name + "。",
+      earned: (r) => r.defeated.includes(i),
+    })),
+  ],
+  ["装备", [...skills, ...items, ...specials].map(([id]) => collectPiece(id))],
+  [
+    "珍藏",
+    [
+      ...recipes.map(([id, , a, b]) =>
+        collectPiece(id, "集齐" + catalog[a].name + "和" + catalog[b].name + "，升级时选择进化。"),
+      ),
+      ...artifacts.map(([id], i) =>
+        collectPiece(id, "升到 " + (i < 3 ? 6 : 16) + " 级后，在神器三选一中选取。"),
+      ),
+      ...Object.keys(relics).map((id) => collectPiece(id, "完成星辉祭坛挑战，或在商店、奇遇中取得。")),
+    ],
+  ],
+  [
+    "共鸣",
+    Object.entries(reactions).map(([id, c]) => ({
+      ...c,
+      key: "combo." + id,
+      hint: "用" + c.pair.map((k) => catalog[k].name).join("和") + "在同一敌人身上触发反应。",
+      earned: (r) => r.combos[id] > 0,
+    })),
+  ],
+];
+function collectPiece(id, hint = "在冒险中装备此项。英雄和初始能力自带的装备也算。") {
+  const c = catalog[id] || relics[id];
+  return { ...c, key: "piece." + id, hint, earned: (r) => (catalog[id] ? r.l : r.relics)[id] > 0 };
+}
+const collectionList = collectionGroups.flatMap(([, list]) => list);
+const collectionKeys = new Set(collectionList.map((c) => c.key));
+const giftLevels = [
+  [10, 60],
+  [25, 100],
+  [45, 150],
+  [60, 220],
+  [collectionList.length, 350],
+];
+function initGrowth(profile) {
+  profile.growth = readGrowth(profile.growth);
+  profile.growthOff = profile.growthOff === true;
+  profile.collection = Object.fromEntries(
+    collectionList.filter((c) => profile.collection?.[c.key] === true).map((c) => [c.key, true]),
+  );
+  // 旧版只保留部分战绩。不能从总击杀反推具体魔物或英雄。
+  if (profile.badges?.includes("hunt")) profile.collection["mob.queen"] = true;
+  if (profile.wins > 0 || profile.badges?.includes("clear")) profile.collection["mob.king"] = true;
+  for (const region of regionIds) {
+    const won = Object.keys(modes).some((mode) =>
+      [false, true].some((net) => profile.records?.[recordKey(mode, net, region)]?.wins > 0),
+    );
+    if (won) profile.collection["region." + region] = true;
+  }
+  profile.claimed = giftLevels
+    .map(([n]) => n)
+    .filter((n) => Array.isArray(profile.claimed) && profile.claimed.includes(n));
+}
+function discover(profile, r) {
+  if (r.sandbox) return false;
+  let changed = false;
+  for (const c of collectionList) {
+    if (!profile.collection[c.key] && c.earned(r)) {
+      profile.collection[c.key] = true;
+      if (!r.newFinds.includes(c.key)) r.newFinds.push(c.key);
+      changed = true;
+    }
+  }
+  return changed;
+}
+function nextGift(profile) {
+  return giftLevels.find(([n]) => !profile.claimed.includes(n));
+}
+function availableGift(profile) {
+  const gift = nextGift(profile);
+  return gift && Object.keys(profile.collection).length >= gift[0] ? gift : null;
+}
+function claimGift(profile, target) {
+  const gift = availableGift(profile);
+  if (!gift || gift[0] !== target) return false;
+  profile.money += gift[1];
+  profile.claimed.push(target);
+  return true;
+}
+</script>
+    <script>"use strict";
 const $ = (id) => document.getElementById(id);
 const field = $("field"),
   ctx = field.getContext("2d"),
@@ -6008,7 +6696,7 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 5, data }, (_, value) =>
+  return JSON.stringify({ version: 6, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -6021,7 +6709,7 @@ function decodeRun(raw) {
     if (!ok) throw new Error("存档数据不完整");
   };
   validate(
-    [1, 2, 3, 4, 5].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+    [1, 2, 3, 4, 5, 6].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
   );
   if (version === 1) {
     d.net = null;
@@ -6180,6 +6868,27 @@ function decodeRun(raw) {
       h.counter <= [4, 180, 3, 0, 0][d.hero] &&
       (!h.pending || d.hero === 2 || d.hero === 4),
   );
+  if (version < 6) {
+    d.growth = readGrowth();
+    d.usedBud = false;
+    d.defeated = d.queenSlain ? [8] : [];
+    d.newFinds = [];
+  }
+  const ranks = readGrowth(d.growth);
+  validate(
+    d.growth &&
+      talents.every((n) => d.growth[n.id] === ranks[n.id]) &&
+      typeof d.usedBud === "boolean" &&
+      (!d.usedBud || ranks.rebirth) &&
+      Array.isArray(d.defeated) &&
+      d.defeated.length <= types.length &&
+      d.defeated.every((i) => integer(i) && types[i]) &&
+      Array.isArray(d.newFinds) &&
+      d.newFinds.length <= collectionList.length &&
+      new Set(d.newFinds).size === d.newFinds.length &&
+      d.newFinds.every((key) => collectionKeys.has(key)),
+  );
+  d.growth = ranks;
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;
@@ -6216,6 +6925,7 @@ function writeSlot() {
   if (!playable.includes(phase) && phase !== "pause") return false;
   nextCheckpoint = run.tick + 300;
   try {
+    if (discover(save, run)) storeSave();
     localStorage.setItem(slotKey, encodeRun(run, phase === "pause" ? "play" : phase));
     checkpointStatus = "";
     return true;
@@ -6452,6 +7162,7 @@ function choiceCard(r, id, i) {
             : "升至 Lv." + (lv + 1)
           : "新获得";
   return `<button data-action="${relic ? "relic" : "take"}${i}" class="card offer" style="--q:${hue(id)}"><kbd>${i + 1}</kbd>
+ ${!r.sandbox && collectionKeys.has("piece." + id) && !save.collection["piece." + id] ? '<span class="unseen">待收集</span>' : ""}
  <small>${grade(id)}${heroes[r.hero].picks.includes(id) ? " · 推荐" : ""}</small><div class="aura">${icon(c.icon)}</div>
  <strong>${c.name}</strong><p>${c.desc}</p>
  <div class="gain">${pair ? catalog[pair[2]].name + " ＋ " + catalog[pair[3]].name : nextEffect(r, id)}</div>
@@ -6645,7 +7356,7 @@ function modePanel(id = save.mode) {
     <div class="row"><button data-action="preview">${icon(hero.icon)}${hero.name} · 人物面板</button>
     ${button(icon("crystal") + "沙盒试炼　B", "sandbox", "labBtn")}
     ${button("出发　Enter", "launch", "primary")}</div>
-    <p class="help">V 查看区域地图　·　E 与地点互动　·　沙盒可自由传送，不影响冒险存档</p>`,
+    <div class="modeGrowth">${button("永久天赋　T　" + (save.growthOff ? "已关闭" : "已开启 · " + growthPoints(save.growth) + " 级"), "growthSwitch", save.growthOff ? "" : "selected")}<span>V 区域地图　·　E 互动　·　沙盒不带天赋，也不记录收集</span></div>`,
     "home",
   );
   drawRegions();
@@ -6682,7 +7393,7 @@ function overview(r) {
     ["移动速度", Math.round(r.speed)],
     ["冲刺冷却", r.dashCD.toFixed(1) + " 秒"],
     ["抵挡护盾", r.shield ? "就绪" : l.guard ? Math.ceil(r.shieldCD) + " 秒" : "无"],
-    ["复活次数", l.revive && !r.usedLife ? 1 : 0],
+    ["复活次数", Number(!!l.revive && !r.usedLife) + Number(!!r.growth.rebirth && !r.usedBud)],
   ])}${statGroup("增益", "luck", [
     ["伤害倍率", pct(r.power)],
     ["攻速加成", "+" + pct(r.rate - 1)],
@@ -6691,7 +7402,7 @@ function overview(r) {
     ["经验倍率", pct(r.xpRate)],
     ["普通怪掉宝", pct(r.dropChance)],
     ["剩余刷新", r.rolls + " 次"],
-  ])}</div><p class="help">攻击力为单枚普通孢子的非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
+  ])}</div><p class="help">永久天赋 ${growthPoints(r.growth)} 级　·　单枚孢子非暴击伤害　·　基础 ${r.sporeBase} × ${pct(r.power)}，向上取整${l.rage && r.hp < r.maxHP / 2 ? "　·　狂怒已激活" : ""}</p>`;
 }
 function damageReport(r) {
   const h = heroes[r.hero],
@@ -6715,7 +7426,14 @@ function stats(n = 0, initial) {
     prevScreen = screen;
     if (screen === "play") writeSlot();
     if (screen === "modes")
-      preview = new Run(save.hero, save.charm, selection, networkChoice, regionChoice);
+      preview = new Run(
+        save.hero,
+        save.charm,
+        selection,
+        networkChoice,
+        regionChoice,
+        activeGrowth(save),
+      );
     else if (screen !== "result") run.state = "stats";
     keys.clear();
   }
@@ -6778,6 +7496,7 @@ function finish() {
   }
   save.best = Math.max(save.best, Math.floor(r.t));
   save.bestKills = Math.max(save.bestKills, r.kills);
+  discover(save, r);
   awardBadges(r);
   save.money += r.payout;
   storeSave();
@@ -6809,10 +7528,11 @@ function resultPanel() {
  <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
  <p>首领 ${r.bosses}　·　精英 ${r.eliteKills}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
  <p>宝匣 ${r.trip.opened}　·　奇遇 ${r.trip.completed}　·　购买 ${r.trip.purchases} 件</p>
- <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}）</small></div>
+ <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}${r.growth.yield ? " × " + pct(1 + bonus(r.growth, "yield") / 100) : ""}）</small></div>
+ <p class="foundLine">永久天赋 ${growthPoints(r.growth)} 级　·　新增收集 ${r.newFinds.length} 项${availableGift(save) ? "　·　收集册有奖励可领" : ""}</p>
  <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
  <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>
- <div class="row">${button("换个模式", "modes")}${button("主菜单", "home")}</div>`,
+ <div class="row">${button("换个模式", "modes")}${button("收集册 C", "garden-log", availableGift(save) ? "selected" : "")}${button("主菜单", "home")}</div>`,
     "",
     true,
   );
@@ -7719,7 +8439,7 @@ function heroSheet(i, r) {
 function talentPanel(r) {
   return (
     heroSheet(r.hero, r) +
-    `<p class="help">冒险开局能量 60%，每秒 +2%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
+    `<p class="help">开局能量 ${r.sandbox || r.growth.awaken ? 100 : 60}%，每秒 +2%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
   <p class="help">战斗按 Q 释放大招，按 H 查看本页。推荐卡抽取权重 ×1.5，进化卡依然优先。</p>`
   );
 }
@@ -7745,6 +8465,279 @@ function useUltimate() {
   if (screen !== "play") return;
   if (castUltimate(run)) updateUltimate(run);
   else if (!run.heroState.left) run.message("能量 " + chargeText(run) + " · 击败敌人加速蓄能");
+}
+</script>
+    <script>"use strict";
+let treeOrigin = "home",
+  twig = 0,
+  shelf = 0,
+  specimen = 0;
+const wallet = () => '<div class="balance">' + icon("coin") + save.money + "</div>";
+const gardenHelp = (text) =>
+  '<p class="help">' + (persistent ? text : "本地存储不可用，本次变动可能无法保留。") + "</p>";
+function openTree() {
+  treeOrigin = screen;
+  if (screen === "play") {
+    keys.clear();
+    run.state = "pause";
+    writeSlot();
+  }
+  treePanel(0);
+}
+function leaveTree() {
+  if (treeOrigin === "play") return resume();
+  if (treeOrigin === "pause") {
+    screen = "play";
+    return pause();
+  }
+  home();
+}
+function treeColumn(g, i, ranks) {
+  const nodes = talents.slice(i * 4, i * 4 + 4);
+  const bars = nodes
+    .map((n, j) => {
+      const level = ranks[n.id],
+        active = n.requires.every((id) => ranks[id]);
+      const pips = n.costs.map((_, k) => '<i class="' + (k < level ? "lit" : "") + '"></i>').join("");
+      return button(
+        icon(n.icon) + "<span>" + n.name + "</span><small>" + pips + "</small>",
+        "garden-node" + (4 * i + j),
+        "bud bud" +
+          j +
+          (level ? " grown" : "") +
+          (active ? "" : " dormant") +
+          (twig === 4 * i + j ? " marked" : ""),
+      );
+    })
+    .join("");
+  return `<div class="grove" style="--tone:${g.tone}">
+    <h3><kbd>${i + 1}</kbd>${g.name}<small>${nodes.reduce((v, n) => v + ranks[n.id], 0)} / 8</small></h3>
+    <div class="branchMap">
+    <svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">
+      ${[1, 2]
+        .map((j) => {
+          const x = j === 1 ? 26 : 74;
+          return `<path class="${ranks[nodes[0].id] ? "lit" : ""}" d="M50 125 V101 H${x} V75"/>
+        <path class="${ranks[nodes[j].id] ? "lit" : ""}" d="M${x} 75 V49 H50"/><path class="${ranks[nodes[1].id] && ranks[nodes[2].id] ? "lit" : ""}" d="M50 49 V25"/>`;
+        })
+        .join("")}
+    </svg>${bars}</div></div>`;
+}
+function treePanel(index) {
+  twig = index;
+  const preview = treeOrigin !== "home",
+    ranks = preview ? run.growth : save.growth,
+    n = talents[twig],
+    level = ranks[n.id],
+    cost = n.costs[level],
+    spent = growthSpent(ranks);
+  const missing = n.requires.filter((key) => !ranks[key]).map((key) => talentById[key].name);
+  const status = missing.length
+    ? "前置未满足"
+    : !cost
+      ? "已满级"
+      : cost > save.money
+        ? "还差 " + (cost - save.money) + " 金币"
+        : "升级 · " + cost + " 金币";
+  const fmtLevel = (v) => "+" + Number((v * n.step).toFixed(2)) + n.unit;
+  const hint = preview
+    ? n.id === "rebirth" && run.usedBud
+      ? "本局复生已使用"
+      : run.sandbox
+        ? "沙盒固定为零天赋"
+        : "本局沿用开局时的天赋"
+    : missing.length
+      ? "先将" + missing.join("和") + "升到 1 级"
+      : level
+        ? "已投入 " + n.costs.slice(0, level).reduce((a, b) => a + b, 0) + " 金币"
+        : "点亮需要 " + cost + " 金币";
+  panel(
+    "growth",
+    preview ? "本局天赋" : "永久天赋",
+    `
+    ${preview ? "" : wallet()}
+    <div class="gardenMeta"><span>天赋等级 <b>${growthPoints(ranks)} / 24</b></span>累计投入 <b>${spent}</b> 金币${preview ? "" : button("洗点　R", "garden-reset", "", !spent)}</div>
+    <div class="planting">
+      ${groves.map((g, i) => treeColumn(g, i, ranks)).join("")}
+      <aside class="plantInfo" style="--tone:${n.tone}">
+        <div class="badgeArt">${icon(n.icon)}</div>
+        <small>${n.branch} · ${["根基", "分支", "分支", "树冠"][n.pos]}</small>
+        <strong>${n.name}　${level} / ${n.costs.length}</strong>
+        <div class="growthEffect">${n.stat}<b>${fmtLevel(level)}${cost && !preview ? "　→　" + fmtLevel(level + 1) : ""}</b></div>
+        <p>${n.tip || "每级" + n.stat + " " + fmtLevel(1) + "，所有英雄共享。"}</p>
+        <small>${hint}</small>
+        ${preview ? button("返回　T", "garden-close") : button(status, "garden-buy", "primary", !!missing.length || !cost || cost > save.money)}
+      </aside>
+    </div>
+    ${gardenHelp(preview ? "方向键查看详情　·　回到主菜单可更改永久天赋　·　T / Esc 返回" : "1 – 3 选系　·　方向键选择　·　Enter 升级　·　洗点全额返还　·　" + (save.growthOff ? "新冒险天赋已关闭，在模式页按 T 开启" : "仅影响新冒险，模式页按 T 可关闭"))}`,
+    "garden-close",
+  );
+}
+function askRefund() {
+  const value = growthSpent(save.growth);
+  if (!value) return;
+  panel(
+    "refund",
+    "重置全部天赋",
+    `<p>清空三系共 ${growthPoints(save.growth)} 级天赋，返还全部投入。</p>
+    <div class="reward">${icon("coin")} +${value} 金币</div>
+    <p>英雄、初始能力、收集册和已保存的冒险都会保留。</p>
+    <div class="row">${button("取消　Esc", "garden-cancel")}${button("确认洗点　Enter", "garden-confirm", "primary")}</div>`,
+    "garden-cancel",
+    true,
+  );
+}
+function shelfCols(i) {
+  return [4, 5, 6, 6, 2][i];
+}
+function leaveAlbum() {
+  if (run?.settled) return resultPanel();
+  home();
+}
+function saveGarden() {
+  storeSave();
+  $("money").textContent = save.money;
+  $("album").classList.toggle("giftReady", !!availableGift(save));
+  sound("select");
+}
+function openAlbum(group = 0, pos = 0) {
+  shelf = (group + collectionGroups.length) % collectionGroups.length;
+  const [title, list] = collectionGroups[shelf];
+  specimen = (pos + list.length) % list.length;
+  const item = list[specimen],
+    got = save.collection[item.key],
+    count = Object.keys(save.collection).length,
+    total = collectionList.length,
+    next = nextGift(save);
+  const tabs = collectionGroups
+    .map(([name, items], i) =>
+      button(
+        name + "　" + items.filter((c) => save.collection[c.key]).length + "/" + items.length,
+        "garden-tab" + i,
+        i === shelf ? "selected" : "",
+      ),
+    )
+    .join("");
+  const cells = list
+    .map((c, i) =>
+      button(
+        icon(c.icon) + "<span>" + c.name + "</span>",
+        "garden-item" + i,
+        "sample" +
+          (run?.newFinds.includes(c.key) ? " found" : "") +
+          (save.collection[c.key] ? " inked" : "") +
+          (i === specimen ? " marked" : ""),
+      ),
+    )
+    .join("");
+  const stages = giftLevels
+    .map(
+      ([n, gold]) =>
+        `<div class="${save.claimed.includes(n) ? "collected" : count >= n ? "available" : ""}"><b>${n} 项</b><small>${save.claimed.includes(n) ? "已领取" : icon("coin") + " " + gold}</small></div>`,
+    )
+    .join("");
+  const extra = shelf === 1 ? "首次出现约 " + fieldNotes[specimen][0] + "。" : "";
+  panel(
+    "album",
+    "森林收集册",
+    `
+    ${wallet()}
+    <div class="row tabs shelfTabs">${tabs}</div>
+    <div class="archive">
+      <div class="shelf group${shelf}" style="--cols:${shelfCols(shelf)}">${cells}</div>
+      <aside class="plantInfo" style="--tone:${got ? "#96f6b9" : "#ffdb7b"}">
+        <div class="badgeArt">${icon(item.icon)}</div>
+        <small>${item.group || title}　·　${run?.newFinds.includes(item.key) ? "本局新收集" : got ? "已收集" : "待收集"}</small>
+        <strong>${item.name}</strong>
+        <p>${item.desc}</p>
+        <div class="clue">${extra}${item.hint}</div>
+      </aside>
+    </div>
+    <div class="prizeTrack"><strong>${count} / ${total}<small>总进度</small></strong>${stages}
+    ${button(next ? (count >= next[0] ? "领奖　Enter" : "还差 " + (next[0] - count) + " 项") : "全部领取", "garden-gift" + next?.[0], "primary", !availableGift(save))}</div>
+    ${gardenHelp("Q / E 或 1 – 5 切换分类　·　方向键选择　·　正式冒险存档或结算时记录　·　C / Esc 返回")}`,
+    "garden-back",
+  );
+}
+function gardenAction(id) {
+  if (screen === "result" && id === "log" && !run.sandbox) {
+    const latest = run.newFinds.at(-1);
+    const tab = collectionGroups.findIndex(([, items]) => items.some((c) => c.key === latest));
+    return tab < 0
+      ? openAlbum()
+      : openAlbum(
+          tab,
+          collectionGroups[tab][1].findIndex((c) => c.key === latest),
+        );
+  }
+  if (screen === "album" && id === "back") return leaveAlbum();
+  if (screen === "album") {
+    if (id.startsWith("tab")) return openAlbum(+id.slice(3));
+    if (id.startsWith("item")) return openAlbum(shelf, +id.slice(4));
+    if (id.startsWith("gift") && claimGift(save, +id.slice(4))) {
+      saveGarden();
+      openAlbum(shelf, specimen);
+    }
+    return;
+  }
+  if (screen === "refund") {
+    if (id === "confirm" && refundGrowth(save)) {
+      saveGarden();
+    }
+    return treePanel(twig);
+  }
+  if (screen !== "growth") return;
+  if (id === "close") return leaveTree();
+  if (id.startsWith("node")) return treePanel(+id.slice(4));
+  if (treeOrigin !== "home") return;
+  if (id === "reset") return askRefund();
+  if (id === "buy" && buyTalent(save, talents[twig].id)) {
+    saveGarden();
+    treePanel(twig);
+  }
+}
+function gardenKey(k) {
+  const enter = k === "Enter" || k === "NumpadEnter",
+    digit = /^(Digit|Numpad)[1-5]$/.test(k) ? +k.at(-1) : 0;
+  if (screen === "refund") {
+    if (k === "Escape" || enter) gardenAction(enter ? "confirm" : "cancel");
+    return;
+  }
+  if (screen === "album") {
+    if (k === "Escape" || k === "KeyC") return leaveAlbum();
+    if (enter) return gardenAction("gift" + nextGift(save)?.[0]);
+    if (digit) return openAlbum(digit - 1);
+    if (k === "KeyQ" || k === "KeyE") return openAlbum(shelf + (k === "KeyE" ? 1 : -1));
+    const shift = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -shelfCols(shelf),
+      ArrowDown: shelfCols(shelf),
+    }[k];
+    if (shift) {
+      const len = collectionGroups[shelf][1].length;
+      let next = specimen + shift;
+      if (k === "ArrowDown" && next >= len) next = specimen % shelfCols(shelf);
+      if (k === "ArrowUp" && next < 0)
+        next = specimen + Math.floor((len - 1 - specimen) / shelfCols(shelf)) * shelfCols(shelf);
+      return openAlbum(shelf, next);
+    }
+    return;
+  }
+  if (k === "Escape" || k === "KeyT") return leaveTree();
+  if (enter) return gardenAction("buy");
+  if (k === "KeyR") return gardenAction("reset");
+  if (digit && digit <= 3) return treePanel((digit - 1) * 4);
+  const { tree, pos } = talents[twig],
+    root = tree * 4;
+  if (k === "ArrowUp") return treePanel(root + [1, 3, 3, 0][pos]);
+  if (k === "ArrowDown") return treePanel(root + [3, 0, 0, 1][pos]);
+  if (k === "ArrowRight" || k === "ArrowLeft") {
+    const d = k === "ArrowRight" ? 1 : -1;
+    if (pos === 1 || pos === 2)
+      return treePanel((twig + d * (pos === (d === 1 ? 1 : 2) ? 1 : 3) + 12) % 12);
+    treePanel((twig + d * 4 + 12) % 12);
+  }
 }
 </script>
     <script>"use strict";
@@ -7780,6 +8773,7 @@ if (!save.records.normal) {
   if (save.wins && !save.badges.includes("clear")) save.badges.push("clear");
 }
 save.records.normal ??= { best: save.best, kills: save.bestKills, wins: save.wins, round: 0 };
+initGrowth(save);
 function storeSave() {
   try {
     localStorage.setItem(saveKey, JSON.stringify(save));
@@ -7838,6 +8832,13 @@ document.querySelectorAll("[data-icon]").forEach((e) => (e.innerHTML = icon(e.da
 function updateMenu() {
   refreshContinue();
   $("money").textContent = save.money;
+  $("album").classList.toggle("giftReady", !!availableGift(save));
+  $("album").title =
+    "已收集 " +
+    Object.keys(save.collection).length +
+    " / " +
+    collectionList.length +
+    (availableGift(save) ? " · 有奖励可领取" : "");
   $("badges").innerHTML =
     icon("cup") + "成就 " + save.badges.length + "/" + badges.length + " <kbd>A</kbd>";
   $("best").textContent =
@@ -7874,7 +8875,15 @@ function start(restored = null, sandbox = false, hero = save.hero) {
   $("hud").hidden = false;
   screen = "play";
   run =
-    restored ?? new Run(hero, save.charm, sandbox ? selection : save.mode, networkChoice, regionChoice);
+    restored ??
+    new Run(
+      hero,
+      save.charm,
+      sandbox ? selection : save.mode,
+      networkChoice,
+      regionChoice,
+      sandbox ? undefined : activeGrowth(save),
+    );
   regionChoice = run.trip.region;
   networkChoice = !!run.net;
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
@@ -8062,7 +9071,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招　·　H 天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招<br>H 英雄天赋　·　T 永久天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -8078,6 +9087,12 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id === "growthSwitch" && screen === "modes") {
+    save.growthOff = !save.growthOff;
+    storeSave();
+    return modePanel(selection);
+  }
+  if (id.startsWith("garden-")) return gardenAction(id.slice(7));
   if (id === "atlas") return atlasPanel();
   if (id.startsWith("trip-")) return tripAction(id.slice(5));
   if (id.startsWith("region")) {
@@ -8188,6 +9203,8 @@ $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
 $("profile").onclick = () => stats();
+$("growth").onclick = () => openTree();
+$("album").onclick = () => openAlbum();
 $("heroes").onclick = () => showHeroes();
 $("ultimate").onclick = useUltimate;
 $("book").onclick = () => showBook();
@@ -8250,6 +9267,12 @@ document.addEventListener("keydown", (e) => {
     if (k === "Enter") return run?.sandbox ? guideAction("guide-call0") : closeGuide();
     return;
   }
+  if (["growth", "refund", "album"].includes(screen) && !["KeyM", "KeyF"].includes(k))
+    return gardenKey(k);
+  if (k === "KeyT" && screen === "modes") return action("growthSwitch");
+  if (k === "KeyT" && ["home", "play", "pause"].includes(screen)) return openTree();
+  if (k === "KeyC" && screen === "home") return openAlbum();
+  if (k === "KeyC" && screen === "result" && !run.sandbox) return gardenAction("log");
   if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
   if (k === "KeyH" && screen === "home") return showHeroes();
   if (k === "KeyH" && ["play", "lab", "pause"].includes(screen)) return stats(4);
