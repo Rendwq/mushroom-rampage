@@ -182,7 +182,8 @@ const modes = {
     speed: 1.08,
     spawn: 1.12,
     coins: 1.5,
-    desc: "怪潮更密集，精英结伴出现。击败精英可获得更多宝箱。",
+    kingScale: 1.35,
+    desc: "双精英、密集怪潮。树王在难度加成后额外增加 35% 生命。",
   },
   nightmare: {
     name: "噩梦",
@@ -193,7 +194,8 @@ const modes = {
     speed: 1.12,
     spawn: 1.2,
     coins: 2,
-    desc: "双精英和强化怪潮。血月从第 30 秒开始落下诅咒，及时躲开红圈。",
+    kingScale: 1.7,
+    desc: "双精英，30 秒起躲避血月红圈。树王额外增加 70% 生命。",
   },
   endless: {
     name: "无尽",

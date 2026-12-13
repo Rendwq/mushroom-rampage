@@ -17,7 +17,11 @@ const source = [
 ]
   .map((file) => fs.readFileSync(__dirname + "/" + file, "utf8"))
   .join("\n");
-vm.runInNewContext(source + "\n" + [trialChecks, tests, simulate].join("\n") + "\ntests()", {
+if (process.argv.includes("--balance") || process.argv.includes("--soak")) {
+  // Run the full matrix with native built-ins. The driver only sees the local game sources.
+  const driver = fs.readFileSync(__dirname + "/balance.cjs", "utf8");
+  vm.compileFunction(source + "\n" + driver, ["assert", "sound"])(assert, () => {});
+} else vm.runInNewContext(source + "\n" + [trialChecks, tests, simulate].join("\n") + "\ntests()", {
   assert,
   console,
   sound() {},
@@ -254,6 +258,18 @@ function tests() {
     easy.enemies[0].hp < hard.enemies[0].hp && hard.enemies[0].dmg < nightmare.enemies[0].dmg,
   );
   assert.equal(easy.regen, 1);
+  for (const g of [easy, hard, nightmare]) {
+    const base = types[9][2] * modes[g.mode].hp;
+    assert.ok(Math.abs(g.spawn(9).max - base * (modes[g.mode].kingScale || 1)) < 1e-6);
+    const raw = JSON.parse(encodeRun(g, "play"));
+    assert.equal(decodeRun(JSON.stringify(raw)).kingScale, g.kingScale);
+    raw.version = 7;
+    delete raw.data.kingScale;
+    assert.equal(decodeRun(JSON.stringify(raw)).spawn(9).max, base);
+    g.enemies.pop();
+  }
+  const classic = trialRun(trialSpec("life"));
+  assert.equal(classic.spawn(9).max, types[9][2] * modes.hard.hp);
   nightmare.gold = 75;
   assert.equal(nightmare.payout, 150);
   nightmare.tick = 1799;

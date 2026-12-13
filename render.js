@@ -156,7 +156,7 @@ function render(run) {
   const g = ctx,
     cam = run.camera,
     t = run.t,
-    s = run.shake;
+    s = display.clear ? 0 : run.shake;
   g.save();
   g.translate(
     -cam.x + Math.round((Math.random() - 0.5) * s),
@@ -276,7 +276,7 @@ function render(run) {
         e.y + bounce * 2 - 4,
         r * 2.55,
         Number(bounce > 0) + (e.boss ? 2 * (e.phase - 1) : 0),
-        e.flash > 0,
+        !display.clear && e.flash > 0,
       );
       g.globalAlpha = 1;
       if (e.elite) drawAffix(e);
@@ -316,7 +316,7 @@ function render(run) {
     -7 + (run.walk ? 3 * Math.sin(t * 20) : Math.sin(t * 4)),
     54,
     Number(run.walk && Math.sin(t * 20) > 0),
-    run.hurt > 0.14,
+    !display.clear && run.hurt > 0.14,
   );
   g.restore();
   if (run.t < 8) {
@@ -337,6 +337,7 @@ function render(run) {
     }
   for (const f of run.effects)
     if (visible(f) || f.type === "arc") {
+      if (display.clear && (f.type === "bit" || f.type === "num" || f.type === "ring")) continue;
       const a = f.life / f.total;
       g.globalAlpha = Math.min(1, a * 2);
       switch (f.type) {
@@ -360,6 +361,10 @@ function render(run) {
           g.fillText(f.text, f.x - 10, f.y - 17);
           break;
         case "arc": {
+          if (display.clear) {
+            line(f, f.vx, f.vy, "#a8edff91", 2);
+            break;
+          }
           let prev = f;
           for (let i = 1; i <= 6; i++) {
             let x = f.x + ((f.vx - f.x) * i) / 6 + (i === 6 ? 0 : Math.sin(f.y + i * 4) * 15),
@@ -380,10 +385,47 @@ function render(run) {
           break;
       }
     }
+  // Redraw danger boundaries above damage text and swarms when the player is inside.
+  g.globalAlpha = 1;
+  drawFooting(run);
   g.restore();
-  if (run.hurt > 0) {
+  if (!display.clear && run.hurt > 0) {
     g.fillStyle = "rgba(255,45,52," + run.hurt * 0.64 + ")";
     g.fillRect(0, 0, 1280, 720);
+  }
+}
+
+function drawFooting(r) {
+  const g = ctx;
+  let danger = false;
+  const warn = (p, outer, inner, at) => {
+    if (at <= r.tick) return;
+    const d2 = distance2(p, r);
+    if (d2 < inner * inner || d2 > outer * outer) return;
+    danger = true;
+    const urgent = at - r.tick <= 30 * r.clockRate;
+    circle(p, outer, "#42182ddd", 7);
+    g.setLineDash([12, 6]);
+    circle(p, outer, urgent ? "#fff59b" : "#ffba93", 4);
+    g.setLineDash([]);
+    if (inner) circle(p, inner, "#85ffbb", 4);
+  };
+  for (const h of r.hazards) warn(h, h.radius, h.inner, h.at);
+  if (r.curse) warn(r.curse, r.curse.r, 0, r.curse.at);
+  if (r.trip.region === "forge" && r.tick % 480 >= 375) {
+    const forge = inField(r);
+    if (forge) warn(forge, FIELD_RADIUS, 0, r.tick + 480 - r.tick % 480);
+  }
+  if (!danger && !display.clear && r.hp > r.maxHP / 4) return;
+  const color = danger ? "#ffde61" : r.hp <= r.maxHP / 4 ? "#ff9078" : "#b7ffde";
+  for (const dx of [-1, 1]) for (const dy of [-1, 1]) {
+    const x = Math.round(r.x) + dx * 30, y = Math.round(r.y) - 5 + dy * 30;
+    g.fillStyle = "#071322";
+    g.fillRect(x + dx * 2, y + dy * 2, -dx * 15, -dy * 7);
+    g.fillRect(x + dx * 2, y + dy * 2, -dx * 7, -dy * 15);
+    g.fillStyle = color;
+    g.fillRect(x, y, -dx * 11, -dy * 3);
+    g.fillRect(x, y, -dx * 3, -dy * 11);
   }
 }
 
@@ -610,4 +652,50 @@ function drawAffix(e) {
   g.strokeText(name, e.x, e.y - e.r - 24);
   g.fillText(name, e.x, e.y - e.r - 24);
   g.restore();
+}
+
+// A region-specific keepsake for the adventure results.
+function drawPodium(r) {
+  const g = $("podium").getContext("2d"),
+    bg = terrain(r.trip.region);
+  const won = r.state === "win";
+  g.imageSmoothingEnabled = false;
+  if (bg.width)
+    g.drawImage(
+      bg,
+      bg.width * 0.27,
+      bg.height * 0.35,
+      bg.width * 0.26,
+      bg.height * 0.29,
+      0,
+      0,
+      300,
+      188,
+    );
+  const shade = g.createRadialGradient(150, 90, 20, 150, 90, 157);
+  shade.addColorStop(0, won ? "#ffdf7390" : "#95efdd6e");
+  shade.addColorStop(1, "#061823bd");
+  g.fillStyle = shade;
+  g.fillRect(0, 0, 300, 188);
+  if (won) {
+    g.fillStyle = "#fff38c25";
+    for (let j = 0; j < 16; j++) {
+      const a = (TAU * j) / 16;
+      g.beginPath();
+      g.moveTo(150, 93);
+      for (const b of [a, a + 0.16]) g.lineTo(150 + 200 * Math.cos(b), 93 + 200 * Math.sin(b));
+      g.fill();
+    }
+    for (let i = 0; i < 50; i++) {
+      g.fillStyle = ["#ffe777", "#ff896a", "#94ffba", "#98eafa"][i % 4];
+      g.fillRect((i * 103 + 13) % 300, (i * i * 23 + i * 17 + 7) % 188, 4, i % 2 ? 6 : 3);
+    }
+  }
+  const draw = (name, x, y, w) => g.drawImage(sprite(name), x - w / 2, y - w / 2, w, w);
+  g.fillStyle = "#081a24a1";
+  g.fillRect(90, 143, 120, 14);
+  draw(heroes[r.hero].icon, 150, 99, 116);
+  draw(won ? "crown" : regions[r.trip.region].icon, 150, 26, 42);
+  draw(won ? "cup" : "chest", 54, 120, 54);
+  draw(r.net ? "colony" : "crystal", 248, 125, 46);
 }

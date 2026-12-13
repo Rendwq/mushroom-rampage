@@ -35,6 +35,7 @@ initGrowth(save);
 function storeSave() {
   try {
     localStorage.setItem(saveKey, JSON.stringify(save));
+    persistent = true;
   } catch {
     persistent = false;
   }
@@ -147,6 +148,8 @@ function start(restored = null, sandbox = false, hero = save.hero, freshTrial = 
     networkChoice = !!run.net;
   }
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
+  slotWarning = "";
+  ownsSlot = !!restored && !freshTrial;
   if (sandbox) chargeHero(run, fullCharge);
   initUltimate(run);
   $("lab").hidden = !sandbox;
@@ -164,7 +167,6 @@ function start(restored = null, sandbox = false, hero = save.hero, freshTrial = 
     else if (run.state === "relic") relicPanel();
     else pause();
   } else if (!writeSlot()) {
-    if (!run.trial) clearSlot();
     run.message(checkpointStatus);
   }
 }
@@ -198,6 +200,8 @@ function button(label, action, cls = "", disabled = false) {
 }
 function drawHUD() {
   const r = run;
+  $("storageWarn").hidden = !slotWarning;
+  $("storageWarn").textContent = slotWarning;
   drawRadar(r);
   updateUltimate(r);
   $("hp").firstElementChild.style.width = (100 * r.hp) / r.maxHP + "%";
@@ -248,12 +252,15 @@ function drawHUD() {
   $("kills").textContent = r.kills;
   $("dash").lastElementChild.textContent =
     r.cool > 0 ? "冲刺 " + (r.cool / r.clockRate).toFixed(1) + " 秒" : "空格  冲刺";
+  $("dash").className = r.cool > 0 ? "charging" : "ready";
+  $("dash").style.setProperty("--charged", pct(clamp(1 - r.cool / r.dashCD, 0, 1)));
   const boss = r.enemies.find((e) => e.boss && e.cast) || r.enemies.find((e) => e.boss);
   $("boss").hidden = !boss;
   if (boss) {
     $("boss").firstElementChild.textContent =
       boss.name + "　" + stageNames[boss.phase - 1] + "　" + Math.ceil(boss.hp);
     $("boss").classList.toggle("furious", boss.phase === 3);
+    $("cast").classList.toggle("imminent", boss.finishAt - r.tick <= 30 * r.clockRate);
     $("cast").textContent = boss.cast
       ? casts[boss.cast][0] +
         "　·　" +
@@ -266,9 +273,7 @@ function drawHUD() {
   }
   $("toast").hidden = !!boss?.cast || r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
-  $("tips").hidden = r.t > 13 || !!boss || !event.hidden || !$("interact").hidden;
-  $("tips").innerHTML =
-    "<kbd>WASD</kbd> 移动　<kbd>Q</kbd> 大招　<kbd>H</kbd> 天赋　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
+  drawGuidance(r, boss, event);
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -345,8 +350,13 @@ function pause() {
       "　击败 " +
       run.kills +
       (run.trial ? "　首领 " + run.bosses : "　金币 " + run.payout) +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招<br>H 英雄天赋　·　T 永久天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招<br>V 地图　·　E 互动　·　H 英雄　·　T 天赋　·　G 魔物</p>' +
+      (slotWarning ? '<p class="saveError">' + slotWarning + '</p>' : '') +
+      '<div class="row">' +
       button(run.trial ? "继续试炼" : "继续冒险", "resume", "primary") +
+      button("冒险指南　F1", "manual") +
+      '</div><div class="row">' +
+      button("清爽画面　K　" + (display.clear ? "开" : "关"), "help-clear", display.clear ? "selected" : "") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
       button("保存并退出", "saveExit") +
@@ -361,6 +371,8 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id === "manual") return openManual();
+  if (id.startsWith("help-")) return manualAction(id.slice(5));
   if (id.startsWith("arena-")) return arenaAction(id.slice(6));
   if (id === "growthSwitch" && screen === "modes") {
     save.growthOff = !save.growthOff;
@@ -466,6 +478,7 @@ async function full() {
   } catch {}
 }
 $("guide").onclick = () => openGuide();
+$("manual").onclick = () => openManual();
 $("badges").onclick = badgePanel;
 $("continue").onclick = () => {
   const slot = readSlot();
@@ -518,9 +531,12 @@ document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.code;
   if (e.target.tagName === "SELECT" && !["Escape", "F2", "Tab"].includes(k)) return;
-  if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
+  if (k === "Space" || k === "Tab" || k === "Enter" || k === "F1" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "manual" && !["KeyM","KeyF"].includes(k)) return manualKey(k);
+  if (["home", "play", "pause", "modes"].includes(screen) && k === "F1") return openManual();
+  if (["play", "pause"].includes(screen) && k === "KeyK") return toggleDisplay("clear");
   if (screen === "home" && k === "KeyJ") return openArena();
   if (["arena", "trialReplace"].includes(screen) && !["KeyM", "KeyF"].includes(k))
     return arenaKey(k);
@@ -694,6 +710,7 @@ function frame(now) {
   } else {
     acc = 0;
     if (screen === "home") homeFrame(now / 1000);
+    if (screen === "manual") paintLesson(now / 1000);
   }
   requestAnimationFrame(frame);
 }

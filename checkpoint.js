@@ -4,13 +4,15 @@ const slotKey = "mushrun.adventure.v1";
 const entityKinds = { enemies: "mob", shots: "shot", loot: "loot", meteors: "meteor", fog: "fog" };
 const playable = ["play", "draft", "relic", "visit"];
 let checkpointStatus = "",
+  ownsSlot = false,
+  slotWarning = "",
   nextCheckpoint = 0;
 
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
   if (r.trial) data.wantDash = !!wantDash;
-  return JSON.stringify({ version: 7, data }, (_, value) =>
+  return JSON.stringify({ version: 8, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -23,7 +25,7 @@ function decodeRun(raw) {
     if (!ok) throw new Error("存档数据不完整");
   };
   validate(
-    [1, 2, 3, 4, 5, 6, 7].includes(version) &&
+    [1, 2, 3, 4, 5, 6, 7, 8].includes(version) &&
       d &&
       !d.sandbox &&
       !d.settled &&
@@ -210,6 +212,8 @@ function decodeRun(raw) {
   );
   d.growth = ranks;
   if (version < 7) d.trial = null;
+  if (version < 8) d.kingScale = 1;
+  validate(d.kingScale === 1 || (!d.trial && d.kingScale === modes[d.mode].kingScale));
   d.queenSlain = !!d.queenSlain;
   validate(d.trial === null || validTrial(d));
   const r = new Run(d.hero, d.charm, d.mode);
@@ -251,15 +255,18 @@ function writeSlot() {
   if (!playable.includes(phase) && phase !== "pause") return false;
   nextCheckpoint = run.tick + 300;
   try {
-    if (!run.trial && discover(save, run)) storeSave();
+    if (!run.trial && (discover(save, run) || !persistent)) storeSave();
     localStorage.setItem(
       run.trial ? trialSlotKey : slotKey,
       encodeRun(run, phase === "pause" ? "play" : phase),
     );
+    ownsSlot = true;
     checkpointStatus = "";
+    slotWarning = !run.trial && !persistent ? "永久进度未保存，请检查本地存储" : "";
     return true;
   } catch {
     checkpointStatus = "存档失败，请检查浏览器存储空间";
+    slotWarning = checkpointStatus;
     return false;
   }
 }

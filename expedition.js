@@ -240,7 +240,7 @@ function tripStep(r) {
     field.ready = r.tick + 840;
     r.inv = Math.max(r.inv, 3);
     r.ring(field, FIELD_RADIUS, "#80f6ff");
-    r.message("月辉晶泉 · 无敌 3 秒");
+    r.message("月辉晶泉 · 无敌 " + 3 / r.clockRate + " 秒");
   }
   if (t.region === "forge" && r.tick % 480 === 0) {
     for (const f of t.fields)

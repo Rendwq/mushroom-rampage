@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.9 · 无尽试炼</title>
+    <title>蘑菇大暴走 V1.0 · 蘑菇传说</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>无尽试炼　V0.9</div>
+        <div class="version"><i data-icon="crown"></i>蘑菇传说　V1.0</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -34,6 +34,7 @@
         <div class="hint"><kbd>Enter</kbd> 确认　<kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>F</kbd> 全屏</div>
       </div>
       <div id="tools">
+        <button id="manual"><i data-icon="compass"></i>冒险指南 <kbd>F1</kbd></button>
         <button id="guide"><i data-icon="queen"></i>魔物图鉴 <kbd>G</kbd></button>
         <button id="badges" title="冒险成就 (A)"></button>
         <div id="purse"><i data-icon="coin"></i><span id="money"></span></div>
@@ -51,6 +52,8 @@
           <b id="level"></b>
         </div>
         <div id="timer"></div>
+        <div id="objective" hidden><img alt=""><span></span><b></b><div></div></div>
+        <div id="storageWarn" hidden role="status"></div>
         <button id="radar" title="查看区域地图 (V)"><canvas width="320" height="180"></canvas><span></span></button>
         <button id="interact" hidden></button>
         <div id="terrainNote" hidden></div>
@@ -95,6 +98,7 @@
     <script src="roster.js"></script>
     <script src="garden.js"></script>
     <script src="arena.js"></script>
+    <script src="manual.js"></script>
     <script src="ui.js"></script>
   </body>
 </html>

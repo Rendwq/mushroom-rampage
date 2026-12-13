@@ -104,8 +104,12 @@ function drawRadar(r) {
     n = t.nodes[nearbyNode(r)],
     field = inField(r);
   drawMap($("radar").firstElementChild, r, false);
-  $("radar").lastElementChild.innerHTML =
-    "<kbd>V</kbd>" + regions[t.region].name + icon("sand") + t.sand;
+  const label = $("radar").lastElementChild;
+  const marker = t.region + ":" + t.sand;
+  if (label.dataset.marker !== marker) {
+    label.dataset.marker = marker;
+    label.innerHTML = "<kbd>V</kbd>" + regions[t.region].name + icon("sand") + t.sand;
+  }
   $("interact").hidden = !n || (n.kind === "gate" && t.gateReady > r.tick);
   if (n)
     $("interact").innerHTML =

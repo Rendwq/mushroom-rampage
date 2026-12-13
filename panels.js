@@ -196,10 +196,10 @@ function finish() {
     } catch {
       r.rankError = true;
     }
-    clearSlot(trialSlotKey);
+    if (ownsSlot) clearSlot(trialSlotKey);
     return resultPanel();
   }
-  clearSlot();
+  if (ownsSlot) clearSlot();
   keys.clear();
   const won = r.state === "win";
   const record = (save.records[recordKey(r.mode, !!r.net, r.trip.region)] ??= {
@@ -245,20 +245,30 @@ function resultPanel() {
     );
   panel(
     "result",
-    r.state === "win" ? "森林重见光明" : r.state === "end" ? "冒险结束" : "蘑菇倒下了",
+    r.state === "win" ? {forest:"森林重见光明",cave:"晶窟再现月辉",forge:"遗城重燃星火"}[r.trip.region] : r.state === "end" ? "冒险结束" : "蘑菇倒下了",
     `
+ <div class="finale">
+ <section class="portrait">
+ <canvas id="podium" width="300" height="188"></canvas>
+ <h3>${heroes[r.hero].name}　Lv.${r.level}</h3>
+ <p>${r.focus ? reactions[r.focus].name : heroes[r.hero].talent}</p>
+ <div>${Object.keys(catalog).filter(id=>r.l[id]).sort((a,b)=>r.l[b]-r.l[a]).slice(0,5).map(id=>'<span title="'+catalog[id].name+'">'+icon(catalog[id].icon)+'<b>'+r.l[id]+'</b></span>').join("")}</div>
+ </section>
+ <section class="outcome">
  <p>${regions[r.trip.region].name}　·　${modeLabel(r)}　·　${r.newRecord ? "刷新模式纪录！" : "本局战报"}</p>
  <div class="stat">生存 ${fmt(r.t)}　等级 ${r.level}　击败 ${r.kills}</div>
  <p>首领 ${r.bosses}　·　精英 ${r.eliteKills}　·　祭坛 ${r.shrines}　·　总伤害 ${scoreText(r.totalDamage)}</p>
  <p>宝匣 ${r.trip.opened}　·　奇遇 ${r.trip.completed}　·　购买 ${r.trip.purchases} 件</p>
  <div class="reward">${icon("coin")}金币 +${r.payout} <small>（${r.gold} × ${r.rules.coins}${r.growth.yield ? " × " + pct(1 + bonus(r.growth, "yield") / 100) : ""}）</small></div>
  <p class="foundLine">永久天赋 ${growthPoints(r.growth)} 级　·　新增收集 ${r.newFinds.length} 项${availableGift(save) ? "　·　收集册有奖励可领" : ""}</p>
- <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p><p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
+ <p>${persistent ? "当前金币 " + save.money + "　·　累计通关 " + save.wins + " 次" : "本次进度仅保留在当前页面。"}</p>
+ </section></div>
+ <p class="medalReward">${r.earned.length ? "新成就 · " + r.earned.map((name) => "<span>" + name + "</span>").join(" ") : ""}${r.newCharm ? "<br>已解锁初始能力「双生孢子」" : ""}</p>
  <div class="row">${button("再来一局", "start", "primary")}${button("伤害统计", "report")}</div>
  <div class="row">${button("换个模式", "modes")}${button("收集册 C", "garden-log", availableGift(save) ? "selected" : "")}${button("主菜单", "home")}</div>`,
     "",
-    true,
   );
+  drawPodium(r);
 }
 
 function badgePanel() {

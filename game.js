@@ -25,10 +25,16 @@ function clean(arr, done) {
 // 80px cells are rebuilt after movement. Queries never include a defeated enemy.
 class Grid {
   cells = Array.from({ length: 40 * 23 }, () => []);
+  occupied = [];
   rebuild(list) {
-    for (const c of this.cells) c.length = 0;
-    for (const e of list)
-      if (e.hp > 0) this.cells[Math.floor(e.y / 80) * 40 + Math.floor(e.x / 80)].push(e);
+    for (const c of this.occupied) c.length = 0;
+    this.occupied.length = 0;
+    for (const e of list) {
+      if (e.hp <= 0) continue;
+      const cell = this.cells[Math.floor(e.y / 80) * 40 + Math.floor(e.x / 80)];
+      if (!cell.length) this.occupied.push(cell);
+      cell.push(e);
+    }
   }
   near(p, r, fn) {
     const reach = r + 58;
@@ -118,6 +124,7 @@ class Run {
     this.net = network ? newColony() : null;
     this.mode = mode;
     this.rules = modes[mode];
+    this.kingScale = trial ? 1 : this.rules.kingScale ?? 1;
     this.charm = charm;
     this.hero = hero;
     this.l = Object.fromEntries(Object.keys(catalog).map((k) => [k, 0]));
@@ -340,6 +347,7 @@ class Run {
     const depth = Math.max(0, this.round - 1);
     const scale =
       this.rules.hp *
+      (id === "king" ? this.kingScale : 1) *
       (1 + 0.35 * depth + 0.05 * depth ** 2) *
       (boss ? 1 : (1 + Math.min(600, this.t) * 0.004) * (elite ? 6 : 1));
     let e = add(this.enemies, "mob", {
@@ -592,17 +600,21 @@ class Run {
     sound("select");
   }
   pickup() {
+    const radius = this.pickupRadius;
+    const sweep = this.tick % 1200 === 0;
     for (let i = this.loot.length - 1; i >= 0; i--) {
-      const o = this.loot[i],
-        d = Math.sqrt(distance2(this, o));
-      if (o.id === "xp" && this.tick % 1200 === 0 && d < 560) o.pull = true;
+      const o = this.loot[i];
       if (o.dead) continue;
+      const reach = sweep && o.id === "xp" ? Math.max(560, radius) : radius;
+      const d2 = distance2(this, o);
+      if (!o.pull && d2 >= reach * reach) continue;
+      const d = Math.sqrt(d2);
       if (d < 26) {
         o.dead = true;
         this.collect(o);
         continue;
       }
-      if (d < this.pickupRadius) o.pull = true;
+      if (d < reach) o.pull = true;
       if (o.pull) {
         let a = Math.min(1, (750 * STEP) / d);
         o.x += (this.x - o.x) * a;

@@ -163,11 +163,15 @@ function choiceCard(r, id, i) {
     lv = rank(r, id),
     relic = !!relics[id];
   const pair = recipes.find(([e]) => e === id);
+  const unlock = !lv && recipes.find(([, , a, b]) =>
+    (id === a && r.l[b]) || (id === b && r.l[a]));
   const flow = Object.values(reactions).find(
     (c) => c.pair.includes(id) && c.pair.every((k) => k === id || r.l[k]),
   );
   const name =
-    flow && !lv
+    unlock
+      ? "可进化 · " + unlock[1]
+      : flow && !lv
       ? "共鸣 · " + flow.name
       : pair
         ? "进化解锁"
