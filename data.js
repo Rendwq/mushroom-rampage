@@ -39,7 +39,14 @@ const specials = [
   ["revive", "不死之花", 3, 1, "倒下时复活一次，恢复全部生命。", "flower"],
 ];
 const recipes = [
-  ["meteor", "陨石火雨", "fire", "bomb", "火焰孢子进化。每轮连续落下三颗陨石，扩大爆炸范围。", "fire"],
+  [
+    "meteor",
+    "陨石火雨",
+    "fire",
+    "bomb",
+    "火焰孢子进化。每轮连续落下三颗陨石，扩大爆炸范围。",
+    "fire",
+  ],
   ["storm", "雷暴领域", "bolt", "crystal", "闪电扩展至全屏，额外跳跃 10 次。", "bolt"],
   ["freeze", "绝对零度", "ice", "cold", "光环冻结普通敌人，首领受到强力减速。", "ice"],
   ["wheel", "风暴之轮", "leaf", "boots", "叶片数量翻倍，环绕半径增加 50%。", "leaf"],
@@ -116,13 +123,16 @@ const drops = {
   bomb: "森林净化",
   chest: "宝箱 · 金币 +10，经验 +50%",
 };
-const choose = (a) => a[Math.floor(Math.random() * a.length)];
-function draft(level, avoid = [], hero) {
+const choose = (a, rng = Math.random) => a[Math.floor(rng() * a.length)];
+function draft(level, avoid = [], hero, rng = Math.random, singleLife = false) {
   const full = (id) => (level[id] || 0) >= catalog[id].max;
   const eligible = recipes.filter(([id, , a, b]) => level[a] && level[b] && !full(id)).map((r) => r[0]);
   const result = eligible.slice(0, 3);
   const pool = Object.values(catalog).filter(
-    (c) => !["进化", "基础", "神器"].includes(c.group) && !full(c.id),
+    (c) =>
+      !["进化", "基础", "神器"].includes(c.group) &&
+      !full(c.id) &&
+      !(singleLife && c.id === "revive"),
   );
   if (!pool.some((c) => c.attack)) pool.push(catalog.force);
   if (pool.length < 3) for (const [id] of base) if (!pool.includes(catalog[id])) pool.push(catalog[id]);
@@ -133,7 +143,7 @@ function draft(level, avoid = [], hero) {
       (heroes[hero]?.picks.includes(c.id) ? 1.5 : 1) *
       (level[c.id] ? 1.4 : 1) *
       (avoid.includes(c.id) ? 0.06 : 1);
-    let roll = Math.random() * options.reduce((s, c) => s + weight(c), 0);
+    let roll = rng() * options.reduce((s, c) => s + weight(c), 0);
     result.push((options.find((c) => (roll -= weight(c)) <= 0) || options[0]).id);
   }
   return result;
@@ -198,7 +208,11 @@ const modes = {
   },
 };
 const relics = {
-  comet: { name: "彗星披风", icon: "dash", desc: "冲刺时在原地释放冲击波，每层造成 90 点基础伤害。" },
+  comet: {
+    name: "彗星披风",
+    icon: "dash",
+    desc: "冲刺时在原地释放冲击波，每层造成 90 点基础伤害。",
+  },
   fang: {
     name: "月牙石",
     icon: "crystal",
@@ -237,7 +251,19 @@ const badges = [
     (r) => recipes.filter(([id]) => r.l[id]).length >= 3,
   ],
   ["clear", "森林守护者", "king", "任一有限模式通关", (r) => r.state === "win"],
-  ["moon", "血月行者", "eyeMob", "噩梦模式通关", (r) => r.mode === "nightmare" && r.state === "win"],
-  ["eternal", "永夜之星", "echo", "无尽模式生存 15 分钟", (r) => r.mode === "endless" && r.t >= 900],
+  [
+    "moon",
+    "血月行者",
+    "eyeMob",
+    "噩梦模式通关",
+    (r) => r.mode === "nightmare" && r.state === "win",
+  ],
+  [
+    "eternal",
+    "永夜之星",
+    "echo",
+    "无尽模式生存 15 分钟",
+    (r) => r.mode === "endless" && r.t >= 900,
+  ],
 ];
 const badgeCharm = charms.push(["双生孢子", 0, "multi"]) - 1;

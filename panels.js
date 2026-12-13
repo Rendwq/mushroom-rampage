@@ -10,7 +10,9 @@ let selection = "normal",
 const pct = (value) => +(100 * value).toFixed(1) + "%";
 const scoreText = (value) => Math.round(value).toLocaleString("zh-CN");
 const modeLabel = (r) =>
-  r.rules.name + (r.net ? " · 菌丝" : "") + (r.round ? " · 第 " + r.round + " 轮" : "");
+  r.trial
+    ? trialLabel(r)
+    : r.rules.name + (r.net ? " · 菌丝" : "") + (r.round ? " · 第 " + r.round + " 轮" : "");
 function modePanel(id = save.mode) {
   selection = id;
   const m = modes[id],
@@ -82,7 +84,7 @@ function statGroup(title, iconId, rows) {
 function overview(r) {
   const l = r.l;
   const shotDmg = r.sporeBase * r.power;
-  const frequency = 1 / (Math.ceil(r.sporePeriod / r.rate / STEP - 1e-9) * STEP);
+  const frequency = r.clockRate / (Math.ceil(r.sporePeriod / r.rate / STEP - 1e-9) * STEP);
   return `<div class="trio">${statGroup("攻击", "spore", [
     ["攻击力", Math.ceil(shotDmg)],
     ["暴击率", pct(r.crit)],
@@ -93,12 +95,17 @@ function overview(r) {
     ["穿透", l.pierce + " 次"],
   ])}${statGroup("生存", "heart", [
     ["当前生命", Math.ceil(r.hp) + " / " + r.maxHP],
-    ["每秒回复", r.regen.toFixed(1)],
+    ["每秒回复", (r.regen * r.clockRate).toFixed(1)],
     ["伤害减免", pct(r.reduction)],
-    ["移动速度", Math.round(r.speed)],
-    ["冲刺冷却", r.dashCD.toFixed(1) + " 秒"],
-    ["抵挡护盾", r.shield ? "就绪" : l.guard ? Math.ceil(r.shieldCD) + " 秒" : "无"],
-    ["复活次数", Number(!!l.revive && !r.usedLife) + Number(!!r.growth.rebirth && !r.usedBud)],
+    ["移动速度", Math.round(r.speed * r.clockRate)],
+    ["冲刺冷却", (r.dashCD / r.clockRate).toFixed(1) + " 秒"],
+    ["抵挡护盾", r.shield ? "就绪" : l.guard ? Math.ceil(r.shieldCD / r.clockRate) + " 秒" : "无"],
+    [
+      "复活次数",
+      r.singleLife
+        ? 0
+        : Number(!!l.revive && !r.usedLife) + Number(!!r.growth.rebirth && !r.usedBud),
+    ],
   ])}${statGroup("增益", "luck", [
     ["伤害倍率", pct(r.power)],
     ["攻速加成", "+" + pct(r.rate - 1)],
@@ -113,7 +120,7 @@ function damageReport(r) {
   const h = heroes[r.hero],
     names = { talent: { name: h.talent, icon: h.icon }, ultimate: { name: h.skill, icon: h.art } };
   const list = Object.entries(r.damageLog).sort((a, b) => b[1] - a[1]);
-  return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.t ? r.totalDamage / r.t : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
+  return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.elapsed ? r.totalDamage / r.elapsed : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
  <div class="bars">${
    list
      .map(([id, n]) => {
@@ -182,6 +189,16 @@ function finish() {
     keys.clear();
     return resultPanel();
   }
+  if (r.trial) {
+    keys.clear();
+    try {
+      r.placement = recordTrial(r);
+    } catch {
+      r.rankError = true;
+    }
+    clearSlot(trialSlotKey);
+    return resultPanel();
+  }
   clearSlot();
   keys.clear();
   const won = r.state === "win";
@@ -209,6 +226,7 @@ function finish() {
 }
 function resultPanel() {
   const r = run;
+  if (r.trial) return trialResult(r);
   if (r.sandbox)
     return panel(
       "result",

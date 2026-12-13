@@ -65,8 +65,8 @@ const hazardColors = {
   stormbolt: "#92ddff",
   burst: "#ff9851",
 };
-function prepareEnemy(e, affix = "") {
-  e.affix = e.elite ? affix || choose(Object.keys(affixes)) : "";
+function prepareEnemy(e, affix = "", rng = Math.random) {
+  e.affix = e.elite ? affix || choose(Object.keys(affixes), rng) : "";
   e.phase = e.boss ? 1 : 0;
   e.cast = "";
   e.finishAt = e.turn = e.landing = e.castPhase = 0;

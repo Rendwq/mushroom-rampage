@@ -85,6 +85,7 @@ class Run {
   totalDamage = 0;
   damageLog = {};
   bosses = 0;
+  queenSlain = false;
   eliteKills = 0;
   webUntil = 0;
   hazards = [];
@@ -99,9 +100,18 @@ class Run {
   usedBud = false;
   defeated = [];
   newFinds = [];
-  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest", growth) {
+  constructor(
+    hero = 0,
+    charm = 0,
+    mode = "normal",
+    network = false,
+    region = "forest",
+    growth,
+    trial = null,
+  ) {
+    this.trial = trial;
     this.growth = readGrowth(growth);
-    this.trip = freshTrip(region);
+    this.trip = freshTrip(region, trial?.seed);
     this.trip.sand += bonus(this.growth, "purse");
     this.rolls += bonus(this.growth, "foresight");
     chargeHero(this, 60 * bonus(this.growth, "awaken"));
@@ -114,8 +124,30 @@ class Run {
     this.l.spore = this.l[heroes[hero].start] = 1;
     if (charm) this.l[charms[charm][2]] = 1;
     this.hp = this.maxHP;
-    for (let i = 0; i < 8; i++) this.spawn(0, false, 130 + i * 27, i * 2.4);
+    if (trial?.id === "rush") {
+      Object.assign(this.l, { spore: 4, multi: 2, rapid: 2, power: 2, regen: 2 });
+      rushDirector(this);
+    } else for (let i = 0; i < 8; i++) this.spawn(0, false, 130 + i * 27, i * 2.4);
     this.grid.rebuild(this.enemies);
+  }
+  random() {
+    if (!this.trial) return Math.random();
+    // Only gameplay advances this stream. Camera shake and particles use Math.random.
+    const t = this.trial;
+    t.rng = (Math.imul(t.rng, 1664525) + 1013904223) >>> 0;
+    return t.rng / 4294967296;
+  }
+  get singleLife() {
+    return this.trial?.id === "life";
+  }
+  get tempo() {
+    return this.sandbox?.speed || this.clockRate;
+  }
+  get clockRate() {
+    return trialSpeed(this.trial?.id);
+  }
+  get elapsed() {
+    return this.t / this.clockRate;
   }
   get maxHP() {
     return Math.round(
@@ -255,7 +287,7 @@ class Run {
     this.xp -= this.need;
     this.level++;
     this.state = "draft";
-    this.cards = draft(this.l, [], this.hero);
+    this.cards = draft(this.l, [], this.hero, () => this.random(), this.singleLife);
     sound("up");
   }
   take(i) {
@@ -290,13 +322,13 @@ class Run {
   reroll() {
     if (this.state === "draft" && !artifactOffer(this) && this.rolls) {
       this.rolls--;
-      this.cards = draft(this.l, this.cards, this.hero);
+      this.cards = draft(this.l, this.cards, this.hero, () => this.random(), this.singleLife);
       sound("select");
     }
   }
   place(e, dist, angle) {
     for (let k = 0; k < 15; k++) {
-      const a = angle ?? Math.random() * TAU;
+      const a = angle ?? this.random() * TAU;
       e.x = clamp(this.x + Math.cos(a) * (dist ?? 705), 42, W - 42);
       e.y = clamp(this.y + Math.sin(a) * (dist ?? 435), 42, H - 42);
       if (distance2(this, e) > (dist ? dist * 0.65 : 390) ** 2) break;
@@ -323,7 +355,7 @@ class Run {
       r: elite ? r * 1.5 : r,
       dmg: dmg * (elite ? 1.6 : 1) * this.rules.damage * (1 + 0.15 * depth),
       xp: elite ? xp * 6 : xp,
-      cd: 1 + Math.random() * 2,
+      cd: 1 + this.random() * 2,
       slow: 0,
       frost: 0,
       flash: 0,
@@ -339,13 +371,14 @@ class Run {
       ax: 0,
       ay: 0,
     });
-    prepareEnemy(e, affix);
+    prepareEnemy(e, affix, () => this.random());
     this.place(e, dist, angle);
     if (boss || elite)
       this.message((boss ? "首领降临 · " : "精英 · " + affixes[e.affix].name + " ") + name);
     return e;
   }
   director() {
+    if (this.trial?.id === "rush") return rushDirector(this);
     if (waves[this.wave + 1] && this.t >= waves[this.wave + 1][0]) {
       const [time] = waves[++this.wave];
       if (
@@ -376,12 +409,16 @@ class Run {
         } else this.spawn(this.round % 2 ? 9 : 8, false, 355);
       }
       if (this.tick % 3600 === 1800 && this.enemies.length < 285)
-        this.spawn(choose([3, 4, 6, 7, 10, 11, 12]), true, 360);
+        this.spawn(
+          choose([3, 4, 6, 7, 10, 11, 12], () => this.random()),
+          true,
+          360,
+        );
     }
     this.spawnClock += rate * STEP * this.rules.spawn;
     while (this.spawnClock >= 1) {
       this.spawnClock--;
-      if (this.enemies.length < 285) this.spawn(choose(list));
+      if (this.enemies.length < 285) this.spawn(choose(list, () => this.random()));
     }
   }
   effect(type, p, color, life, r = 0, text = "", vx = 0, vy = 0) {
@@ -421,15 +458,20 @@ class Run {
     this.gold += Number(this.kills % 15 === 0) + (e.elite ? 4 : 0) + (e.boss ? 30 : 0);
     this.drop(e, "xp", e.xp);
     if (e.elite || e.boss) this.drop(e, "chest");
-    else if (Math.random() < this.dropChance)
-      this.drop(e, choose(["heart", "heart", "magnet", "guard", "bomb", "chest"]));
+    else if (this.random() < this.dropChance)
+      this.drop(
+        e,
+        choose(["heart", "heart", "magnet", "guard", "bomb", "chest"], () => this.random()),
+      );
     if (this.l.seed && this.kills % 15 === 0) this.heal(this.l.seed * 2);
     if (this.l.plague && e.poison > 0) this.cloud(e, 2);
     else if (this.net && this.l.gas && e.infectionUntil > this.tick && !(this.cd.infection > this.t)) {
       this.cloud(e, 1.5);
       this.cd.infection = this.t + 0.4;
     }
-    if (e.type === 9 && this.mode === "endless") {
+    if (e.boss && this.trial?.id === "rush") {
+      rushDefeat(this);
+    } else if (e.type === 9 && this.mode === "endless") {
       this.gold += 50;
       this.message("树王已倒下 · 无尽之夜仍在继续");
     } else if (e.type === 9 && this.state === "play") {
@@ -440,7 +482,7 @@ class Run {
   }
   hit(e, damage, proc = false, source = "spore") {
     if (e.hp <= 0) return;
-    const crit = Math.random() < this.crit,
+    const crit = this.random() < this.crit,
       n = Math.ceil(
         damage *
           this.power *
@@ -499,12 +541,12 @@ class Run {
     }
     this.inv = 0.75;
     if (this.hp <= 0) {
-      if (this.l.revive && !this.usedLife) {
+      if (!this.singleLife && this.l.revive && !this.usedLife) {
         this.usedLife = true;
         this.hp = this.maxHP;
         this.inv = 4;
         this.message("不死之花 · 满血重生");
-      } else if (this.growth.rebirth && !this.usedBud) {
+      } else if (!this.singleLife && this.growth.rebirth && !this.usedBud) {
         this.usedBud = true;
         this.hp = Math.ceil(this.maxHP * 0.3);
         this.inv = 3;
@@ -546,7 +588,7 @@ class Run {
         this.xp += this.need * 0.5;
         break;
     }
-    this.message(drops[o.id]);
+    this.message(this.trial && o.id === "chest" ? "宝箱 · 经验 +50%" : drops[o.id]);
     sound("select");
   }
   pickup() {
@@ -801,7 +843,14 @@ class Run {
       for (let i = 0; i < this.allies; i++) {
         const p = this.orbit(i, true),
           e = this.nearest(p) || target;
-        this.shoot(p, Math.atan2(e.y - p.y, e.x - p.x), 580, 18, i < this.swarm ? "swarm" : "ally", 6);
+        this.shoot(
+          p,
+          Math.atan2(e.y - p.y, e.x - p.x),
+          580,
+          18,
+          i < this.swarm ? "swarm" : "ally",
+          6,
+        );
       }
     }
     for (const [id, period] of [
@@ -810,7 +859,7 @@ class Run {
       ["thorn", 1.6],
     ]) {
       if (!target || !this.ready(id, period)) continue;
-      const casts = 1 + Number(Math.random() < l.echo * 0.3);
+      const casts = 1 + Number(this.random() < l.echo * 0.3);
       for (let cast = 0; cast < casts; cast++) {
         if (id === "bolt")
           this.chain(this, 2 + l.bolt + l.storm * 10, 19 + l.bolt * 6, l.storm ? 1080 : 680);
@@ -881,7 +930,12 @@ class Run {
       this.curse = null;
       if (this.state !== "play") return;
     }
-    if (!this.sandbox?.auto && this.tick % 6000 === 2700 && (this.t < 600 || this.round)) {
+    if (
+      !this.sandbox?.auto &&
+      this.trial?.id !== "rush" &&
+      this.tick % 6000 === 2700 &&
+      (this.t < 600 || this.round)
+    ) {
       const theta = (this.kills * 1.32 + this.t) * 2.4;
       let dx = Math.cos(theta) * 230,
         dy = Math.sin(theta) * 180;
@@ -900,7 +954,7 @@ class Run {
         const pool = Object.keys(relics);
         this.reward = Array.from(
           { length: 3 },
-          () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+          () => pool.splice(Math.floor(this.random() * pool.length), 1)[0],
         );
         sound("up");
       } else if (this.tick >= s.end) {
@@ -950,7 +1004,10 @@ class Run {
     for (const b of this.shots) this.bullet(b);
     clean(this.shots, (b) => b.life <= 0);
     if (this.state === "play") this.pickup();
+    const before = this.enemies.length;
     clean(this.enemies, (e) => e.hp <= 0);
+    // Discard stale grid references before pooled enemies can be reused on the next tick.
+    if (this.trial && before !== this.enemies.length) this.grid.rebuild(this.enemies);
     for (const fx of this.effects) {
       fx.life -= STEP;
       if (fx.type !== "arc" && fx.type !== "impact") {

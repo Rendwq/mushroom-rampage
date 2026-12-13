@@ -119,8 +119,8 @@ function drawRadar(r) {
     notice.textContent = hot
       ? "熔炉 · 伤害 +35%　" + (time / 60).toFixed(1) + " 秒后喷发"
       : r.inv > 0
-        ? "晶泉 · 无敌 " + r.inv.toFixed(1) + " 秒"
-        : "晶泉回充 " + Math.max(0, (field.ready - r.tick) / 60).toFixed(1) + " 秒";
+        ? "晶泉 · 无敌 " + (r.inv / r.clockRate).toFixed(1) + " 秒"
+        : "晶泉回充 " + Math.max(0, (field.ready - r.tick) / 60 / r.clockRate).toFixed(1) + " 秒";
   }
 }
 let atlasFrom = "",

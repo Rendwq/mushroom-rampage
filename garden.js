@@ -76,7 +76,9 @@ function treePanel(index) {
       ? "本局复生已使用"
       : run.sandbox
         ? "沙盒固定为零天赋"
-        : "本局沿用开局时的天赋"
+        : run.trial
+          ? "试炼固定为零天赋"
+          : "本局沿用开局时的天赋"
     : missing.length
       ? "先将" + missing.join("和") + "升到 1 级"
       : level
@@ -191,7 +193,7 @@ function openAlbum(group = 0, pos = 0) {
   );
 }
 function gardenAction(id) {
-  if (screen === "result" && id === "log" && !run.sandbox) {
+  if (screen === "result" && id === "log" && !run.sandbox && !run.trial) {
     const latest = run.newFinds.at(-1);
     const tab = collectionGroups.findIndex(([, items]) => items.some((c) => c.key === latest));
     return tab < 0

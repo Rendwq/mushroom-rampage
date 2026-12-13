@@ -1,5 +1,5 @@
 "use strict";
-// One local slot, independent of unlocks. Rebuild transient rendering and collision data on load.
+// Separate adventure and trial slots. Rebuild rendering and collision data on load.
 const slotKey = "mushrun.adventure.v1";
 const entityKinds = { enemies: "mob", shots: "shot", loot: "loot", meteors: "meteor", fog: "fog" };
 const playable = ["play", "draft", "relic", "visit"];
@@ -9,7 +9,8 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 6, data }, (_, value) =>
+  if (r.trial) data.wantDash = !!wantDash;
+  return JSON.stringify({ version: 7, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -22,7 +23,11 @@ function decodeRun(raw) {
     if (!ok) throw new Error("存档数据不完整");
   };
   validate(
-    [1, 2, 3, 4, 5, 6].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+    [1, 2, 3, 4, 5, 6, 7].includes(version) &&
+      d &&
+      !d.sandbox &&
+      !d.settled &&
+      playable.includes(d.state),
   );
   if (version === 1) {
     d.net = null;
@@ -45,7 +50,9 @@ function decodeRun(raw) {
         typeof net.active === "boolean",
     );
     const cells = net.cells.filter(Boolean);
-    validate(cells.length === net.count && cells.filter((cell) => cell.bloom).length === net.sprouts);
+    validate(
+      cells.length === net.count && cells.filter((cell) => cell.bloom).length === net.sprouts,
+    );
     validate(
       cells.every(
         (c) =>
@@ -202,6 +209,9 @@ function decodeRun(raw) {
       d.newFinds.every((key) => collectionKeys.has(key)),
   );
   d.growth = ranks;
+  if (version < 7) d.trial = null;
+  d.queenSlain = !!d.queenSlain;
+  validate(d.trial === null || validTrial(d));
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;
@@ -209,20 +219,23 @@ function decodeRun(raw) {
     if (typeof r[k] === "number") validate(finite(d[k]));
     r[k] = d[k];
   }
+  if (d.trial) r.wantDash = !!d.wantDash;
   validate(r.focus === "" || Object.hasOwn(reactions, r.focus));
   syncFlow(r);
-  r.queenSlain = !!d.queenSlain;
   r.t = r.tick * STEP;
   r.grid.rebuild(r.enemies);
   return r;
 }
-function readSlot() {
+function readSlot(key = slotKey) {
   checkpointStatus = "";
   try {
-    const raw = localStorage.getItem(slotKey);
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
     try {
-      return decodeRun(raw);
+      const restored = decodeRun(raw);
+      if (!!restored.trial !== (key === trialSlotKey)) throw new Error("存档类型不符");
+      if (restored.trial && restored.trial.attempt <= readBoard(restored.trial).count) return null;
+      return restored;
     } catch {
       checkpointStatus = "存档损坏，无法继续";
       return null;
@@ -238,8 +251,11 @@ function writeSlot() {
   if (!playable.includes(phase) && phase !== "pause") return false;
   nextCheckpoint = run.tick + 300;
   try {
-    if (discover(save, run)) storeSave();
-    localStorage.setItem(slotKey, encodeRun(run, phase === "pause" ? "play" : phase));
+    if (!run.trial && discover(save, run)) storeSave();
+    localStorage.setItem(
+      run.trial ? trialSlotKey : slotKey,
+      encodeRun(run, phase === "pause" ? "play" : phase),
+    );
     checkpointStatus = "";
     return true;
   } catch {
@@ -247,9 +263,9 @@ function writeSlot() {
     return false;
   }
 }
-function clearSlot() {
+function clearSlot(key = slotKey) {
   try {
-    localStorage.removeItem(slotKey);
+    localStorage.removeItem(key);
   } catch {
     checkpointStatus = "无法清除存档";
   }

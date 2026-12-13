@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.8 · 永恒生长</title>
+    <title>蘑菇大暴走 V0.9 · 无尽试炼</title>
     <style>* {
   box-sizing: border-box;
   user-select: none;
@@ -2697,19 +2697,210 @@ button[data-action="end"] {
 .plate:has(.foundLine) .row {
   margin-top: 1.14cqw;
 }
+
+/* 无尽试炼 */
+.launchPair,
+.arenaTabs,
+.arenaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1cqw;
+}
+.launchPair #start,
+#menu.saved .launchPair #start {
+  height: 4.7cqw;
+  font-size: 1.78cqw;
+  padding-inline: 0.5cqw;
+}
+#trials {
+  font-size: 1.46cqw;
+  padding-inline: 0.3cqw;
+  color: #fff2bb;
+  background: linear-gradient(#6b5698 0 12%, #564187 12% 49%, #463275 49%);
+  box-shadow:
+    inset 0 0 0 0.17cqw #e2bbff,
+    inset 0 -0.46cqw #291e49,
+    0 0.25cqw #071518bf;
+}
+#trials img {
+  width: 2.6cqw;
+  height: 2.6cqw;
+}
+.plate:has(.arenaGrid) {
+  width: 77cqw;
+  padding: 1.4cqw 2.4cqw 1.8cqw;
+}
+.arenaTabs {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8cqw;
+}
+.arenaTabs button {
+  padding-inline: 0.4cqw;
+}
+.arenaGrid {
+  margin-top: 1.35cqw;
+  grid-template-columns: 1fr 1.08fr;
+}
+.arenaGrid section {
+  background: #0b2729;
+  border: 0.15cqw solid #517767;
+  box-shadow: inset 0 0 0 0.16cqw #061a1d;
+  border-radius: 0.48cqw;
+  padding: 1cqw 1.1cqw;
+}
+.arenaHeading,
+.arenaInfo,
+.arenaTags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.arenaHeading {
+  height: 2.35cqw;
+  margin-bottom: 0.75cqw;
+}
+.arenaHeading strong {
+  color: var(--zone, var(--gold));
+  font-size: 1.45cqw;
+}
+.arenaHeading small {
+  color: #b2ceb9;
+  font-size: 1.14cqw;
+}
+.arenaHeading small img {
+  width: 1.8cqw;
+  height: 1.8cqw;
+}
+#trialScene {
+  width: 100%;
+  display: block;
+  border: 0.15cqw solid #355647;
+}
+.arenaLoadout {
+  margin: 0.82cqw 0 0.64cqw;
+  font-size: 1.28cqw;
+}
+.arenaLoadout b {
+  color: var(--zone);
+}
+.arenaTags {
+  justify-content: center;
+  gap: 0.7cqw;
+}
+.arenaTags span {
+  padding: 0.23cqw 0.82cqw;
+  font-size: 1.1cqw;
+  color: #b3e8dc;
+  border: 0.09cqw solid #3f7163;
+  background: #143934;
+}
+.contract h3 {
+  color: var(--gold);
+  margin: 0.94cqw 0 0.2cqw;
+}
+.arenaGrid p {
+  font-size: 1.12cqw;
+  margin: 0;
+}
+.ladder {
+  display: flex;
+  flex-direction: column;
+}
+.rankRows {
+  flex: 1;
+  margin-bottom: 0.6cqw;
+}
+.rankLine {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.8fr 0.9fr 1fr;
+  align-items: center;
+  height: 2.82cqw;
+  font-size: 1.18cqw;
+  border-bottom: 0.1cqw solid #264546;
+}
+.rankLine b {
+  color: #a6c4ba;
+}
+.rankLine:nth-child(2) b {
+  color: var(--gold);
+}
+.rankLine:nth-child(3) b {
+  color: #e1ecff;
+}
+.rankLine:nth-child(4) b {
+  color: #ffb589;
+}
+.rankHead {
+  color: #b2d3be;
+  background: #1b413d;
+  font-size: 1.1cqw;
+  height: 2.35cqw;
+}
+.rankLine time {
+  font:
+    bold 1.25cqw Consolas,
+    monospace;
+}
+.rankLine .cleared {
+  color: #abf782;
+}
+.emptyRanks {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 13.8cqw;
+  gap: 0.5cqw;
+  color: #97bdae;
+  font-size: 1.14cqw;
+}
+.emptyRanks img {
+  width: 4cqw;
+  height: 4cqw;
+  filter: grayscale(0.8);
+  opacity: 0.55;
+}
+.emptyRanks strong {
+  color: #cee5d0;
+  font-size: 1.4cqw;
+}
+.arenaInfo {
+  justify-content: center;
+  gap: 1.3cqw;
+  height: 3.78cqw;
+  font-size: 1.12cqw;
+  color: #b7d5c3;
+}
+.arenaInfo button {
+  min-height: 2.6cqw;
+  font-size: 1.08cqw;
+  padding: 0.2cqw 0.9cqw 0.43cqw;
+}
+.arenaFoot {
+  margin-top: 0.12cqw;
+}
+.arenaFoot button {
+  padding-inline: 0.45cqw;
+}
+.arenaFoot [data-action="arena-resume"] {
+  flex: 1.55;
+  color: #ffe492;
+}
 </style>
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>永恒生长　V0.8</div>
+        <div class="version"><i data-icon="crystal"></i>无尽试炼　V0.9</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
           <div class="actions">
-            <button id="continue" disabled>继续游戏</button
-            ><button id="start" class="primary"><i data-icon="play"></i>新游戏</button>
+            <button id="continue" disabled>继续游戏</button>
+            <div class="launchPair">
+              <button id="start" class="primary"><i data-icon="play"></i>新游戏</button>
+              <button id="trials"><i data-icon="cup"></i>无尽试炼 <kbd>J</kbd></button>
+            </div>
             <div class="pair">
               <button id="heroes"><i data-icon="hero"></i>角色选择 <kbd>H</kbd></button
               ><button id="book"><i data-icon="book"></i>道具图鉴</button>
@@ -2806,7 +2997,14 @@ const specials = [
   ["revive", "不死之花", 3, 1, "倒下时复活一次，恢复全部生命。", "flower"],
 ];
 const recipes = [
-  ["meteor", "陨石火雨", "fire", "bomb", "火焰孢子进化。每轮连续落下三颗陨石，扩大爆炸范围。", "fire"],
+  [
+    "meteor",
+    "陨石火雨",
+    "fire",
+    "bomb",
+    "火焰孢子进化。每轮连续落下三颗陨石，扩大爆炸范围。",
+    "fire",
+  ],
   ["storm", "雷暴领域", "bolt", "crystal", "闪电扩展至全屏，额外跳跃 10 次。", "bolt"],
   ["freeze", "绝对零度", "ice", "cold", "光环冻结普通敌人，首领受到强力减速。", "ice"],
   ["wheel", "风暴之轮", "leaf", "boots", "叶片数量翻倍，环绕半径增加 50%。", "leaf"],
@@ -2883,13 +3081,16 @@ const drops = {
   bomb: "森林净化",
   chest: "宝箱 · 金币 +10，经验 +50%",
 };
-const choose = (a) => a[Math.floor(Math.random() * a.length)];
-function draft(level, avoid = [], hero) {
+const choose = (a, rng = Math.random) => a[Math.floor(rng() * a.length)];
+function draft(level, avoid = [], hero, rng = Math.random, singleLife = false) {
   const full = (id) => (level[id] || 0) >= catalog[id].max;
   const eligible = recipes.filter(([id, , a, b]) => level[a] && level[b] && !full(id)).map((r) => r[0]);
   const result = eligible.slice(0, 3);
   const pool = Object.values(catalog).filter(
-    (c) => !["进化", "基础", "神器"].includes(c.group) && !full(c.id),
+    (c) =>
+      !["进化", "基础", "神器"].includes(c.group) &&
+      !full(c.id) &&
+      !(singleLife && c.id === "revive"),
   );
   if (!pool.some((c) => c.attack)) pool.push(catalog.force);
   if (pool.length < 3) for (const [id] of base) if (!pool.includes(catalog[id])) pool.push(catalog[id]);
@@ -2900,7 +3101,7 @@ function draft(level, avoid = [], hero) {
       (heroes[hero]?.picks.includes(c.id) ? 1.5 : 1) *
       (level[c.id] ? 1.4 : 1) *
       (avoid.includes(c.id) ? 0.06 : 1);
-    let roll = Math.random() * options.reduce((s, c) => s + weight(c), 0);
+    let roll = rng() * options.reduce((s, c) => s + weight(c), 0);
     result.push((options.find((c) => (roll -= weight(c)) <= 0) || options[0]).id);
   }
   return result;
@@ -2965,7 +3166,11 @@ const modes = {
   },
 };
 const relics = {
-  comet: { name: "彗星披风", icon: "dash", desc: "冲刺时在原地释放冲击波，每层造成 90 点基础伤害。" },
+  comet: {
+    name: "彗星披风",
+    icon: "dash",
+    desc: "冲刺时在原地释放冲击波，每层造成 90 点基础伤害。",
+  },
   fang: {
     name: "月牙石",
     icon: "crystal",
@@ -3004,8 +3209,20 @@ const badges = [
     (r) => recipes.filter(([id]) => r.l[id]).length >= 3,
   ],
   ["clear", "森林守护者", "king", "任一有限模式通关", (r) => r.state === "win"],
-  ["moon", "血月行者", "eyeMob", "噩梦模式通关", (r) => r.mode === "nightmare" && r.state === "win"],
-  ["eternal", "永夜之星", "echo", "无尽模式生存 15 分钟", (r) => r.mode === "endless" && r.t >= 900],
+  [
+    "moon",
+    "血月行者",
+    "eyeMob",
+    "噩梦模式通关",
+    (r) => r.mode === "nightmare" && r.state === "win",
+  ],
+  [
+    "eternal",
+    "永夜之星",
+    "echo",
+    "无尽模式生存 15 分钟",
+    (r) => r.mode === "endless" && r.t >= 900,
+  ],
 ];
 const badgeCharm = charms.push(["双生孢子", 0, "multi"]) - 1;
 </script>
@@ -4150,8 +4367,8 @@ const hazardColors = {
   stormbolt: "#92ddff",
   burst: "#ff9851",
 };
-function prepareEnemy(e, affix = "") {
-  e.affix = e.elite ? affix || choose(Object.keys(affixes)) : "";
+function prepareEnemy(e, affix = "", rng = Math.random) {
+  e.affix = e.elite ? affix || choose(Object.keys(affixes), rng) : "";
   e.phase = e.boss ? 1 : 0;
   e.cast = "";
   e.finishAt = e.turn = e.landing = e.castPhase = 0;
@@ -4752,6 +4969,7 @@ class Run {
   totalDamage = 0;
   damageLog = {};
   bosses = 0;
+  queenSlain = false;
   eliteKills = 0;
   webUntil = 0;
   hazards = [];
@@ -4766,9 +4984,18 @@ class Run {
   usedBud = false;
   defeated = [];
   newFinds = [];
-  constructor(hero = 0, charm = 0, mode = "normal", network = false, region = "forest", growth) {
+  constructor(
+    hero = 0,
+    charm = 0,
+    mode = "normal",
+    network = false,
+    region = "forest",
+    growth,
+    trial = null,
+  ) {
+    this.trial = trial;
     this.growth = readGrowth(growth);
-    this.trip = freshTrip(region);
+    this.trip = freshTrip(region, trial?.seed);
     this.trip.sand += bonus(this.growth, "purse");
     this.rolls += bonus(this.growth, "foresight");
     chargeHero(this, 60 * bonus(this.growth, "awaken"));
@@ -4781,8 +5008,30 @@ class Run {
     this.l.spore = this.l[heroes[hero].start] = 1;
     if (charm) this.l[charms[charm][2]] = 1;
     this.hp = this.maxHP;
-    for (let i = 0; i < 8; i++) this.spawn(0, false, 130 + i * 27, i * 2.4);
+    if (trial?.id === "rush") {
+      Object.assign(this.l, { spore: 4, multi: 2, rapid: 2, power: 2, regen: 2 });
+      rushDirector(this);
+    } else for (let i = 0; i < 8; i++) this.spawn(0, false, 130 + i * 27, i * 2.4);
     this.grid.rebuild(this.enemies);
+  }
+  random() {
+    if (!this.trial) return Math.random();
+    // Only gameplay advances this stream. Camera shake and particles use Math.random.
+    const t = this.trial;
+    t.rng = (Math.imul(t.rng, 1664525) + 1013904223) >>> 0;
+    return t.rng / 4294967296;
+  }
+  get singleLife() {
+    return this.trial?.id === "life";
+  }
+  get tempo() {
+    return this.sandbox?.speed || this.clockRate;
+  }
+  get clockRate() {
+    return trialSpeed(this.trial?.id);
+  }
+  get elapsed() {
+    return this.t / this.clockRate;
   }
   get maxHP() {
     return Math.round(
@@ -4922,7 +5171,7 @@ class Run {
     this.xp -= this.need;
     this.level++;
     this.state = "draft";
-    this.cards = draft(this.l, [], this.hero);
+    this.cards = draft(this.l, [], this.hero, () => this.random(), this.singleLife);
     sound("up");
   }
   take(i) {
@@ -4957,13 +5206,13 @@ class Run {
   reroll() {
     if (this.state === "draft" && !artifactOffer(this) && this.rolls) {
       this.rolls--;
-      this.cards = draft(this.l, this.cards, this.hero);
+      this.cards = draft(this.l, this.cards, this.hero, () => this.random(), this.singleLife);
       sound("select");
     }
   }
   place(e, dist, angle) {
     for (let k = 0; k < 15; k++) {
-      const a = angle ?? Math.random() * TAU;
+      const a = angle ?? this.random() * TAU;
       e.x = clamp(this.x + Math.cos(a) * (dist ?? 705), 42, W - 42);
       e.y = clamp(this.y + Math.sin(a) * (dist ?? 435), 42, H - 42);
       if (distance2(this, e) > (dist ? dist * 0.65 : 390) ** 2) break;
@@ -4990,7 +5239,7 @@ class Run {
       r: elite ? r * 1.5 : r,
       dmg: dmg * (elite ? 1.6 : 1) * this.rules.damage * (1 + 0.15 * depth),
       xp: elite ? xp * 6 : xp,
-      cd: 1 + Math.random() * 2,
+      cd: 1 + this.random() * 2,
       slow: 0,
       frost: 0,
       flash: 0,
@@ -5006,13 +5255,14 @@ class Run {
       ax: 0,
       ay: 0,
     });
-    prepareEnemy(e, affix);
+    prepareEnemy(e, affix, () => this.random());
     this.place(e, dist, angle);
     if (boss || elite)
       this.message((boss ? "首领降临 · " : "精英 · " + affixes[e.affix].name + " ") + name);
     return e;
   }
   director() {
+    if (this.trial?.id === "rush") return rushDirector(this);
     if (waves[this.wave + 1] && this.t >= waves[this.wave + 1][0]) {
       const [time] = waves[++this.wave];
       if (
@@ -5043,12 +5293,16 @@ class Run {
         } else this.spawn(this.round % 2 ? 9 : 8, false, 355);
       }
       if (this.tick % 3600 === 1800 && this.enemies.length < 285)
-        this.spawn(choose([3, 4, 6, 7, 10, 11, 12]), true, 360);
+        this.spawn(
+          choose([3, 4, 6, 7, 10, 11, 12], () => this.random()),
+          true,
+          360,
+        );
     }
     this.spawnClock += rate * STEP * this.rules.spawn;
     while (this.spawnClock >= 1) {
       this.spawnClock--;
-      if (this.enemies.length < 285) this.spawn(choose(list));
+      if (this.enemies.length < 285) this.spawn(choose(list, () => this.random()));
     }
   }
   effect(type, p, color, life, r = 0, text = "", vx = 0, vy = 0) {
@@ -5088,15 +5342,20 @@ class Run {
     this.gold += Number(this.kills % 15 === 0) + (e.elite ? 4 : 0) + (e.boss ? 30 : 0);
     this.drop(e, "xp", e.xp);
     if (e.elite || e.boss) this.drop(e, "chest");
-    else if (Math.random() < this.dropChance)
-      this.drop(e, choose(["heart", "heart", "magnet", "guard", "bomb", "chest"]));
+    else if (this.random() < this.dropChance)
+      this.drop(
+        e,
+        choose(["heart", "heart", "magnet", "guard", "bomb", "chest"], () => this.random()),
+      );
     if (this.l.seed && this.kills % 15 === 0) this.heal(this.l.seed * 2);
     if (this.l.plague && e.poison > 0) this.cloud(e, 2);
     else if (this.net && this.l.gas && e.infectionUntil > this.tick && !(this.cd.infection > this.t)) {
       this.cloud(e, 1.5);
       this.cd.infection = this.t + 0.4;
     }
-    if (e.type === 9 && this.mode === "endless") {
+    if (e.boss && this.trial?.id === "rush") {
+      rushDefeat(this);
+    } else if (e.type === 9 && this.mode === "endless") {
       this.gold += 50;
       this.message("树王已倒下 · 无尽之夜仍在继续");
     } else if (e.type === 9 && this.state === "play") {
@@ -5107,7 +5366,7 @@ class Run {
   }
   hit(e, damage, proc = false, source = "spore") {
     if (e.hp <= 0) return;
-    const crit = Math.random() < this.crit,
+    const crit = this.random() < this.crit,
       n = Math.ceil(
         damage *
           this.power *
@@ -5166,12 +5425,12 @@ class Run {
     }
     this.inv = 0.75;
     if (this.hp <= 0) {
-      if (this.l.revive && !this.usedLife) {
+      if (!this.singleLife && this.l.revive && !this.usedLife) {
         this.usedLife = true;
         this.hp = this.maxHP;
         this.inv = 4;
         this.message("不死之花 · 满血重生");
-      } else if (this.growth.rebirth && !this.usedBud) {
+      } else if (!this.singleLife && this.growth.rebirth && !this.usedBud) {
         this.usedBud = true;
         this.hp = Math.ceil(this.maxHP * 0.3);
         this.inv = 3;
@@ -5213,7 +5472,7 @@ class Run {
         this.xp += this.need * 0.5;
         break;
     }
-    this.message(drops[o.id]);
+    this.message(this.trial && o.id === "chest" ? "宝箱 · 经验 +50%" : drops[o.id]);
     sound("select");
   }
   pickup() {
@@ -5468,7 +5727,14 @@ class Run {
       for (let i = 0; i < this.allies; i++) {
         const p = this.orbit(i, true),
           e = this.nearest(p) || target;
-        this.shoot(p, Math.atan2(e.y - p.y, e.x - p.x), 580, 18, i < this.swarm ? "swarm" : "ally", 6);
+        this.shoot(
+          p,
+          Math.atan2(e.y - p.y, e.x - p.x),
+          580,
+          18,
+          i < this.swarm ? "swarm" : "ally",
+          6,
+        );
       }
     }
     for (const [id, period] of [
@@ -5477,7 +5743,7 @@ class Run {
       ["thorn", 1.6],
     ]) {
       if (!target || !this.ready(id, period)) continue;
-      const casts = 1 + Number(Math.random() < l.echo * 0.3);
+      const casts = 1 + Number(this.random() < l.echo * 0.3);
       for (let cast = 0; cast < casts; cast++) {
         if (id === "bolt")
           this.chain(this, 2 + l.bolt + l.storm * 10, 19 + l.bolt * 6, l.storm ? 1080 : 680);
@@ -5548,7 +5814,12 @@ class Run {
       this.curse = null;
       if (this.state !== "play") return;
     }
-    if (!this.sandbox?.auto && this.tick % 6000 === 2700 && (this.t < 600 || this.round)) {
+    if (
+      !this.sandbox?.auto &&
+      this.trial?.id !== "rush" &&
+      this.tick % 6000 === 2700 &&
+      (this.t < 600 || this.round)
+    ) {
       const theta = (this.kills * 1.32 + this.t) * 2.4;
       let dx = Math.cos(theta) * 230,
         dy = Math.sin(theta) * 180;
@@ -5567,7 +5838,7 @@ class Run {
         const pool = Object.keys(relics);
         this.reward = Array.from(
           { length: 3 },
-          () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+          () => pool.splice(Math.floor(this.random() * pool.length), 1)[0],
         );
         sound("up");
       } else if (this.tick >= s.end) {
@@ -5617,7 +5888,10 @@ class Run {
     for (const b of this.shots) this.bullet(b);
     clean(this.shots, (b) => b.life <= 0);
     if (this.state === "play") this.pickup();
+    const before = this.enemies.length;
     clean(this.enemies, (e) => e.hp <= 0);
+    // Discard stale grid references before pooled enemies can be reused on the next tick.
+    if (this.trial && before !== this.enemies.length) this.grid.rebuild(this.enemies);
     for (const fx of this.effects) {
       fx.life -= STEP;
       if (fx.type !== "arc" && fx.type !== "impact") {
@@ -6045,7 +6319,7 @@ function initGrowth(profile) {
     .filter((n) => Array.isArray(profile.claimed) && profile.claimed.includes(n));
 }
 function discover(profile, r) {
-  if (r.sandbox) return false;
+  if (r.sandbox || r.trial) return false;
   let changed = false;
   for (const c of collectionList) {
     if (!profile.collection[c.key] && c.earned(r)) {
@@ -6069,6 +6343,185 @@ function claimGift(profile, target) {
   profile.money += gift[1];
   profile.claimed.push(target);
   return true;
+}
+</script>
+    <script>"use strict";
+// Rules, RNG and leaderboard versions move together. A day is frozen at launch.
+const trialRules = {
+  daily: {
+    name: "每日挑战",
+    icon: "starfire",
+    goal: "04:00 蛛后登场，10:00 迎战树王。",
+    tip: "每日零点换题，同一天可反复挑战。",
+  },
+  life: {
+    name: "一命通关",
+    icon: "heart",
+    goal: "撑到 10:00，击败树王。",
+    tip: "禁用不死之花与新芽，护盾仍可抵伤。",
+  },
+  speed: {
+    name: "极速挑战",
+    icon: "dash",
+    goal: "02:00 蛛后登场，05:00 迎战树王。",
+    tip: "战斗全程双倍速，暂停和选卡不计时。",
+  },
+  rush: {
+    name: "首领连战",
+    icon: "king",
+    goal: "蛛后 → 树王 → 强化蛛后 → 强化树王",
+    tip: "强化孢子开局，每胜一场回血并升级。",
+  },
+};
+const trialIds = Object.keys(trialRules);
+const trialSlotKey = "mushrun.trial.v1";
+const boardPrefix = "mushrun.ranks.v1.";
+const boardKey = (t) => boardPrefix + t.id + (t.day ? "." + t.day : "");
+const rankLimit = 5;
+const trialSpeed = (id) => (id === "speed" ? 2 : 1);
+function trialDay(date = new Date()) {
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join("-");
+}
+function validDay(day) {
+  return (
+    typeof day === "string" &&
+    /^\d{4}-\d\d-\d\d$/.test(day) &&
+    trialDay(new Date(day + "T12:00:00")) === day
+  );
+}
+function trialSpec(id, day = trialDay()) {
+  if (!trialIds.includes(id) || (id === "daily" && !validDay(day))) throw new Error("未知试炼");
+  if (id !== "daily") day = "";
+  let seed = 2166136261;
+  for (const ch of id + day) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const rand = tripRandom(seed);
+  const [hero, charm, mode, net, region] = {
+    daily: [
+      choose([0, 1, 2, 3, 4], rand),
+      choose([1, 2, 3, 4], rand),
+      rand() < 0.75 ? "normal" : "hard",
+      rand() < 0.5,
+      choose(regionIds, rand),
+    ],
+    life: [4, 2, "hard", false, "forest"],
+    speed: [1, 4, "normal", false, "cave"],
+    rush: [2, 1, "normal", false, "forge"],
+  }[id];
+  return { id, day, seed, hero, charm, mode, net, region };
+}
+function trialRun(spec, attempt = 1) {
+  const { id, day, seed, hero, charm, mode, net, region } = spec;
+  const trial = { id, day, seed, attempt, version: 1, rng: (seed ^ 0x9e3779b9) >>> 0, nextBoss: 0 };
+  return new Run(hero, charm, mode, net, region, undefined, trial);
+}
+function validTrial(d) {
+  const t = d.trial;
+  if (
+    !t ||
+    t.version !== 1 ||
+    !Number.isSafeInteger(t.attempt) ||
+    t.attempt < 1 ||
+    t.rng !== t.rng >>> 0 ||
+    !Number.isSafeInteger(t.nextBoss) ||
+    t.nextBoss < 0
+  )
+    return false;
+  const s = trialSpec(t.id, t.day);
+  return (
+    t.day === s.day &&
+    t.seed === s.seed &&
+    d.trip.seed === s.seed &&
+    d.hero === s.hero &&
+    d.charm === s.charm &&
+    d.mode === s.mode &&
+    !!d.net === s.net &&
+    !growthPoints(d.growth) &&
+    d.trip.region === s.region &&
+    (s.id !== "life" || (!d.l.revive && !d.cards.includes("revive"))) &&
+    Number.isInteger(d.bosses) &&
+    d.bosses >= 0 &&
+    d.bosses < (s.id === "rush" ? rushWaves.length : 2) &&
+    (s.id === "rush" ? t.nextBoss <= d.tick + 240 : t.nextBoss === 0)
+  );
+}
+const rushWaves = [
+  [8, 1],
+  [9, 0.7],
+  [8, 2.5],
+  [9, 1.25],
+];
+function rushDirector(r) {
+  if (r.tick < r.trial.nextBoss || r.enemies.some((e) => e.boss && e.hp > 0)) return;
+  const [type, scale] = rushWaves[r.bosses];
+  const boss = r.spawn(type, false, 320);
+  boss.hp = boss.max = Math.round(boss.hp * scale);
+  if (r.bosses >= 2) {
+    boss.speed *= 1.3;
+    boss.dmg *= 1.25;
+    r.message("强化首领 · " + boss.name);
+  }
+}
+function rushDefeat(r) {
+  if (r.state !== "play") return;
+  if (r.bosses === rushWaves.length) {
+    r.state = "win";
+    sound("up");
+    return;
+  }
+  r.trial.nextBoss = r.tick + 240;
+  r.heal(35);
+  r.inv = Math.max(r.inv, 2);
+  r.xp += r.need;
+  r.message("首领击破 · 生命 +35　下一战准备中");
+}
+function compareScores(a, b) {
+  return (
+    Number(b.win) - Number(a.win) ||
+    (a.win ? a.tick - b.tick : b.bosses - a.bosses || b.tick - a.tick) ||
+    b.kills - a.kills ||
+    a.attempt - b.attempt
+  );
+}
+function readBoard(t) {
+  const raw = localStorage.getItem(boardKey(t));
+  if (!raw) return { count: 0, rows: [] };
+  const board = JSON.parse(raw);
+  if (
+    !Number.isSafeInteger(board.count) ||
+    board.count < 0 ||
+    !Array.isArray(board.rows) ||
+    board.rows.length > rankLimit ||
+    !board.rows.every(
+      (row) =>
+        typeof row.win === "boolean" &&
+        row.attempt > 0 &&
+        row.attempt <= board.count &&
+        [row.attempt, row.tick, row.kills, row.bosses].every(
+          (n) => Number.isSafeInteger(n) && n >= 0,
+        ),
+    )
+  )
+    throw new Error("榜单损坏");
+  return board;
+}
+function recordTrial(r) {
+  if (!r.trial || r.sandbox || !["lose", "win"].includes(r.state)) return null;
+  const t = r.trial,
+    board = readBoard(t);
+  // A reloaded checkpoint or a second tab cannot award the same attempt twice.
+  if (t.attempt !== board.count + 1) return null;
+  const win = r.state === "win",
+    first = win && !board.rows.some((row) => row.win);
+  const row = { attempt: t.attempt, win, tick: r.tick, kills: r.kills, bosses: r.bosses };
+  board.count++;
+  board.rows.push(row);
+  board.rows.sort(compareScores);
+  const rank = board.rows.indexOf(row) + 1;
+  board.rows.length = Math.min(rankLimit, board.rows.length);
+  localStorage.setItem(boardKey(t), JSON.stringify(board));
+  return { rank, first };
 }
 </script>
     <script>"use strict";
@@ -6686,7 +7139,7 @@ function drawAffix(e) {
 }
 </script>
     <script>"use strict";
-// One local slot, independent of unlocks. Rebuild transient rendering and collision data on load.
+// Separate adventure and trial slots. Rebuild rendering and collision data on load.
 const slotKey = "mushrun.adventure.v1";
 const entityKinds = { enemies: "mob", shots: "shot", loot: "loot", meteors: "meteor", fog: "fog" };
 const playable = ["play", "draft", "relic", "visit"];
@@ -6696,7 +7149,8 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 6, data }, (_, value) =>
+  if (r.trial) data.wantDash = !!wantDash;
+  return JSON.stringify({ version: 7, data }, (_, value) =>
     value instanceof Set ? [...value] : value,
   );
 }
@@ -6709,7 +7163,11 @@ function decodeRun(raw) {
     if (!ok) throw new Error("存档数据不完整");
   };
   validate(
-    [1, 2, 3, 4, 5, 6].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state),
+    [1, 2, 3, 4, 5, 6, 7].includes(version) &&
+      d &&
+      !d.sandbox &&
+      !d.settled &&
+      playable.includes(d.state),
   );
   if (version === 1) {
     d.net = null;
@@ -6732,7 +7190,9 @@ function decodeRun(raw) {
         typeof net.active === "boolean",
     );
     const cells = net.cells.filter(Boolean);
-    validate(cells.length === net.count && cells.filter((cell) => cell.bloom).length === net.sprouts);
+    validate(
+      cells.length === net.count && cells.filter((cell) => cell.bloom).length === net.sprouts,
+    );
     validate(
       cells.every(
         (c) =>
@@ -6889,6 +7349,9 @@ function decodeRun(raw) {
       d.newFinds.every((key) => collectionKeys.has(key)),
   );
   d.growth = ranks;
+  if (version < 7) d.trial = null;
+  d.queenSlain = !!d.queenSlain;
+  validate(d.trial === null || validTrial(d));
   const r = new Run(d.hero, d.charm, d.mode);
   for (const k of Object.keys(r)) {
     if (["grid", "rules", "effects"].includes(k)) continue;
@@ -6896,20 +7359,23 @@ function decodeRun(raw) {
     if (typeof r[k] === "number") validate(finite(d[k]));
     r[k] = d[k];
   }
+  if (d.trial) r.wantDash = !!d.wantDash;
   validate(r.focus === "" || Object.hasOwn(reactions, r.focus));
   syncFlow(r);
-  r.queenSlain = !!d.queenSlain;
   r.t = r.tick * STEP;
   r.grid.rebuild(r.enemies);
   return r;
 }
-function readSlot() {
+function readSlot(key = slotKey) {
   checkpointStatus = "";
   try {
-    const raw = localStorage.getItem(slotKey);
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
     try {
-      return decodeRun(raw);
+      const restored = decodeRun(raw);
+      if (!!restored.trial !== (key === trialSlotKey)) throw new Error("存档类型不符");
+      if (restored.trial && restored.trial.attempt <= readBoard(restored.trial).count) return null;
+      return restored;
     } catch {
       checkpointStatus = "存档损坏，无法继续";
       return null;
@@ -6925,8 +7391,11 @@ function writeSlot() {
   if (!playable.includes(phase) && phase !== "pause") return false;
   nextCheckpoint = run.tick + 300;
   try {
-    if (discover(save, run)) storeSave();
-    localStorage.setItem(slotKey, encodeRun(run, phase === "pause" ? "play" : phase));
+    if (!run.trial && discover(save, run)) storeSave();
+    localStorage.setItem(
+      run.trial ? trialSlotKey : slotKey,
+      encodeRun(run, phase === "pause" ? "play" : phase),
+    );
     checkpointStatus = "";
     return true;
   } catch {
@@ -6934,9 +7403,9 @@ function writeSlot() {
     return false;
   }
 }
-function clearSlot() {
+function clearSlot(key = slotKey) {
   try {
-    localStorage.removeItem(slotKey);
+    localStorage.removeItem(key);
   } catch {
     checkpointStatus = "无法清除存档";
   }
@@ -7162,7 +7631,7 @@ function choiceCard(r, id, i) {
             : "升至 Lv." + (lv + 1)
           : "新获得";
   return `<button data-action="${relic ? "relic" : "take"}${i}" class="card offer" style="--q:${hue(id)}"><kbd>${i + 1}</kbd>
- ${!r.sandbox && collectionKeys.has("piece." + id) && !save.collection["piece." + id] ? '<span class="unseen">待收集</span>' : ""}
+ ${!r.sandbox && !r.trial && collectionKeys.has("piece." + id) && !save.collection["piece." + id] ? '<span class="unseen">待收集</span>' : ""}
  <small>${grade(id)}${heroes[r.hero].picks.includes(id) ? " · 推荐" : ""}</small><div class="aura">${icon(c.icon)}</div>
  <strong>${c.name}</strong><p>${c.desc}</p>
  <div class="gain">${pair ? catalog[pair[2]].name + " ＋ " + catalog[pair[3]].name : nextEffect(r, id)}</div>
@@ -7305,7 +7774,9 @@ let selection = "normal",
 const pct = (value) => +(100 * value).toFixed(1) + "%";
 const scoreText = (value) => Math.round(value).toLocaleString("zh-CN");
 const modeLabel = (r) =>
-  r.rules.name + (r.net ? " · 菌丝" : "") + (r.round ? " · 第 " + r.round + " 轮" : "");
+  r.trial
+    ? trialLabel(r)
+    : r.rules.name + (r.net ? " · 菌丝" : "") + (r.round ? " · 第 " + r.round + " 轮" : "");
 function modePanel(id = save.mode) {
   selection = id;
   const m = modes[id],
@@ -7377,7 +7848,7 @@ function statGroup(title, iconId, rows) {
 function overview(r) {
   const l = r.l;
   const shotDmg = r.sporeBase * r.power;
-  const frequency = 1 / (Math.ceil(r.sporePeriod / r.rate / STEP - 1e-9) * STEP);
+  const frequency = r.clockRate / (Math.ceil(r.sporePeriod / r.rate / STEP - 1e-9) * STEP);
   return `<div class="trio">${statGroup("攻击", "spore", [
     ["攻击力", Math.ceil(shotDmg)],
     ["暴击率", pct(r.crit)],
@@ -7388,12 +7859,17 @@ function overview(r) {
     ["穿透", l.pierce + " 次"],
   ])}${statGroup("生存", "heart", [
     ["当前生命", Math.ceil(r.hp) + " / " + r.maxHP],
-    ["每秒回复", r.regen.toFixed(1)],
+    ["每秒回复", (r.regen * r.clockRate).toFixed(1)],
     ["伤害减免", pct(r.reduction)],
-    ["移动速度", Math.round(r.speed)],
-    ["冲刺冷却", r.dashCD.toFixed(1) + " 秒"],
-    ["抵挡护盾", r.shield ? "就绪" : l.guard ? Math.ceil(r.shieldCD) + " 秒" : "无"],
-    ["复活次数", Number(!!l.revive && !r.usedLife) + Number(!!r.growth.rebirth && !r.usedBud)],
+    ["移动速度", Math.round(r.speed * r.clockRate)],
+    ["冲刺冷却", (r.dashCD / r.clockRate).toFixed(1) + " 秒"],
+    ["抵挡护盾", r.shield ? "就绪" : l.guard ? Math.ceil(r.shieldCD / r.clockRate) + " 秒" : "无"],
+    [
+      "复活次数",
+      r.singleLife
+        ? 0
+        : Number(!!l.revive && !r.usedLife) + Number(!!r.growth.rebirth && !r.usedBud),
+    ],
   ])}${statGroup("增益", "luck", [
     ["伤害倍率", pct(r.power)],
     ["攻速加成", "+" + pct(r.rate - 1)],
@@ -7408,7 +7884,7 @@ function damageReport(r) {
   const h = heroes[r.hero],
     names = { talent: { name: h.talent, icon: h.icon }, ultimate: { name: h.skill, icon: h.art } };
   const list = Object.entries(r.damageLog).sort((a, b) => b[1] - a[1]);
-  return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.t ? r.totalDamage / r.t : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
+  return `<div class="ratings report"><span>有效伤害 <b>${scoreText(r.totalDamage)}</b></span><span>平均秒伤 <b>${scoreText(r.elapsed ? r.totalDamage / r.elapsed : 0)}</b></span><span>首领击败 <b>${r.bosses}</b></span></div>
  <div class="bars">${
    list
      .map(([id, n]) => {
@@ -7477,6 +7953,16 @@ function finish() {
     keys.clear();
     return resultPanel();
   }
+  if (r.trial) {
+    keys.clear();
+    try {
+      r.placement = recordTrial(r);
+    } catch {
+      r.rankError = true;
+    }
+    clearSlot(trialSlotKey);
+    return resultPanel();
+  }
   clearSlot();
   keys.clear();
   const won = r.state === "win";
@@ -7504,6 +7990,7 @@ function finish() {
 }
 function resultPanel() {
   const r = run;
+  if (r.trial) return trialResult(r);
   if (r.sandbox)
     return panel(
       "result",
@@ -8035,7 +8522,7 @@ function drawGround(r) {
     ctx.globalAlpha = hot || ready ? 0.88 : 0.37;
     imageAt(hot ? "furnace" : "geode", f.x, f.y - 4 + Math.sin(r.t * 3) * 3, 59);
     ctx.restore();
-    if (danger || (!hot && !ready)) worldLabel(f, (remain / 60).toFixed(1) + " 秒", tone, 44);
+    if (danger || (!hot && !ready)) worldLabel(f, (remain / 60 / r.clockRate).toFixed(1) + " 秒", tone, 44);
   }
 }
 function worldLabel(p, label, color, dy) {
@@ -8074,7 +8561,7 @@ function drawSites(r, visible) {
       worldLabel(
         n,
         n.kind === "gate" && t.gateReady > r.tick
-          ? "回充 " + Math.ceil((t.gateReady - r.tick) / 60) + " 秒"
+          ? "回充 " + Math.ceil((t.gateReady - r.tick) / 60 / r.clockRate) + " 秒"
           : siteTitle(n),
         c.color,
         -59,
@@ -8216,8 +8703,8 @@ function drawRadar(r) {
     notice.textContent = hot
       ? "熔炉 · 伤害 +35%　" + (time / 60).toFixed(1) + " 秒后喷发"
       : r.inv > 0
-        ? "晶泉 · 无敌 " + r.inv.toFixed(1) + " 秒"
-        : "晶泉回充 " + Math.max(0, (field.ready - r.tick) / 60).toFixed(1) + " 秒";
+        ? "晶泉 · 无敌 " + (r.inv / r.clockRate).toFixed(1) + " 秒"
+        : "晶泉回充 " + Math.max(0, (field.ready - r.tick) / 60 / r.clockRate).toFixed(1) + " 秒";
   }
 }
 let atlasFrom = "",
@@ -8402,7 +8889,7 @@ function talentStatus(r) {
     case 0:
       return "射击 " + n + " / 5";
     case 1:
-      return n ? "剩余 " + (n / 60).toFixed(1) + " 秒" : "冲刺后生效";
+      return n ? "剩余 " + (n / 60 / r.clockRate).toFixed(1) + " 秒" : "冲刺后生效";
     case 2:
       return "暴击 " + n + " / 4";
     case 3:
@@ -8414,7 +8901,7 @@ function talentStatus(r) {
 function chargeText(r) {
   const h = r.heroState;
   return h.left
-    ? (Math.ceil(h.left / 6) / 10).toFixed(1) + " 秒"
+    ? (Math.ceil(h.left / 6 / r.clockRate) / 10).toFixed(1) + " 秒"
     : h.energy === fullCharge
       ? "就绪"
       : Math.floor(h.energy / 60) + "%";
@@ -8430,7 +8917,7 @@ function heroSheet(i, r) {
     <div class="abilities">
       <section>${icon(h.icon)}<div><b>被动</b><strong>${h.talent}</strong>${r ? "<em>" + talentStatus(r) + "</em>" : ""}
       <p>${h.passive}</p></div></section>
-      <section>${icon(h.art)}<div><b>大招 Q</b><strong>${h.skill}${r ? " · " + h.seconds + " 秒" : ""}</strong><em>${r ? (r.heroState.left ? "剩余 " : "蓄能 ") + chargeText(r) + "　·　已用 " + r.heroState.casts + " 次" : "持续 " + h.seconds + " 秒"}</em>
+      <section>${icon(h.art)}<div><b>大招 Q</b><strong>${h.skill}${r ? " · " + h.seconds / r.clockRate + " 秒" : ""}</strong><em>${r ? (r.heroState.left ? "剩余 " : "蓄能 ") + chargeText(r) + "　·　已用 " + r.heroState.casts + " 次" : "持续 " + h.seconds + " 秒"}</em>
       <p>${h.active}</p></div></section>
       <div class="synergy">推荐搭配${h.picks.map((id) => "<span>" + icon(catalog[id].icon) + catalog[id].name + (r ? " ×" + r.l[id] : "") + "</span>").join("")}</div>
     </div>
@@ -8439,7 +8926,7 @@ function heroSheet(i, r) {
 function talentPanel(r) {
   return (
     heroSheet(r.hero, r) +
-    `<p class="help">开局能量 ${r.sandbox || r.growth.awaken ? 100 : 60}%，每秒 +2%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
+    `<p class="help">开局能量 ${r.sandbox || r.growth.awaken ? 100 : 60}%，每秒 +${2 * r.clockRate}%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
   <p class="help">战斗按 Q 释放大招，按 H 查看本页。推荐卡抽取权重 ×1.5，进化卡依然优先。</p>`
   );
 }
@@ -8545,7 +9032,9 @@ function treePanel(index) {
       ? "本局复生已使用"
       : run.sandbox
         ? "沙盒固定为零天赋"
-        : "本局沿用开局时的天赋"
+        : run.trial
+          ? "试炼固定为零天赋"
+          : "本局沿用开局时的天赋"
     : missing.length
       ? "先将" + missing.join("和") + "升到 1 级"
       : level
@@ -8660,7 +9149,7 @@ function openAlbum(group = 0, pos = 0) {
   );
 }
 function gardenAction(id) {
-  if (screen === "result" && id === "log" && !run.sandbox) {
+  if (screen === "result" && id === "log" && !run.sandbox && !run.trial) {
     const latest = run.newFinds.at(-1);
     const tab = collectionGroups.findIndex(([, items]) => items.some((c) => c.key === latest));
     return tab < 0
@@ -8738,6 +9227,209 @@ function gardenKey(k) {
       return treePanel((twig + d * (pos === (d === 1 ? 1 : 2) ? 1 : 3) + 12) % 12);
     treePanel((twig + d * 4 + 12) % 12);
   }
+}
+</script>
+    <script>"use strict";
+let arenaSpec, arenaDays;
+function trialLabel(r) {
+  const t = r.trial;
+  if (t.id === "daily") return "每日 · " + t.day.slice(5);
+  if (t.id === "rush") return "首领连战 · " + r.bosses + "/4";
+  return trialRules[t.id].name + (t.id === "speed" ? " ×2" : "");
+}
+function rankTime(tick, id) {
+  const ms = Math.round((tick * 1000) / (60 * trialSpeed(id)));
+  return fmt(ms / 1000) + "." + String(ms % 1000).padStart(3, "0");
+}
+function trialBanner(s) {
+  const canvas = $("trialScene"),
+    ctx = canvas.getContext("2d"),
+    map = terrain(s.region);
+  const paint = () => {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(
+      map,
+      map.width * 0.35,
+      map.height * 0.4,
+      map.width * 0.28,
+      map.height * 0.13,
+      0,
+      0,
+      420,
+      110,
+    );
+    const shade = ctx.createLinearGradient(0, 0, 0, 110);
+    shade.addColorStop(0, "#041d23aa");
+    shade.addColorStop(0.5, "#041d2310");
+    shade.addColorStop(1, "#041d23bb");
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, 420, 110);
+    const draw = (id, x, size, flip = false) => {
+      ctx.fillStyle = "#08151c88";
+      ctx.fillRect(x - size * 0.33, 87 - size * 0.05, size * 0.66, size * 0.09);
+      ctx.save();
+      ctx.translate(x, 96);
+      ctx.scale(flip ? -1 : 1, 1);
+      ctx.drawImage(sprite(id), -size / 2, -size, size, size);
+      ctx.restore();
+    };
+    draw(heroes[s.hero].icon, 79, 70, true);
+    draw("king", 343, 87);
+    draw(s.id === "rush" ? "queen" : "slime", 258, s.id === "rush" ? 67 : 41);
+    for (let i = 0; i < 3; i++) draw("spore", 142 + i * 34, 19 - i * 3);
+  };
+  if (map.width) paint();
+  else map.addEventListener("load", paint, { once: true });
+}
+function rankTable(s, board) {
+  if (!board) return '<div class="emptyRanks">本地榜单不可用，请检查浏览器存储。</div>';
+  const head =
+    '<div class="rankLine rankHead"><span>名次</span><span>战果</span><span>用时</span><span>首领</span><span>击败</span></div>';
+  return (
+    head +
+    (board.rows.length
+      ? board.rows
+          .map(
+            (a, i) =>
+              `<div class="rankLine"><b>${i + 1}</b><strong class="${a.win ? "cleared" : ""}">${a.win ? "通关" : "倒下"}</strong><time>${rankTime(a.tick, s.id)}</time><span>${a.bosses}</span><span>${a.kills}</span></div>`,
+          )
+          .join("")
+      : `<div class="emptyRanks">${icon("cup")}<strong>尚无成绩</strong><span>通关或倒下后，成绩自动入榜</span></div>`)
+  );
+}
+function openArena(id = "daily", day = trialDay()) {
+  const today = trialDay();
+  const s = (arenaSpec = trialSpec(id, day)),
+    rule = trialRules[id],
+    zone = regions[s.region];
+  const pending = readSlot(trialSlotKey),
+    saved = pending?.trial;
+  const archive = !!s.day && s.day !== today;
+  arenaDays = [today];
+  let board;
+  try {
+    board = readBoard(s);
+    if (s.day) {
+      const prefix = boardPrefix + "daily.";
+      const past = Object.keys(localStorage)
+        .filter((k) => k.startsWith(prefix))
+        .map((k) => k.slice(prefix.length))
+        .filter((d) => validDay(d) && d !== today);
+      arenaDays.push(...past.sort().reverse());
+    }
+  } catch {
+    board = null;
+  }
+  const which = arenaDays.indexOf(s.day);
+  const title = s.day ? (archive ? "往期" : "今日") + " · " + s.day : "常驻试炼";
+  const prev = s.day && arenaDays.length > 1;
+  panel(
+    "arena",
+    "无尽试炼",
+    `<div class="arenaTabs">${trialIds.map((key, i) => button("<kbd>" + (i + 1) + "</kbd>" + icon(trialRules[key].icon) + trialRules[key].name, "arena-" + key, id === key ? "selected" : "")).join("")}</div>
+    <div class="arenaGrid">
+      <section class="contract" style="--zone:${zone.tone}">
+        <div class="arenaHeading"><strong>${title}</strong><small>#${s.seed.toString(16).toUpperCase().padStart(8, "0")}</small></div>
+        <canvas id="trialScene" width="420" height="110"></canvas>
+        <div class="arenaLoadout"><b>${heroes[s.hero].name}</b> · ${charms[s.charm][0]}　/　${zone.name}</div>
+        <div class="arenaTags">${[modes[s.mode].name, "菌丝" + (s.net ? "开启" : "关闭"), "零天赋"].map((label) => "<span>" + label + "</span>").join("")}</div>
+        <h3>${rule.goal}</h3><p>${rule.tip}</p>
+      </section>
+      <section class="ladder">
+        <div class="arenaHeading"><strong>${icon("cup")} 本地前五</strong><small>${board?.rows[0]?.win ? icon("crown") + " 已通关　" : ""}共 ${board?.count ?? 0} 局</small></div>
+        <div class="rankRows">${rankTable(s, board)}</div>
+        <p>通关优先，用时越短越好。<br>倒下按首领数、生存时间排名，再比击败数。</p>
+      </section>
+    </div>
+    <div class="arenaInfo">${prev ? button("Q 上期", "arena-older", "", which >= arenaDays.length - 1) : ""}
+    <span>${checkpointStatus || "独立存档 · 限本机　｜　不结算金币、成就和收集"}</span>
+    ${prev ? button("下期 E", "arena-newer", "", which <= 0) : ""}</div>
+    <div class="row arenaFoot">${button("主菜单　Esc", "home")}
+      ${saved ? button("继续 " + trialRules[saved.id].name + (saved.day ? " " + saved.day.slice(5) : "") + " · " + fmt(pending.elapsed) + "　R", "arena-resume") : ""}
+      ${button(archive ? "回到今日　Enter" : "开始试炼　Enter", archive ? "arena-daily" : "arena-play", "primary")}
+    </div>`,
+    "home",
+  );
+  trialBanner(s);
+}
+function arenaAction(cmd) {
+  if (trialIds.includes(cmd)) return openArena(cmd);
+  if (cmd === "board") return openArena(run.trial.id, run.trial.day);
+  if (cmd === "retry") {
+    if (run.trial.day && run.trial.day !== trialDay()) return openArena();
+    arenaSpec = trialSpec(run.trial.id);
+  }
+  const s = arenaSpec;
+  if (cmd === "cancel") return openArena(s.id, s.day);
+  if (cmd === "older" || cmd === "newer") {
+    const date = arenaDays[arenaDays.indexOf(s.day) + (cmd === "older" ? 1 : -1)];
+    if (s.day && date) openArena("daily", date);
+    return;
+  }
+  const pending = readSlot(trialSlotKey);
+  if (cmd === "resume") return pending ? start(pending) : openArena(s.id, s.day);
+  if (s.day && s.day !== trialDay()) return openArena();
+  if (cmd !== "replace" && pending)
+    return panel(
+      "trialReplace",
+      "替换试炼存档？",
+      `<p>${trialLabel(pending)} · ${fmt(pending.elapsed)} 的进度将被覆盖。<br>普通冒险和已上榜成绩都会保留。</p>
+      <div class="row">${button("返回", "arena-cancel")}${button("替换并出发", "arena-replace", "primary")}</div>`,
+      "arena-cancel",
+      true,
+    );
+  let attempt = 1;
+  try {
+    attempt = readBoard(s).count + 1;
+  } catch {
+    /* Allow offline play without storage. */
+  }
+  start(trialRun(s, attempt), false, undefined, true);
+}
+function arenaKey(k) {
+  const confirm = k === "Enter" || k === "NumpadEnter";
+  if (screen === "trialReplace") {
+    if (k === "Escape") return arenaAction("cancel");
+    if (k.startsWith("Arrow")) return focusChoice(cursor === 1 ? 0 : 1);
+    if (confirm) controls()[Math.max(0, cursor)]?.click();
+    return;
+  }
+  if (k === "Escape" || k === "KeyJ") return home();
+  if (k === "KeyR") return arenaAction("resume");
+  if (k === "KeyQ" || k === "KeyE") return arenaAction(k === "KeyQ" ? "older" : "newer");
+  if (/^(Digit|Numpad)[1-4]$/.test(k)) return openArena(trialIds[+k.at(-1) - 1]);
+  if (k.startsWith("Arrow"))
+    return openArena(
+      trialIds[
+        (trialIds.indexOf(arenaSpec.id) + (["ArrowLeft", "ArrowUp"].includes(k) ? 3 : 1)) % 4
+      ],
+    );
+  if (confirm) arenaAction("play");
+}
+function trialResult(r) {
+  const t = r.trial,
+    rule = trialRules[t.id],
+    p = r.placement;
+  const status = r.rankError
+    ? "榜单写入失败，请检查本地存储"
+    : r.state === "end"
+      ? "主动弃赛 · 本次不上榜"
+      : !p
+        ? "本局已结算"
+        : (p.first ? "首胜 · " : "") +
+          (p.rank <= rankLimit ? "本地第 " + p.rank + " 名" : "未进入本地前五");
+  panel(
+    "result",
+    r.state === "win" ? "试炼通关" : r.state === "end" ? "已退出试炼" : "蘑菇倒下了",
+    `<p>${rule.name}　·　${t.day || regions[r.trip.region].name}　·　${heroes[r.hero].name}</p>
+    <div class="stat">用时 ${rankTime(r.tick, t.id)}　首领 ${r.bosses}　击败 ${r.kills}</div>
+    <div class="reward">${icon(p?.first ? "crown" : "cup")}${status}</div>
+    <p>等级 ${r.level}　·　总伤害 ${scoreText(r.totalDamage)}　·　冒险进度已保留</p>
+    <div class="row">${button(t.day && t.day !== trialDay() ? "今日挑战" : "再试一次", "arena-retry", "primary")}${button("查看榜单", "arena-board")}</div>
+    <div class="row">${button("伤害统计", "report")}${button("主菜单", "home")}</div>`,
+    "",
+    true,
+  );
 }
 </script>
     <script>"use strict";
@@ -8866,7 +9558,7 @@ function home() {
   $("hud").hidden = true;
   updateMenu();
 }
-function start(restored = null, sandbox = false, hero = save.hero) {
+function start(restored = null, sandbox = false, hero = save.hero, freshTrial = false) {
   initAudio();
   keys.clear();
   hideModal();
@@ -8884,8 +9576,10 @@ function start(restored = null, sandbox = false, hero = save.hero) {
       regionChoice,
       sandbox ? undefined : activeGrowth(save),
     );
-  regionChoice = run.trip.region;
-  networkChoice = !!run.net;
+  if (!run.trial) {
+    regionChoice = run.trip.region;
+    networkChoice = !!run.net;
+  }
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
   if (sandbox) chargeHero(run, fullCharge);
   initUltimate(run);
@@ -8898,13 +9592,13 @@ function start(restored = null, sandbox = false, hero = save.hero) {
   drawHUD();
   render(run);
   if (sandbox) return labPanel();
-  if (restored) {
+  if (restored && !freshTrial) {
     if (run.state === "visit") visitPanel();
     else if (run.state === "draft") draftPanel();
     else if (run.state === "relic") relicPanel();
     else pause();
   } else if (!writeSlot()) {
-    clearSlot();
+    if (!run.trial) clearSlot();
     run.message(checkpointStatus);
   }
 }
@@ -8945,7 +9639,7 @@ function drawHUD() {
   $("xp").firstElementChild.style.width = clamp((100 * r.xp) / r.need, 0, 100) + "%";
   $("level").textContent = "等级 " + r.level;
   $("timer").innerHTML =
-    '<span style="color:' + r.rules.color + '">' + modeLabel(r) + "</span>" + fmt(r.t);
+    '<span style="color:' + r.rules.color + '">' + modeLabel(r) + "</span>" + fmt(r.elapsed);
   if (r.net) {
     const n = r.net;
     $("roots").innerHTML =
@@ -8965,18 +9659,29 @@ function drawHUD() {
   }
   if (r.sandbox) $("lab").textContent = "F2 沙盒　×" + r.sandbox.speed + "　" + fps + " FPS";
   const event = $("event");
-  event.hidden = !r.shrine;
-  if (r.shrine)
+  const intermission = r.trial?.id === "rush" && r.trial.nextBoss > r.tick;
+  event.hidden = !r.shrine && !intermission;
+  if (intermission)
+    event.textContent =
+      "下一战 · " +
+      types[rushWaves[r.bosses][0]][1] +
+      "　" +
+      Math.ceil((r.trial.nextBoss - r.tick) / 60) +
+      " 秒";
+  else if (r.shrine)
     event.textContent =
       "星辉祭坛　金圈内 " +
-      (r.shrine.progress / 60).toFixed(1) +
-      " / 3 秒　剩 " +
-      Math.ceil((r.shrine.end - r.tick) / 60) +
+      (r.shrine.progress / 60 / r.clockRate).toFixed(1) +
+      " / " +
+      3 / r.clockRate +
+      " 秒　剩 " +
+      Math.ceil((r.shrine.end - r.tick) / 60 / r.clockRate) +
       " 秒";
+  $("gold").hidden = $("gold").previousElementSibling.hidden = !!r.trial;
   $("gold").textContent = r.payout;
   $("kills").textContent = r.kills;
   $("dash").lastElementChild.textContent =
-    r.cool > 0 ? "冲刺 " + r.cool.toFixed(1) + " 秒" : "空格  冲刺";
+    r.cool > 0 ? "冲刺 " + (r.cool / r.clockRate).toFixed(1) + " 秒" : "空格  冲刺";
   const boss = r.enemies.find((e) => e.boss && e.cast) || r.enemies.find((e) => e.boss);
   $("boss").hidden = !boss;
   if (boss) {
@@ -8988,14 +9693,14 @@ function drawHUD() {
         "　·　" +
         casts[boss.cast][1] +
         "　" +
-        Math.max(0, (boss.finishAt - r.tick) / 60).toFixed(1) +
+        Math.max(0, (boss.finishAt - r.tick) / 60 / r.clockRate).toFixed(1) +
         " 秒"
       : "";
     $("boss").lastElementChild.style.width = (100 * boss.hp) / boss.max + "%";
   }
   $("toast").hidden = !!boss?.cast || r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
-  $("tips").hidden = r.t > 13 || !!boss || !$("interact").hidden;
+  $("tips").hidden = r.t > 13 || !!boss || !event.hidden || !$("interact").hidden;
   $("tips").innerHTML =
     "<kbd>WASD</kbd> 移动　<kbd>Q</kbd> 大招　<kbd>H</kbd> 天赋　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
   if (lastRev !== r.revision) {
@@ -9058,25 +9763,28 @@ function pause() {
   writeSlot();
   panel(
     "pause",
-    "冒险暂停",
+    run.trial ? "试炼暂停" : "冒险暂停",
     "<p>" +
       regions[run.trip.region].name +
       " · " +
       modeLabel(run) +
       "　·　" +
-      (run.mode === "endless" ? "不断迎战，挑战生存纪录。" : "坚持 10 分钟，击败腐化树王。") +
+      (run.trial
+        ? "<br>" + trialRules[run.trial.id].goal
+        : run.mode === "endless"
+          ? "不断迎战，挑战生存纪录。"
+          : "坚持 10 分钟，击败腐化树王。") +
       '</p><div class="stat">生存 ' +
-      fmt(run.t) +
+      fmt(run.elapsed) +
       "　击败 " +
       run.kills +
-      "　金币 " +
-      run.payout +
+      (run.trial ? "　首领 " + run.bosses : "　金币 " + run.payout) +
       '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招<br>H 英雄天赋　·　T 永久天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
-      button("继续冒险", "resume", "primary") +
+      button(run.trial ? "继续试炼" : "继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
       button("保存并退出", "saveExit") +
-      button("结束并结算", "end") +
+      button(run.trial ? "弃赛不上榜" : "结束并结算", "end") +
       "</div>",
     "resume",
     true,
@@ -9087,6 +9795,7 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id.startsWith("arena-")) return arenaAction(id.slice(6));
   if (id === "growthSwitch" && screen === "modes") {
     save.growthOff = !save.growthOff;
     storeSave();
@@ -9202,6 +9911,7 @@ $("interact").onclick = () => tripAction("use");
 $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
+$("trials").onclick = () => openArena();
 $("profile").onclick = () => stats();
 $("growth").onclick = () => openTree();
 $("album").onclick = () => openAlbum();
@@ -9227,7 +9937,9 @@ modal.onclick = (e) => {
 document.addEventListener("pointerdown", initAudio);
 function controls() {
   return [
-    ...(screen === "home" ? $("menu") : modal).querySelectorAll("button:not(:disabled):not(.close)"),
+    ...(screen === "home" ? $("menu") : modal).querySelectorAll(
+      "button:not(:disabled):not(.close)",
+    ),
   ];
 }
 function focusChoice(i) {
@@ -9243,6 +9955,9 @@ document.addEventListener("keydown", (e) => {
   if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "home" && k === "KeyJ") return openArena();
+  if (["arena", "trialReplace"].includes(screen) && !["KeyM", "KeyF"].includes(k))
+    return arenaKey(k);
   if (screen === "atlas") {
     if (k === "Escape" || k === "KeyV") return leaveAtlas();
     if (k === "Enter" || k === "NumpadEnter") return tripAction("track");
@@ -9272,7 +9987,7 @@ document.addEventListener("keydown", (e) => {
   if (k === "KeyT" && screen === "modes") return action("growthSwitch");
   if (k === "KeyT" && ["home", "play", "pause"].includes(screen)) return openTree();
   if (k === "KeyC" && screen === "home") return openAlbum();
-  if (k === "KeyC" && screen === "result" && !run.sandbox) return gardenAction("log");
+  if (k === "KeyC" && screen === "result" && !run.sandbox && !run.trial) return gardenAction("log");
   if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
   if (k === "KeyH" && screen === "home") return showHeroes();
   if (k === "KeyH" && ["play", "lab", "pause"].includes(screen)) return stats(4);
@@ -9394,7 +10109,7 @@ function frame(now) {
   let delta = Math.min(0.12, (now - last) / 1000);
   last = now;
   if (screen === "play") {
-    acc += delta * (run.sandbox?.speed || 1);
+    acc += delta * run.tempo;
     while (acc >= STEP && run.state === "play") {
       run.step();
       acc -= STEP;

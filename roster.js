@@ -47,7 +47,7 @@ function talentStatus(r) {
     case 0:
       return "射击 " + n + " / 5";
     case 1:
-      return n ? "剩余 " + (n / 60).toFixed(1) + " 秒" : "冲刺后生效";
+      return n ? "剩余 " + (n / 60 / r.clockRate).toFixed(1) + " 秒" : "冲刺后生效";
     case 2:
       return "暴击 " + n + " / 4";
     case 3:
@@ -59,7 +59,7 @@ function talentStatus(r) {
 function chargeText(r) {
   const h = r.heroState;
   return h.left
-    ? (Math.ceil(h.left / 6) / 10).toFixed(1) + " 秒"
+    ? (Math.ceil(h.left / 6 / r.clockRate) / 10).toFixed(1) + " 秒"
     : h.energy === fullCharge
       ? "就绪"
       : Math.floor(h.energy / 60) + "%";
@@ -75,7 +75,7 @@ function heroSheet(i, r) {
     <div class="abilities">
       <section>${icon(h.icon)}<div><b>被动</b><strong>${h.talent}</strong>${r ? "<em>" + talentStatus(r) + "</em>" : ""}
       <p>${h.passive}</p></div></section>
-      <section>${icon(h.art)}<div><b>大招 Q</b><strong>${h.skill}${r ? " · " + h.seconds + " 秒" : ""}</strong><em>${r ? (r.heroState.left ? "剩余 " : "蓄能 ") + chargeText(r) + "　·　已用 " + r.heroState.casts + " 次" : "持续 " + h.seconds + " 秒"}</em>
+      <section>${icon(h.art)}<div><b>大招 Q</b><strong>${h.skill}${r ? " · " + h.seconds / r.clockRate + " 秒" : ""}</strong><em>${r ? (r.heroState.left ? "剩余 " : "蓄能 ") + chargeText(r) + "　·　已用 " + r.heroState.casts + " 次" : "持续 " + h.seconds + " 秒"}</em>
       <p>${h.active}</p></div></section>
       <div class="synergy">推荐搭配${h.picks.map((id) => "<span>" + icon(catalog[id].icon) + catalog[id].name + (r ? " ×" + r.l[id] : "") + "</span>").join("")}</div>
     </div>
@@ -84,7 +84,7 @@ function heroSheet(i, r) {
 function talentPanel(r) {
   return (
     heroSheet(r.hero, r) +
-    `<p class="help">开局能量 ${r.sandbox || r.growth.awaken ? 100 : 60}%，每秒 +2%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
+    `<p class="help">开局能量 ${r.sandbox || r.growth.awaken ? 100 : 60}%，每秒 +${2 * r.clockRate}%，击杀普通怪 +0.5%、精英 +5%、首领 +20%。大招期间暂停蓄能。</p>
   <p class="help">战斗按 Q 释放大招，按 H 查看本页。推荐卡抽取权重 ×1.5，进化卡依然优先。</p>`
   );
 }

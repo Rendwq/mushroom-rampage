@@ -154,7 +154,7 @@ function drawGround(r) {
     ctx.globalAlpha = hot || ready ? 0.88 : 0.37;
     imageAt(hot ? "furnace" : "geode", f.x, f.y - 4 + Math.sin(r.t * 3) * 3, 59);
     ctx.restore();
-    if (danger || (!hot && !ready)) worldLabel(f, (remain / 60).toFixed(1) + " 秒", tone, 44);
+    if (danger || (!hot && !ready)) worldLabel(f, (remain / 60 / r.clockRate).toFixed(1) + " 秒", tone, 44);
   }
 }
 function worldLabel(p, label, color, dy) {
@@ -193,7 +193,7 @@ function drawSites(r, visible) {
       worldLabel(
         n,
         n.kind === "gate" && t.gateReady > r.tick
-          ? "回充 " + Math.ceil((t.gateReady - r.tick) / 60) + " 秒"
+          ? "回充 " + Math.ceil((t.gateReady - r.tick) / 60 / r.clockRate) + " 秒"
           : siteTitle(n),
         c.color,
         -59,

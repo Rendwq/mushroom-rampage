@@ -3,20 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.8 · 永恒生长</title>
+    <title>蘑菇大暴走 V0.9 · 无尽试炼</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>永恒生长　V0.8</div>
+        <div class="version"><i data-icon="crystal"></i>无尽试炼　V0.9</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
           <div class="actions">
-            <button id="continue" disabled>继续游戏</button
-            ><button id="start" class="primary"><i data-icon="play"></i>新游戏</button>
+            <button id="continue" disabled>继续游戏</button>
+            <div class="launchPair">
+              <button id="start" class="primary"><i data-icon="play"></i>新游戏</button>
+              <button id="trials"><i data-icon="cup"></i>无尽试炼 <kbd>J</kbd></button>
+            </div>
             <div class="pair">
               <button id="heroes"><i data-icon="hero"></i>角色选择 <kbd>H</kbd></button
               ><button id="book"><i data-icon="book"></i>道具图鉴</button>
@@ -80,6 +83,7 @@
     <script src="game.js"></script>
     <script src="resonance.js"></script>
     <script src="growth.js"></script>
+    <script src="trials.js"></script>
     <script src="render.js"></script>
     <script src="checkpoint.js"></script>
     <script src="journal.js"></script>
@@ -90,6 +94,7 @@
     <script src="atlas.js"></script>
     <script src="roster.js"></script>
     <script src="garden.js"></script>
+    <script src="arena.js"></script>
     <script src="ui.js"></script>
   </body>
 </html>

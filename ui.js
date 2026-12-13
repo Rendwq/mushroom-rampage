@@ -124,7 +124,7 @@ function home() {
   $("hud").hidden = true;
   updateMenu();
 }
-function start(restored = null, sandbox = false, hero = save.hero) {
+function start(restored = null, sandbox = false, hero = save.hero, freshTrial = false) {
   initAudio();
   keys.clear();
   hideModal();
@@ -142,8 +142,10 @@ function start(restored = null, sandbox = false, hero = save.hero) {
       regionChoice,
       sandbox ? undefined : activeGrowth(save),
     );
-  regionChoice = run.trip.region;
-  networkChoice = !!run.net;
+  if (!run.trial) {
+    regionChoice = run.trip.region;
+    networkChoice = !!run.net;
+  }
   if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
   if (sandbox) chargeHero(run, fullCharge);
   initUltimate(run);
@@ -156,13 +158,13 @@ function start(restored = null, sandbox = false, hero = save.hero) {
   drawHUD();
   render(run);
   if (sandbox) return labPanel();
-  if (restored) {
+  if (restored && !freshTrial) {
     if (run.state === "visit") visitPanel();
     else if (run.state === "draft") draftPanel();
     else if (run.state === "relic") relicPanel();
     else pause();
   } else if (!writeSlot()) {
-    clearSlot();
+    if (!run.trial) clearSlot();
     run.message(checkpointStatus);
   }
 }
@@ -203,7 +205,7 @@ function drawHUD() {
   $("xp").firstElementChild.style.width = clamp((100 * r.xp) / r.need, 0, 100) + "%";
   $("level").textContent = "等级 " + r.level;
   $("timer").innerHTML =
-    '<span style="color:' + r.rules.color + '">' + modeLabel(r) + "</span>" + fmt(r.t);
+    '<span style="color:' + r.rules.color + '">' + modeLabel(r) + "</span>" + fmt(r.elapsed);
   if (r.net) {
     const n = r.net;
     $("roots").innerHTML =
@@ -223,18 +225,29 @@ function drawHUD() {
   }
   if (r.sandbox) $("lab").textContent = "F2 沙盒　×" + r.sandbox.speed + "　" + fps + " FPS";
   const event = $("event");
-  event.hidden = !r.shrine;
-  if (r.shrine)
+  const intermission = r.trial?.id === "rush" && r.trial.nextBoss > r.tick;
+  event.hidden = !r.shrine && !intermission;
+  if (intermission)
+    event.textContent =
+      "下一战 · " +
+      types[rushWaves[r.bosses][0]][1] +
+      "　" +
+      Math.ceil((r.trial.nextBoss - r.tick) / 60) +
+      " 秒";
+  else if (r.shrine)
     event.textContent =
       "星辉祭坛　金圈内 " +
-      (r.shrine.progress / 60).toFixed(1) +
-      " / 3 秒　剩 " +
-      Math.ceil((r.shrine.end - r.tick) / 60) +
+      (r.shrine.progress / 60 / r.clockRate).toFixed(1) +
+      " / " +
+      3 / r.clockRate +
+      " 秒　剩 " +
+      Math.ceil((r.shrine.end - r.tick) / 60 / r.clockRate) +
       " 秒";
+  $("gold").hidden = $("gold").previousElementSibling.hidden = !!r.trial;
   $("gold").textContent = r.payout;
   $("kills").textContent = r.kills;
   $("dash").lastElementChild.textContent =
-    r.cool > 0 ? "冲刺 " + r.cool.toFixed(1) + " 秒" : "空格  冲刺";
+    r.cool > 0 ? "冲刺 " + (r.cool / r.clockRate).toFixed(1) + " 秒" : "空格  冲刺";
   const boss = r.enemies.find((e) => e.boss && e.cast) || r.enemies.find((e) => e.boss);
   $("boss").hidden = !boss;
   if (boss) {
@@ -246,14 +259,14 @@ function drawHUD() {
         "　·　" +
         casts[boss.cast][1] +
         "　" +
-        Math.max(0, (boss.finishAt - r.tick) / 60).toFixed(1) +
+        Math.max(0, (boss.finishAt - r.tick) / 60 / r.clockRate).toFixed(1) +
         " 秒"
       : "";
     $("boss").lastElementChild.style.width = (100 * boss.hp) / boss.max + "%";
   }
   $("toast").hidden = !!boss?.cast || r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
-  $("tips").hidden = r.t > 13 || !!boss || !$("interact").hidden;
+  $("tips").hidden = r.t > 13 || !!boss || !event.hidden || !$("interact").hidden;
   $("tips").innerHTML =
     "<kbd>WASD</kbd> 移动　<kbd>Q</kbd> 大招　<kbd>H</kbd> 天赋　<kbd>N</kbd> 共鸣　<kbd>V</kbd> 地图　<kbd>E</kbd> 互动";
   if (lastRev !== r.revision) {
@@ -316,25 +329,28 @@ function pause() {
   writeSlot();
   panel(
     "pause",
-    "冒险暂停",
+    run.trial ? "试炼暂停" : "冒险暂停",
     "<p>" +
       regions[run.trip.region].name +
       " · " +
       modeLabel(run) +
       "　·　" +
-      (run.mode === "endless" ? "不断迎战，挑战生存纪录。" : "坚持 10 分钟，击败腐化树王。") +
+      (run.trial
+        ? "<br>" + trialRules[run.trial.id].goal
+        : run.mode === "endless"
+          ? "不断迎战，挑战生存纪录。"
+          : "坚持 10 分钟，击败腐化树王。") +
       '</p><div class="stat">生存 ' +
-      fmt(run.t) +
+      fmt(run.elapsed) +
       "　击败 " +
       run.kills +
-      "　金币 " +
-      run.payout +
+      (run.trial ? "　首领 " + run.bosses : "　金币 " + run.payout) +
       '</div><p>WASD / 方向键 移动　·　空格 冲刺　·　Q 大招<br>H 英雄天赋　·　T 永久天赋<br>V 地图　·　E 互动　·　Tab 属性　·　G 图鉴　·　M 声音　·　F 全屏</p><div class="row">' +
-      button("继续冒险", "resume", "primary") +
+      button(run.trial ? "继续试炼" : "继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
       button("保存并退出", "saveExit") +
-      button("结束并结算", "end") +
+      button(run.trial ? "弃赛不上榜" : "结束并结算", "end") +
       "</div>",
     "resume",
     true,
@@ -345,6 +361,7 @@ function resume() {
   run.state = screen = "play";
 }
 function action(id) {
+  if (id.startsWith("arena-")) return arenaAction(id.slice(6));
   if (id === "growthSwitch" && screen === "modes") {
     save.growthOff = !save.growthOff;
     storeSave();
@@ -460,6 +477,7 @@ $("interact").onclick = () => tripAction("use");
 $("roots").onclick = () => stats(3);
 $("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
+$("trials").onclick = () => openArena();
 $("profile").onclick = () => stats();
 $("growth").onclick = () => openTree();
 $("album").onclick = () => openAlbum();
@@ -485,7 +503,9 @@ modal.onclick = (e) => {
 document.addEventListener("pointerdown", initAudio);
 function controls() {
   return [
-    ...(screen === "home" ? $("menu") : modal).querySelectorAll("button:not(:disabled):not(.close)"),
+    ...(screen === "home" ? $("menu") : modal).querySelectorAll(
+      "button:not(:disabled):not(.close)",
+    ),
   ];
 }
 function focusChoice(i) {
@@ -501,6 +521,9 @@ document.addEventListener("keydown", (e) => {
   if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "home" && k === "KeyJ") return openArena();
+  if (["arena", "trialReplace"].includes(screen) && !["KeyM", "KeyF"].includes(k))
+    return arenaKey(k);
   if (screen === "atlas") {
     if (k === "Escape" || k === "KeyV") return leaveAtlas();
     if (k === "Enter" || k === "NumpadEnter") return tripAction("track");
@@ -530,7 +553,7 @@ document.addEventListener("keydown", (e) => {
   if (k === "KeyT" && screen === "modes") return action("growthSwitch");
   if (k === "KeyT" && ["home", "play", "pause"].includes(screen)) return openTree();
   if (k === "KeyC" && screen === "home") return openAlbum();
-  if (k === "KeyC" && screen === "result" && !run.sandbox) return gardenAction("log");
+  if (k === "KeyC" && screen === "result" && !run.sandbox && !run.trial) return gardenAction("log");
   if (k === "KeyG" && ["play", "home", "pause", "lab"].includes(screen)) return openGuide();
   if (k === "KeyH" && screen === "home") return showHeroes();
   if (k === "KeyH" && ["play", "lab", "pause"].includes(screen)) return stats(4);
@@ -652,7 +675,7 @@ function frame(now) {
   let delta = Math.min(0.12, (now - last) / 1000);
   last = now;
   if (screen === "play") {
-    acc += delta * (run.sandbox?.speed || 1);
+    acc += delta * run.tempo;
     while (acc >= STEP && run.state === "play") {
       run.step();
       acc -= STEP;

@@ -10,18 +10,173 @@ const source = [
   "game.js",
   "resonance.js",
   "growth.js",
+  "trials.js",
   "checkpoint.js",
   "panels.js",
   "journal.js",
 ]
   .map((file) => fs.readFileSync(__dirname + "/" + file, "utf8"))
   .join("\n");
-vm.runInNewContext(source + "\n" + tests.toString() + "\n" + simulate.toString() + "\ntests()", {
+vm.runInNewContext(source + "\n" + [trialChecks, tests, simulate].join("\n") + "\ntests()", {
   assert,
   console,
   sound() {},
   extended: process.argv.includes("--heroes"),
 });
+function trialChecks() {
+  const day = "2026-12-13",
+    spec = trialSpec("daily", day);
+  assert.equal(trialDay(new Date(2026, 11, 13, 0, 1)), day);
+  assert.deepEqual(spec, trialSpec("daily", day));
+  assert.notEqual(spec.seed, trialSpec("daily", "2026-12-14").seed);
+  assert.throws(() => trialSpec("daily", "2026-02-31"));
+  const original = Math.random;
+  function replay(stride, restore) {
+    let r = trialRun(spec);
+    for (let i = 0; i < 8500; i++) {
+      if (i % stride === 0) for (let j = 0; j < 5; j++) Math.random();
+      if (i % 200 === 0) {
+        keys.clear();
+        keys.add(["KeyD", "KeyS", "KeyA", "KeyW"][(i / 200) % 4]);
+      }
+      if (i % 263 === 0) r.wantDash = true;
+      if (restore && (i % 789 === 0 || r.state === "draft")) r = decodeRun(encodeRun(r, r.state));
+      while (r.state === "draft") {
+        r.reroll();
+        r.take(0);
+      }
+      if (r.state === "relic") r.claim(0);
+      if (r.heroState.energy === fullCharge) castUltimate(r);
+      r.step();
+    }
+    keys.clear();
+    assert.equal(r.tick, 8500);
+    return JSON.parse(encodeRun(r, r.state));
+  }
+  const baseline = replay(1, false);
+  assert.deepEqual(replay(4, true), baseline);
+  Math.random = original;
+  const bad = JSON.parse(JSON.stringify(baseline));
+  bad.data.trial.seed++;
+  assert.throws(() => decodeRun(JSON.stringify(bad)));
+  const colonyDay = Array.from({ length: 28 }, (_, i) =>
+    trialSpec("daily", "2026-12-" + String(i + 1).padStart(2, "0")),
+  ).find((s) => s.net);
+  const netRun = trialRun(colonyDay);
+  for (let i = 0; i < 180; i++) netRun.step();
+  const netCopy = decodeRun(encodeRun(netRun, "play"));
+  // Empty cells are sparse in memory and represented by null in JSON.
+  assert.equal(JSON.stringify(netCopy.net), JSON.stringify(netRun.net));
+  assert.equal(netCopy.random(), netRun.random());
+  const relicRun = trialRun(spec);
+  relicRun.shrine = { x: relicRun.x, y: relicRun.y, r: 82, progress: 179, end: 900 };
+  relicRun.events();
+  const relicCopy = decodeRun(encodeRun(relicRun, "relic"));
+  assert.deepEqual(relicRun.reward, relicCopy.reward);
+  assert.equal(relicRun.random(), relicCopy.random());
+  const legacy = JSON.parse(encodeRun(new Run(), "play"));
+  legacy.version = 6;
+  delete legacy.data.trial;
+  assert.equal(decodeRun(JSON.stringify(legacy)).trial, null);
+
+  const life = trialRun(trialSpec("life"));
+  for (let i = 0; i < 500; i++)
+    assert.ok(
+      !draft(life.l, [], life.hero, () => life.random(), life.singleLife).includes("revive"),
+    );
+  life.l.revive = life.growth.rebirth = 1;
+  life.hurtBy(9999);
+  assert.equal(life.state, "lose");
+  assert.ok(!life.usedLife && !life.usedBud);
+  const speed = trialRun(trialSpec("speed"));
+  assert.equal(speed.tempo, 2);
+  speed.tick = 2700;
+  speed.t = speed.tick * STEP;
+  speed.events();
+  assert.equal(speed.elapsed, 22.5);
+  assert.equal((speed.shrine.end - speed.tick) / 60 / speed.clockRate, 10);
+  Object.assign(speed, speed.trip.fields[0]);
+  tripStep(speed);
+  assert.equal((speed.trip.fields[0].ready - speed.tick) / 60 / speed.clockRate, 7);
+  for (const [tick, type] of [
+    [14400, 8],
+    [36000, 9],
+  ]) {
+    speed.tick = tick;
+    speed.t = tick * STEP;
+    speed.wave = waves.findIndex((w) => w[0] === speed.t) - 1;
+    speed.director();
+    assert.ok(speed.enemies.some((e) => e.type === type));
+    assert.equal(speed.elapsed, type === 8 ? 120 : 300);
+  }
+  let rush = trialRun(trialSpec("rush"));
+  for (const [i, type] of [8, 9, 8, 9].entries()) {
+    const boss = rush.enemies.find((e) => e.boss && e.hp > 0);
+    assert.equal(boss.type, type);
+    rush.hit(boss, 1e6);
+    assert.equal(rush.state, i === 3 ? "win" : "play");
+    if (i === 3) break;
+    rush = decodeRun(encodeRun(rush, "play"));
+    rush.tick += 239;
+    rush.director();
+    assert.ok(!rush.enemies.some((e) => e.hp > 0));
+    rush.tick++;
+    rush.director();
+  }
+  const memory = new Map([
+    [slotKey, "adventure"],
+    ["mushrun.v1", "profile"],
+  ]);
+  globalThis.localStorage = {
+    getItem: (k) => memory.get(k),
+    setItem: (k, v) => memory.set(k, v),
+    removeItem: (k) => memory.delete(k),
+  };
+  const r = (globalThis.run = trialRun(spec));
+  r.state = "pause";
+  assert.ok(writeSlot());
+  const resumed = readSlot(trialSlotKey);
+  assert.equal(resumed.trial.day, day);
+  assert.equal(resumed.state, "play");
+  assert.equal(discover({}, resumed), false);
+  r.state = "end";
+  assert.equal(recordTrial(r), null);
+  r.state = "lose";
+  assert.equal(recordTrial(r).rank, 1);
+  resumed.state = "lose";
+  assert.equal(recordTrial(resumed), null);
+  assert.equal(readSlot(trialSlotKey), null);
+  for (const [i, [win, tick, kills, bosses]] of [
+    [false, 900, 15, 0],
+    [false, 800, 10, 1],
+    [true, 950, 21, 2],
+    [true, 950, 22, 2],
+    [true, 950, 22, 2],
+    [true, 900, 21, 2],
+  ].entries()) {
+    const a = trialRun(spec, i + 2);
+    Object.assign(a, { state: win ? "win" : "lose", tick, kills, bosses });
+    assert.equal(recordTrial(a).first, i === 2);
+    assert.equal(recordTrial(a), null);
+  }
+  assert.deepEqual(
+    readBoard(spec).rows.map((row) => row.attempt),
+    [7, 5, 6, 4, 3],
+  );
+  assert.equal(readBoard(trialSpec("daily", "2026-12-14")).count, 0);
+  assert.equal(readBoard(trialSpec("speed")).count, 0);
+  const lab = new Run();
+  lab.sandbox = {};
+  globalThis.run = lab;
+  assert.equal(writeSlot(), false);
+  assert.equal(recordTrial(lab), null);
+  clearSlot(trialSlotKey);
+  assert.equal(memory.get(slotKey), "adventure");
+  assert.equal(memory.get("mushrun.v1"), "profile");
+  delete globalThis.run;
+  delete globalThis.localStorage;
+  console.log("Trial replay, checkpoints, rules and rankings passed.");
+}
 function tests() {
   let seed = 7;
   Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
@@ -95,7 +250,9 @@ function tests() {
   const easy = new Run(0, 0, "easy"),
     hard = new Run(0, 0, "hard"),
     nightmare = new Run(0, 0, "nightmare");
-  assert.ok(easy.enemies[0].hp < hard.enemies[0].hp && hard.enemies[0].dmg < nightmare.enemies[0].dmg);
+  assert.ok(
+    easy.enemies[0].hp < hard.enemies[0].hp && hard.enemies[0].dmg < nightmare.enemies[0].dmg,
+  );
   assert.equal(easy.regen, 1);
   nightmare.gold = 75;
   assert.equal(nightmare.payout, 150);
@@ -158,7 +315,9 @@ function tests() {
   for (const id of [...Object.keys(catalog), ...Object.keys(relics)]) {
     const upgraded = withRank(sheet, id, 1);
     const values = Object.values(measures(upgraded, id));
-    assert.ok(values.length > 0 && values.every((x) => x != null && !/NaN|undefined/.test(String(x))));
+    assert.ok(
+      values.length > 0 && values.every((x) => x != null && !/NaN|undefined/.test(String(x))),
+    );
     assert.ok(!/NaN|undefined/.test(nextEffect(upgraded, id)));
   }
   assert.equal(measures(sheet, "spore")["单枚伤害"], 26);
@@ -771,7 +930,11 @@ function tests() {
     }
     assert.equal(p.money, 880);
     assert.equal(availableGift(p), null);
-    const legacyProfile = { wins: 1, badges: ["hunt"], records: { "normal.net.forge": { wins: 1 } } };
+    const legacyProfile = {
+      wins: 1,
+      badges: ["hunt"],
+      records: { "normal.net.forge": { wins: 1 } },
+    };
     initGrowth(legacyProfile);
     assert.deepEqual(Object.keys(legacyProfile.collection).sort(), [
       "mob.king",
@@ -779,6 +942,15 @@ function tests() {
       "region.forge",
     ]);
   }
+  trialChecks();
+  if (extended)
+    for (const id of trialIds) {
+      const r = trialRun(trialSpec(id, "2026-12-13"));
+      const sample = simulate(1, false, "forest", 0, true, null, r);
+      console.log(id, sample.state, r.elapsed, r.level, r.bosses, r.kills);
+      assert.equal(sample.state, "win");
+      assert.equal(r.bosses, id === "rush" ? 4 : 2);
+    }
   for (const region of ["cave", "forge"]) {
     const sample = simulate(1, false, region);
     console.log(region, sample.state, sample.time, sample.level);
@@ -808,15 +980,25 @@ function tests() {
   }
   console.log("All checks passed.");
 }
-function simulate(seed, network = false, region = "forest", hero = 0, useSkill = false, growth) {
+function simulate(
+  seed,
+  network = false,
+  region = "forest",
+  hero = 0,
+  useSkill = false,
+  growth,
+  trial,
+) {
   const layoutSeed = seed;
   Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-  const g = new Run(hero, 0, "normal", network, region, growth),
+  const g = trial || new Run(hero, 0, "normal", network, region, growth),
     timeline = [],
     reward = [],
     bosses = new Set();
-  g.trip = freshTrip(region, layoutSeed);
-  g.trip.sand += bonus(g.growth, "purse");
+  if (!trial) {
+    g.trip = freshTrip(region, layoutSeed);
+    g.trip.sand += bonus(g.growth, "purse");
+  }
   let first = 0;
   const priority = [
     "revive",

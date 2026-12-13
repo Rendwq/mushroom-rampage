@@ -209,7 +209,7 @@ function initGrowth(profile) {
     .filter((n) => Array.isArray(profile.claimed) && profile.claimed.includes(n));
 }
 function discover(profile, r) {
-  if (r.sandbox) return false;
+  if (r.sandbox || r.trial) return false;
   let changed = false;
   for (const c of collectionList) {
     if (!profile.collection[c.key] && c.earned(r)) {
