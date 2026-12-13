@@ -587,6 +587,59 @@ function sprite(id, frame = 0) {
       r(4, 3, 17, 3, gold);
       r(4, 19, 17, 3, gold);
       break;
+    case "colony":
+      for (let i = 0; i < 3; i++) {
+        const x = [5, 18, 11][i],
+          y = [12, 10, 6][i],
+          s = i === 2 ? 6 : 4;
+        line(x, y + 1, x, 18, "#65f8d5", 2);
+        line(x, 18, 12, 21, "#30bea8", 2);
+        oval(x, y, s, s - 2, ink);
+        oval(x, y - 1, s - 1, s - 3, "#24bb9c");
+        r(x - s + 2, y - s + 2, s, 2, "#c5ffae");
+        r(x + 1, y - 1, 2, 2, cream);
+      }
+      break;
+    case "prism":
+    case "pact":
+    case "clockwork":
+    case "moon":
+    case "fangs":
+    case "hive": {
+      const tint = { prism: sky, pact: red, clockwork: gold, moon: purple, fangs: lime, hive: orange }[
+        id
+      ];
+      for (const k of [-1, 1]) {
+        line(11, 2, 11 + k * 9, 11, gold, 2);
+        line(11 + k * 9, 11, 11, 20, orange, 2);
+        r(11 + k * 9, 10, 3, 3, cream);
+      }
+      oval(12, 12, 7, 7, ink);
+      if (id === "prism") {
+        for (let i = -5; i <= 5; i++)
+          r(7 + Math.abs(i), 12 + i, 11 - 2 * Math.abs(i), 1, i < 1 ? sky : blue);
+        line(12, 7, 10, 12, white, 2);
+      } else if (id === "pact" || id === "moon") {
+        oval(12, 12, 5, 5, tint);
+        oval(14, 10, 4, 4, ink);
+        if (id === "moon") line(5, 15, 18, 9, cream, 1);
+        else r(14, 9, 2, 3, pink);
+      } else if (id === "fangs") {
+        oval(12, 12, 6, 4, tint);
+        r(11, 8, 3, 9, ink);
+        r(10, 10, 2, 2, white);
+      } else if (id === "clockwork") {
+        oval(12, 12, 5, 5, tint);
+        r(11, 8, 2, 5, ink);
+        r(12, 12, 4, 2, ink);
+      } else {
+        r(7, 11, 11, 5, tint);
+        for (const x of [7, 11, 16]) r(x, 8, 2, 5, gold);
+        r(11, 12, 3, 3, cream);
+      }
+      r(11, 1, 3, 3, cream);
+      break;
+    }
     case "crown":
       r(3, 10, 18, 9, gold);
       for (let x of [3, 10, 17]) r(x, 5, 4, 6, gold);

@@ -2,7 +2,7 @@
 const fs = require("node:fs"),
   vm = require("node:vm"),
   assert = require("node:assert/strict");
-const source = ["data.js", "game.js", "checkpoint.js", "panels.js", "journal.js"]
+const source = ["data.js", "game.js", "resonance.js", "checkpoint.js", "panels.js", "journal.js"]
   .map((file) => fs.readFileSync(__dirname + "/" + file, "utf8"))
   .join("\n");
 vm.runInNewContext(source + "\n" + tests.toString() + "\n" + simulate.toString() + "\ntests()", {
@@ -167,6 +167,101 @@ function tests() {
   restored.step();
   assert.throws(() => decodeRun('{"version":1,"data":{}}'));
   assert.throws(() => decodeRun(encodeRun(held, "play")));
+  // V0.4: reaction order, locks, cooldowns and independent damage sources.
+  for (const [id, flow] of Object.entries(reactions)) {
+    for (const [a, b] of [flow.pair, flow.pair.slice().reverse()]) {
+      const g = new Run(),
+        target = g.enemies[0];
+      target.hp = target.max = 5000;
+      g.l[a] = g.l[b] = 1;
+      syncFlow(g);
+      assert.equal(g.focus, id);
+      g.hit(target, 1, false, a);
+      g.hit(target, 1, false, b);
+      assert.equal(g.combos[id], 1);
+      assert.ok(g.damageLog[id] > 0);
+      g.hit(target, 1, false, b);
+      assert.equal(g.combos[id], 1);
+      g.tick += 130;
+      g.hit(target, 1, false, a);
+      assert.equal(g.combos[id], 1);
+      g.hit(target, 1, false, b);
+      assert.equal(g.combos[id], 2);
+    }
+  }
+  const plain = new Run();
+  plain.step();
+  assert.equal(plain.net, null);
+  for (const mode of Object.keys(modes)) {
+    const g = new Run(0, 0, mode, true);
+    g.step();
+    assert.ok(!g.net.active);
+    const first = g.net.last;
+    g.tick += 90;
+    colonyStep(g);
+    assert.ok(g.net.active && g.rate > 1);
+    g.x += 60;
+    colonyStep(g);
+    assert.ok(!g.net.active && g.net.cells[g.net.last].parent === first);
+    for (let i = 0; i < 13; i++) g.hit(g.spawn(0), 5000);
+    assert.equal(g.net.sprouts, 1);
+    assert.equal(g.net.food, 3);
+    g.l.gas = g.l.bolt = g.l.fire = 1;
+    syncFlow(g);
+    const t = g.enemies[1];
+    t.hp = t.max = 5000;
+    t.x = g.x;
+    t.y = g.y;
+    g.grid.rebuild(g.enemies);
+    g.tick = 120;
+    g.t = 2;
+    colonyStep(g);
+    assert.ok(
+      g.damageLog.mycelium > 0 &&
+        t.poison &&
+        t.burnUntil > g.tick &&
+        t.infectionUntil > g.tick &&
+        g.combos.flashfire,
+    );
+    const copy = decodeRun(encodeRun(g, "play"));
+    assert.equal(JSON.stringify(copy.net), JSON.stringify(g.net));
+    assert.equal(copy.focus, g.focus);
+    copy.step();
+  }
+  for (const level of artifactLevels) {
+    const g = new Run();
+    g.level = level - 1;
+    g.xp = 10000;
+    g.upgrade();
+    g.take(0);
+    assert.ok(artifactOffer(g));
+    g.reroll();
+    assert.equal(g.rolls, 3);
+    for (let i = 0; i < 3; i++) {
+      const copy = decodeRun(encodeRun(g, "draft")),
+        key = copy.cards[i];
+      copy.take(i);
+      assert.equal(copy.l[key], 1);
+      assert.equal(copy.level, level + 1);
+      assert.equal(copy.state, "draft");
+      assert.ok(copy.hp <= copy.maxHP);
+      assert.ok(!artifactOffer(copy));
+    }
+    g.declineArtifact();
+    assert.equal(g.level, level + 1);
+  }
+  const legacy = JSON.parse(encodeRun(plain, "play"));
+  legacy.version = 1;
+  for (const key of ["focus", "net", "combos"]) delete legacy.data[key];
+  for (const [key] of artifacts) delete legacy.data.l[key];
+  const old = decodeRun(JSON.stringify(legacy));
+  old.step();
+  assert.equal(old.net, null);
+  assert.equal(old.sporeBase, 21);
+  const colony = simulate(1, true);
+  console.log("Colony", colony);
+  assert.equal(colony.state, "win");
+  assert.ok(colony.sprouts > 0 && colony.coverage > 0);
   const full = simulate(1);
   console.log(full);
   assert.equal(full.state, "win");
@@ -175,9 +270,9 @@ function tests() {
   assert.ok(full.level >= 26 && full.level <= 36);
   console.log("All checks passed.");
 }
-function simulate(seed) {
+function simulate(seed, network = false) {
   Math.random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-  const g = new Run(),
+  const g = new Run(0, 0, "normal", network),
     timeline = [],
     reward = [],
     bosses = new Set();
@@ -222,6 +317,8 @@ function simulate(seed) {
   }
   keys.clear();
   return {
+    sprouts: g.net?.sprouts,
+    coverage: g.net?.count,
     state: g.state,
     time: g.t,
     first,

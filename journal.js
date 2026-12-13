@@ -20,6 +20,18 @@ function measures(r, id) {
   const time = (x) => +(Math.ceil(x / r.rate / STEP - 1e-9) * STEP).toFixed(2) + " 秒";
   const radius = (x) => Math.round(x * r.size);
   switch (id) {
+    case "prism":
+      return { 每轮孢子: r.sporeCount + " 枚", 单枚伤害: dmg(r.sporeBase) };
+    case "pact":
+      return { 伤害倍率: pct(r.power), 生命上限: r.maxHP };
+    case "clockwork":
+      return { 攻击速度: pct(r.rate), 冲刺冷却: r.dashCD + " 秒" };
+    case "moon":
+      return { 范围倍率: pct(r.size), 移动速度: Math.round(r.speed) };
+    case "fangs":
+      return { 暴击率: pct(r.crit), 每秒回复: r.regen.toFixed(1) };
+    case "hive":
+      return { 召唤数量: r.allies + " 只", 孢子间隔: time(r.sporePeriod) };
     case "spore":
       return {
         单枚伤害: dmg(r.sporeBase),
@@ -151,13 +163,19 @@ function choiceCard(r, id, i) {
     lv = rank(r, id),
     relic = !!relics[id];
   const pair = recipes.find(([e]) => e === id);
-  const name = pair
-    ? "进化解锁"
-    : lv
-      ? relic
-        ? "叠加至 " + (lv + 1) + " 层"
-        : "升至 Lv." + (lv + 1)
-      : "新获得";
+  const flow = Object.values(reactions).find(
+    (c) => c.pair.includes(id) && c.pair.every((k) => k === id || r.l[k]),
+  );
+  const name =
+    flow && !lv
+      ? "共鸣 · " + flow.name
+      : pair
+        ? "进化解锁"
+        : lv
+          ? relic
+            ? "叠加至 " + (lv + 1) + " 层"
+            : "升至 Lv." + (lv + 1)
+          : "新获得";
   return `<button data-action="${relic ? "relic" : "take"}${i}" class="card offer" style="--q:${hue(id)}"><kbd>${i + 1}</kbd>
  <small>${grade(id)}</small><div class="aura">${icon(c.icon)}</div>
  <strong>${c.name}</strong><p>${c.desc}</p>
@@ -177,7 +195,14 @@ function itemDetails(r, id, book) {
   const source = pair ? pair[2] : id;
   const amount = r.damageLog[source] || 0;
   const hasDamage = amount > 0 && !book;
-  const routeText = route(book ? r : ref, id);
+  const routeText =
+    c.group === "神器"
+      ? '<div class="footnote">' +
+        icon("crown") +
+        " 等级 " +
+        artifactLevels[Math.floor(artifacts.findIndex((a) => a[0] === id) / 3)] +
+        " · 神器契约　·　可放弃</div>"
+      : route(book ? r : ref, id);
   const progress = book ? "基础效果" : levelText(id, n);
   const sub = book
     ? "按基础属性预览"
@@ -188,7 +213,7 @@ function itemDetails(r, id, book) {
  <div class="folioTop"><div class="aura">${icon(c.icon)}</div><div><small>${grade(id)}</small><h3>${c.name}</h3><b>${progress}</b></div></div>
  <p class="description">${c.desc}</p>
  <div class="figures">${rows.map(([label, val]) => "<div><small>" + label + "</small><strong>" + val + "</strong></div>").join("")}</div>
- <div class="advance"><span>${n >= c.max ? (book ? "" : "已满级") : relics[id] ? "下层" : "下级"}</span> ${n >= c.max ? sub : nextEffect(ref, id)}</div>
+ <div class="advance"><span>${book && c.max === 1 ? "获得方式" : n >= c.max ? (book ? "" : "已满级") : relics[id] ? "下层" : "下级"}</span> ${book && c.max === 1 ? (c.group === "神器" ? "等级奖励" : "单次解锁") : n >= c.max ? sub : nextEffect(ref, id)}</div>
  ${routeText || '<div class="footnote">' + (relics[id] ? icon("crystal") + " 星辉祭坛　·　可重复叠加" : icon("book") + " " + c.group + "　·　" + sub) + "</div>"}
  </div>`;
 }
@@ -202,7 +227,13 @@ function inventory(r, ids, initial) {
     .map((id, i) => {
       const item = piece(id),
         n = rank(journalRun, id);
-      const tag = book ? grade(id) : relics[id] ? n + " 层" : item.group === "进化" ? "进化" : "Lv." + n;
+      const tag = book
+        ? grade(id)
+        : relics[id]
+          ? n + " 层"
+          : item.group === "进化"
+            ? "进化"
+            : "Lv." + n;
       return `<button class="folioItem ${journalIndex === i ? "active" : ""}" data-item="${i}" style="--q:${hue(id)}">${icon(item.icon)}<span>${item.name}</span><small>${tag}</small></button>`;
     })
     .join("");
@@ -231,15 +262,17 @@ function equipment(r, initial) {
   );
 }
 function showBook(n = 0) {
-  page = (n + 6) % 6;
+  page = (n + 7) % 7;
   const ids =
-    [skills, items.slice(0, 8), items.slice(8), specials, recipes][page]?.map((a) => a[0]) ||
-    Object.keys(relics);
+    page === 6
+      ? artifacts.map((a) => a[0])
+      : [skills, items.slice(0, 8), items.slice(8), specials, recipes][page]?.map((a) => a[0]) ||
+        Object.keys(relics);
   panel(
     "book",
     "道具图鉴",
     '<div class="row tabs">' +
-      ["攻击技能", "被动道具 Ⅰ", "被动道具 Ⅱ", "特殊强化", "隐藏进化", "星辉遗物"]
+      ["攻击技能", "被动道具 Ⅰ", "被动道具 Ⅱ", "特殊强化", "隐藏进化", "星辉遗物", "神器"]
         .map((s, i) => button(s, "page" + i, i === page ? "selected" : ""))
         .join("") +
       "</div>" +
@@ -250,17 +283,26 @@ function showBook(n = 0) {
 }
 function rewardPanel(relic) {
   writeSlot();
-  const ids = relic ? run.reward : run.cards;
+  const ids = relic ? run.reward : run.cards,
+    artifact = !relic && artifactOffer(run);
   panel(
     relic ? "relic" : "draft",
-    relic ? "星辉祭坛" : "升级！选择一项强化",
+    artifact ? "神器契约" : relic ? "星辉祭坛" : "升级！选择一项强化",
     "<p>" +
-      (relic ? "选择一件遗物，效果持续到本局结束。" : "等级 " + run.level + "　·　战斗已暂停") +
+      (artifact
+        ? "等级 " + run.level + "　·　额外奖励，收益与代价持续到本局结束。"
+        : relic
+          ? "选择一件遗物，效果持续到本局结束。"
+          : "等级 " + run.level + "　·　战斗已暂停") +
       '</p><div class="cards">' +
       ids.map((id, i) => choiceCard(run, id, i)).join("") +
       '</div><div class="row">' +
-      (relic ? "" : button("刷新选项　R　(" + run.rolls + " 次)", "reroll", "", !run.rolls)) +
-      button("保存并退出", "saveExit") +
+      (artifact
+        ? button("放弃契约", "decline")
+        : relic
+          ? ""
+          : button("刷新选项　R　(" + run.rolls + " 次)", "reroll", "", !run.rolls)) +
+      (run.sandbox ? button("退出沙盒", "home") : button("保存并退出", "saveExit")) +
       '</div><p class="help">按 1 / 2 / 3 选择　·　Tab 查看人物面板</p>',
   );
 }

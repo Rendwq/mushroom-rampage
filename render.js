@@ -139,11 +139,13 @@ function render(run) {
   g.fillStyle = "#19432c";
   g.fillRect(0, 0, W, H);
   if (ground.naturalWidth) g.drawImage(ground, 0, 0, W, H);
-  const visible = (p) => p.x > cam.x - 90 && p.x < cam.x + 1370 && p.y > cam.y - 90 && p.y < cam.y + 810;
+  const visible = (p) =>
+    p.x > cam.x - 90 && p.x < cam.x + 1370 && p.y > cam.y - 90 && p.y < cam.y + 810;
   if (run.mode === "nightmare" || run.round >= 2) {
     g.fillStyle = "#50052d38";
     g.fillRect(cam.x, cam.y, 1280, 720);
   }
+  if (run.net) drawColony(run, cam);
   if (run.curse) {
     const p = run.curse;
     circle(p, p.r, "#ed113441");
@@ -159,7 +161,12 @@ function render(run) {
     for (let n = 0; n < 12; n++) {
       const a = t * 0.75 + (n * TAU) / 12;
       g.fillStyle = n * 15 < p.progress ? "#fffbd6" : "#ffcb48";
-      g.fillRect(Math.round(p.x + p.r * Math.cos(a)) - 4, Math.round(p.y + p.r * Math.sin(a)) - 4, 8, 8);
+      g.fillRect(
+        Math.round(p.x + p.r * Math.cos(a)) - 4,
+        Math.round(p.y + p.r * Math.sin(a)) - 4,
+        8,
+        8,
+      );
     }
     g.beginPath();
     g.arc(p.x, p.y, p.r - 5, -Math.PI / 2, -Math.PI / 2 + (TAU * p.progress) / 180);
@@ -324,4 +331,159 @@ function render(run) {
     g.fillStyle = "rgba(255,45,52," + run.hurt * 0.64 + ")";
     g.fillRect(0, 0, 1280, 720);
   }
+}
+
+// Draw just the patch under the camera. Each occupied tile retains its first parent.
+function drawColony(r, cam, g = ctx) {
+  const n = r.net,
+    cells = n.cells;
+  const palette = [];
+  if (r.l.fire) palette.push("#ff9654");
+  if (r.l.bolt) palette.push("#73d9ff");
+  if (r.l.gas) palette.push("#c6fb68");
+  if (!palette.length) palette.push("#57f5c6");
+  const minX = Math.max(0, Math.floor(cam.x / ROOT_SIZE) - 2),
+    maxX = Math.min(ROOT_COLS - 1, cam.full ? ROOT_COLS - 1 : minX + 30);
+  const minY = Math.max(0, Math.floor(cam.y / ROOT_SIZE) - 2),
+    maxY = Math.min(H / ROOT_SIZE - 1, cam.full ? H / ROOT_SIZE - 1 : minY + 19);
+  let density = 0;
+  if (!cam.full)
+    for (let y = minY; y <= maxY; y++)
+      for (let x = minX; x <= maxX; x++) if (cells[y * ROOT_COLS + x]?.bloom) density++;
+  const fade = clamp((density - 30) / 135, 0, 1);
+  g.save();
+  g.lineJoin = "round";
+  for (let y = minY; y <= maxY; y++)
+    for (let x = minX; x <= maxX; x++) {
+      const k = y * ROOT_COLS + x,
+        c = cells[k];
+      if (!c) continue;
+      const p = cells[c.parent],
+        age = r.tick - c.at,
+        pulse = Math.sin(k * 2 + r.t * 3);
+      const color = palette[(x + y) % palette.length];
+      g.globalAlpha = ((age < 90 && !c.bloom ? 0.67 : 0.89) + pulse * 0.09) * (1 - 0.46 * fade);
+      if (p) {
+        const a = (p.x + c.x) / 2 + Math.sin(k) * 9,
+          b = (p.y + c.y) / 2 + Math.cos(k * 3) * 9;
+        g.beginPath();
+        g.moveTo(p.x, p.y);
+        g.lineTo(a, b);
+        g.lineTo(c.x, c.y);
+        g.moveTo(a, b);
+        g.lineTo(a + Math.sin(k * 17) * 17, b + Math.cos(k * 17) * 17);
+        g.lineTo(a + Math.sin(k * 17) * 22 + 5, b + Math.cos(k * 17) * 22 - 4);
+        g.lineWidth = 7;
+        g.strokeStyle = "#133a36";
+        g.stroke();
+        g.lineWidth = 3;
+        g.strokeStyle = color;
+        g.stroke();
+        const t = ((r.tick + k * 5) % 68) / 68;
+        g.fillStyle = "#fffde1";
+        g.fillRect(p.x + (c.x - p.x) * t - 1, p.y + (c.y - p.y) * t - 1, 3, 3);
+        if (pulse > 0.45) {
+          g.fillStyle = "#fffcca";
+          g.fillRect(a - 1, b - 1, 3, 3);
+        }
+      }
+      g.beginPath();
+      g.arc(c.x, c.y, c.bloom ? 24 : 12, 0, TAU);
+      g.fillStyle = color + "36";
+      g.fill();
+      g.fillStyle = color;
+      g.fillRect(c.x - 3, c.y - 3, 6, 6);
+      g.fillStyle = "#eeffd9";
+      g.fillRect(c.x - 1, c.y - 2, 3, 3);
+      if (c.bloom) {
+        g.globalAlpha = r.tick - c.bloom < 90 ? 0.98 : 0.95 - 0.32 * fade;
+        const scale =
+          clamp((r.tick - c.bloom + 4) / 24, 0.3, 1) * (1 - fade * (0.28 + 0.1 * Math.sin(k * 3)));
+        g.drawImage(
+          sprite("colony"),
+          c.x - 18 * scale,
+          c.y - 26 * scale + pulse,
+          36 * scale,
+          36 * scale,
+        );
+        g.fillStyle = color;
+        g.fillRect(c.x + 8 * pulse, c.y - 12 - ((r.tick + k) % 60) * 0.48, 3, 3);
+      }
+    }
+  g.restore();
+}
+
+// Compose a local postcard. In a multi-file file:// build the terrain bitmap can
+// taint the field, so use the procedural overview alone in that case.
+function colonyPhoto(r) {
+  const out = document.createElement("canvas");
+  out.width = 1280;
+  out.height = 900;
+  const g = out.getContext("2d");
+  const overview = (x, y, w) => {
+    g.save();
+    g.translate(x, y);
+    g.scale(w / W, w / W);
+    g.fillStyle = "#0b302b";
+    g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#245046";
+    g.lineWidth = 3;
+    for (let i = 0; i < W; i += 200) for (let j = 0; j < H; j += 200) g.strokeRect(i, j, 200, 200);
+    drawColony(r, { x: 0, y: 0, full: true }, g);
+    g.strokeStyle = "#f6dc84";
+    g.lineWidth = 9;
+    g.strokeRect(r.camera.x, r.camera.y, 1280, 720);
+    g.fillStyle = "#ff7952";
+    g.beginPath();
+    g.arc(r.x, r.y, 28, 0, TAU);
+    g.fill();
+    g.restore();
+  };
+  try {
+    ctx.getImageData(0, 0, 1, 1);
+    g.drawImage(field, 0, 0, 1280, 720);
+  } catch {
+    overview(0, 0, 1280);
+  }
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = "#0b2224";
+  g.fillRect(0, 720, 1280, 180);
+  g.fillStyle = "#99d2a6";
+  g.fillRect(0, 720, 1280, 4);
+  overview(982, 735, 272);
+  g.drawImage(sprite(heroes[r.hero].icon), 24, 755, 100, 100);
+  g.font = "bold 32px Microsoft YaHei";
+  g.fillStyle = "#ffe495";
+  g.fillText("蘑菇大暴走　·　菌落手记", 150, 779);
+  g.font = "bold 22px Microsoft YaHei";
+  g.fillStyle = "#ebf6dc";
+  g.fillText(
+    (r.sandbox ? "沙盒 · " : "") +
+      modeLabel(r) +
+      "　" +
+      fmt(r.t) +
+      "　等级 " +
+      r.level +
+      "　击败 " +
+      r.kills +
+      "　" +
+      (reactions[r.focus]?.name || ""),
+    150,
+    821,
+  );
+  g.fillStyle = "#85efb9";
+  g.fillText(
+    "菌丝覆盖 " +
+      pct(r.net.count / ROOT_COUNT) +
+      "　小菇 " +
+      r.net.sprouts +
+      "　菌丝伤害 " +
+      scoreText(r.damageLog.mycelium || 0),
+    150,
+    862,
+  );
+  const link = document.createElement("a");
+  link.download = "蘑菇大暴走-菌落-" + r.tick + ".png";
+  link.href = out.toDataURL("image/png");
+  link.click();
 }

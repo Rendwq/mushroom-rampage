@@ -9,7 +9,9 @@ let checkpointStatus = "",
 function encodeRun(r, phase) {
   const { grid, rules, effects, wantDash, ...data } = r;
   data.state = phase;
-  return JSON.stringify({ version: 1, data }, (_, value) => (value instanceof Set ? [...value] : value));
+  return JSON.stringify({ version: 2, data }, (_, value) =>
+    value instanceof Set ? [...value] : value,
+  );
 }
 
 function decodeRun(raw) {
@@ -19,7 +21,40 @@ function decodeRun(raw) {
   const validate = (ok) => {
     if (!ok) throw new Error("存档数据不完整");
   };
-  validate(version === 1 && d && !d.settled && playable.includes(d.state));
+  validate([1, 2].includes(version) && d && !d.sandbox && !d.settled && playable.includes(d.state));
+  if (version === 1) {
+    d.net = null;
+    d.combos = {};
+    d.focus = "";
+    for (const [id] of artifacts) d.l[id] = 0;
+  }
+  validate(
+    d.combos &&
+      Object.entries(d.combos).every(([key, val]) => Object.hasOwn(reactions, key) && integer(val)),
+  );
+  const net = d.net;
+  if (net !== null) {
+    validate(
+      Array.isArray(net.cells) &&
+        net.cells.length <= ROOT_COUNT &&
+        integer(net.food) &&
+        net.food < NUTRIENTS &&
+        (net.last === -1 || (integer(net.last) && net.cells[net.last])) &&
+        typeof net.active === "boolean",
+    );
+    const cells = net.cells.filter(Boolean);
+    validate(cells.length === net.count && cells.filter((cell) => cell.bloom).length === net.sprouts);
+    validate(
+      cells.every(
+        (c) =>
+          finite(c.x) &&
+          finite(c.y) &&
+          integer(c.at) &&
+          integer(c.bloom) &&
+          (c.parent === -1 || (integer(c.parent) && net.cells[c.parent])),
+      ),
+    );
+  }
   validate(
     Object.hasOwn(modes, d.mode) &&
       integer(d.hero) &&
@@ -96,6 +131,8 @@ function decodeRun(raw) {
     if (typeof r[k] === "number") validate(finite(d[k]));
     r[k] = d[k];
   }
+  validate(r.focus === "" || Object.hasOwn(reactions, r.focus));
+  syncFlow(r);
   r.queenSlain = !!d.queenSlain;
   r.t = r.tick * STEP;
   r.grid.rebuild(r.enemies);
@@ -118,7 +155,7 @@ function readSlot() {
   }
 }
 function writeSlot() {
-  if (!run || run.settled) return false;
+  if (!run || run.sandbox || run.settled) return false;
   const phase = run.state === "stats" ? prevScreen : run.state;
   if (!playable.includes(phase) && phase !== "pause") return false;
   nextCheckpoint = run.tick + 300;
@@ -145,7 +182,7 @@ function refreshContinue() {
   $("menu").classList.toggle("saved", !!slot);
   b.innerHTML = icon(slot ? heroes[slot.hero].icon : "echo") + "<strong>继续游戏</strong><span></span>";
   b.lastElementChild.textContent = slot
-    ? slot.rules.name + " · 等级 " + slot.level + " · " + fmt(slot.t)
+    ? slot.rules.name + (slot.net ? " · 菌丝" : "") + " · 等级 " + slot.level + " · " + fmt(slot.t)
     : checkpointStatus || "暂无存档";
 }
 function saveAndExit() {

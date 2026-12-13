@@ -1,15 +1,18 @@
 "use strict";
 const modeIds = Object.keys(modes);
+let networkChoice = false;
+const recordKey = (mode, network) => mode + (network ? ".net" : "");
 let selection = "normal",
   detail = 0,
   preview = null;
 const pct = (value) => +(100 * value).toFixed(1) + "%";
 const scoreText = (value) => Math.round(value).toLocaleString("zh-CN");
-const modeLabel = (r) => r.rules.name + (r.round ? " · 第 " + r.round + " 轮" : "");
+const modeLabel = (r) =>
+  r.rules.name + (r.net ? " · 菌丝" : "") + (r.round ? " · 第 " + r.round + " 轮" : "");
 function modePanel(id = save.mode) {
   selection = id;
   const m = modes[id],
-    record = save.records[id] || {},
+    record = save.records[recordKey(id, networkChoice)] || {},
     hero = heroes[save.hero];
   panel(
     "modes",
@@ -44,10 +47,16 @@ function modePanel(id = save.mode) {
       <p>${m.desc}</p>
       <div class="ratings"><span>敌人生命 <b>${pct(m.hp)}</b></span><span>敌人伤害 <b>${pct(m.damage)}</b></span><span>刷新速度 <b>${pct(m.spawn)}</b></span></div>
     </div>
+    <button role="switch" aria-checked="${networkChoice}" class="network" data-action="network">
+      ${icon("colony")}<span><strong>菌丝网络 <kbd>N</kbd></strong>
+      <small>移动铺设菌丝，击败敌人长出小菇。回到菌落可加速攻击、回复生命。</small></span>
+      <b>${networkChoice ? "已开启" : "已关闭"}</b><i></i>
+    </button>
     <p class="history">${icon("cup")} 最久 ${fmt(record.best || 0)}　 ·　最高击败 ${record.kills || 0}　 ·　${id === "endless" ? "最高轮次 " + (record.round || 0) : "通关 " + (record.wins || 0) + " 次"}</p>
     <div class="row"><button data-action="preview">${icon(hero.icon)}${hero.name} · 人物面板</button>
+    ${button(icon("crystal") + "沙盒试炼　B", "sandbox", "labBtn")}
     ${button("出发　Enter", "launch", "primary")}</div>
-    <p class="help">← → 或 1 至 5 切换模式　·　Tab 查看初始属性</p>`,
+    <p class="help">← → 或 1 至 5 切换模式　·　沙盒可自由搭配，不影响冒险存档</p>`,
     "home",
   );
 }
@@ -100,7 +109,7 @@ function damageReport(r) {
  <div class="bars">${
    list
      .map(([id, n]) => {
-       const c = catalog[id] || relics[id] || { icon: "bomb", name: "森林净化" };
+       const c = catalog[id] || relics[id] || damageNames[id] || { icon: "bomb", name: "森林净化" };
        return `<div>${icon(c.icon)}<span>${c.name}</span><div class="track"><div style="width:${(100 * n) / list[0][1]}%;background:${colors[c.q ?? 3]}"></div></div><b>${scoreText(n)}</b><small>${pct(n / r.totalDamage)}</small></div>`;
      })
      .join("") || "<p>造成伤害后，这里会显示每项技能的贡献。</p>"
@@ -110,19 +119,19 @@ function stats(n = 0, initial) {
   if (screen !== "stats") {
     prevScreen = screen;
     if (screen === "play") writeSlot();
-    if (screen === "modes") preview = new Run(save.hero, save.charm, selection);
+    if (screen === "modes") preview = new Run(save.hero, save.charm, selection, networkChoice);
     else if (screen !== "result") run.state = "stats";
     keys.clear();
   }
   const r = prevScreen === "modes" ? preview : run,
     hero = heroes[r.hero];
-  detail = (n + 3) % 3;
-  const content = [overview, equipment, damageReport][detail](r, initial);
+  detail = (n + 4) % 4;
+  const content = [overview, equipment, damageReport, resonancePanel][detail](r, initial);
   panel(
     "stats",
     "人物面板",
     `<div class="identity">${icon(hero.icon)}<strong>${hero.name}</strong>等级 ${r.level}　·　${modeLabel(r)}　·　经验 ${Math.floor(r.xp)} / ${r.need}</div>
- <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
+ <div class="row tabs">${["人物属性", "技能与遗物", "伤害统计", "万物共鸣"].map((label, i) => button(label, "detail" + i, i === detail ? "selected" : "")).join("")}</div>
  ${content}<p class="help">${detail === 1 ? "↑ ↓ 查看详情　·　" : ""}← → 切换分页　·　Tab / Esc 返回</p>`,
     "back",
   );
@@ -132,7 +141,8 @@ function back() {
   if (prevScreen === "modes") {
     preview = null;
     modePanel(selection);
-  } else if (prevScreen === "result") resultPanel();
+  } else if (prevScreen === "lab") labPanel();
+  else if (prevScreen === "result") resultPanel();
   else if (prevScreen === "relic") {
     run.state = "relic";
     relicPanel();
@@ -148,10 +158,19 @@ function finish() {
   const r = run;
   if (r.settled) return;
   r.settled = true;
+  if (r.sandbox) {
+    keys.clear();
+    return resultPanel();
+  }
   clearSlot();
   keys.clear();
   const won = r.state === "win";
-  const record = (save.records[r.mode] ??= { best: 0, kills: 0, wins: 0, round: 0 });
+  const record = (save.records[recordKey(r.mode, !!r.net)] ??= {
+    best: 0,
+    kills: 0,
+    wins: 0,
+    round: 0,
+  });
   r.newRecord = Math.floor(r.t) > record.best || r.kills > record.kills;
   record.best = Math.max(record.best, Math.floor(r.t));
   record.kills = Math.max(record.kills, r.kills);
@@ -169,6 +188,22 @@ function finish() {
 }
 function resultPanel() {
   const r = run;
+  if (r.sandbox)
+    return panel(
+      "result",
+      "沙盒试炼结束",
+      "<p>击败 " +
+        r.kills +
+        "　·　总伤害 " +
+        scoreText(r.totalDamage) +
+        '</p><p>本次试炼没有结算奖励，冒险存档已保留。</p><div class="row">' +
+        button("重新试炼", "sandbox", "primary") +
+        button("伤害统计", "report") +
+        button("主菜单", "home") +
+        "</div>",
+      "",
+      true,
+    );
   panel(
     "result",
     r.state === "win" ? "森林重见光明" : r.state === "end" ? "冒险结束" : "蘑菇倒下了",
@@ -213,4 +248,26 @@ function awardBadges(r) {
     save.charms.push(badgeCharm);
     r.newCharm = true;
   }
+}
+
+function resonancePanel(r) {
+  const n = r.net;
+  const elements = ["fire", "bolt", "gas"]
+    .filter((id) => r.l[id])
+    .map((id) => ({ fire: "灼烧", bolt: "传导", gas: "感染" })[id]);
+  const cards = Object.entries(reactions)
+    .map(([id, c], index) => {
+      const on = c.pair.every((k) => r.l[k]),
+        focused = r.focus === id;
+      return `<section style="--tone:${c.color}" class="${on ? "lit" : ""}">
+      <header>${c.pair.map((k) => icon(catalog[k].icon)).join("")}<strong>${c.name}</strong><b>${focused ? "主流派" : on ? "已激活" : "未集齐"}</b></header>
+      <div>${c.pair.map((k) => '<span class="' + (r.l[k] ? "owned" : "") + '">' + catalog[k].name + "</span>").join(" ＋ ")}</div>
+      <p>${c.desc}</p><small>触发 ${r.combos[id] || 0} 次　·　伤害 ${scoreText(r.damageLog[id] || 0)}</small>${button((focused ? "◆ " : "[" + (index + 1) + "] ") + c.bonus, "flow-" + id, focused ? "selected" : "", !on || r.settled)}</section>`;
+    })
+    .join("");
+  return `<div class="flows">${cards}</div>
+  <div class="rootInfo">${icon("colony")}<div><strong>菌丝网络　${n ? (n.active ? "扎根中" : "生长中") : "未开启"}</strong>
+  ${n ? "　覆盖 " + pct(n.count / ROOT_COUNT) + "　小菇 " + n.sprouts + "　养分 " + n.food + "/" + NUTRIENTS + "　" + elements.join(" · ") : "　可在新游戏选择模式时按 N 开启"}
+  <p>菌丝 1.5 秒扎根，站在上面攻速提高 15%，每秒回 1.5 生命。每 10 次击败长出小菇，强化当地伤害。</p></div>${n && r === run ? button("保存菌落图 P", "photo") : ""}</div>
+  <p class="help">2 秒内命中同一目标触发共鸣，同种冷却 1.5 秒。按 1～4 选择一项已激活的流派加成。</p>`;
 }

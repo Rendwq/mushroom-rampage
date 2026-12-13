@@ -21,6 +21,7 @@ try {
   persistent = false;
 }
 if (!Object.hasOwn(modes, save.mode)) save.mode = "normal";
+networkChoice = !!save.network;
 save.records ??= {};
 if (!save.records.normal) {
   if (save.bestKills >= 100 && !save.badges.includes("first")) save.badges.push("first");
@@ -112,7 +113,7 @@ function home() {
   $("hud").hidden = true;
   updateMenu();
 }
-function start(restored = null) {
+function start(restored = null, sandbox = false) {
   initAudio();
   keys.clear();
   hideModal();
@@ -120,13 +121,18 @@ function start(restored = null) {
   $("tools").hidden = true;
   $("hud").hidden = false;
   screen = "play";
-  run = restored ?? new Run(save.hero, save.charm, save.mode);
+  run = restored ?? new Run(save.hero, save.charm, sandbox ? selection : save.mode, networkChoice);
+  networkChoice = !!run.net;
+  if (sandbox) run.sandbox = { god: true, speed: 1, item: "fire", auto: true };
+  $("lab").hidden = !sandbox;
+  $("roots").hidden = !run.net;
   acc = 0;
   $("profile").firstElementChild.innerHTML = icon(heroes[run.hero].icon);
   lastRev = lastUI = -1;
   sound("select");
   drawHUD();
   render(run);
+  if (sandbox) return labPanel();
   if (restored) {
     if (run.state === "draft") draftPanel();
     else if (run.state === "relic") relicPanel();
@@ -172,6 +178,24 @@ function drawHUD() {
   $("level").textContent = "等级 " + r.level;
   $("timer").innerHTML =
     '<span style="color:' + r.rules.color + '">' + modeLabel(r) + "</span>" + fmt(r.t);
+  if (r.net) {
+    const n = r.net;
+    $("roots").innerHTML =
+      icon("colony") +
+      "<span>" +
+      (n.active ? "扎根 · 攻速 ↑" : "菌丝生长中") +
+      "　小菇 " +
+      n.sprouts +
+      "<small>养分 " +
+      n.food +
+      " / " +
+      NUTRIENTS +
+      ' <i style="--p:' +
+      pct(n.food / NUTRIENTS) +
+      '"></i></small></span>';
+    $("roots").classList.toggle("active", n.active);
+  }
+  if (r.sandbox) $("lab").textContent = "F2 沙盒　×" + r.sandbox.speed + "　" + fps + " FPS";
   const event = $("event");
   event.hidden = !r.shrine;
   if (r.shrine)
@@ -194,7 +218,8 @@ function drawHUD() {
   $("toast").hidden = r.t > r.until || !r.msg;
   $("toast").textContent = r.msg;
   $("tips").hidden = r.t > 13;
-  $("tips").innerHTML = "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>Esc</kbd> 暂停";
+  $("tips").innerHTML =
+    "<kbd>WASD</kbd> 移动　自动攻击　<kbd>Tab</kbd> 属性　<kbd>N</kbd> 共鸣　<kbd>Esc</kbd> 暂停";
   if (lastRev !== r.revision) {
     lastRev = r.revision;
     const slots = [
@@ -301,6 +326,7 @@ function unlock(type, i) {
 function pause() {
   if (screen !== "play") return;
   keys.clear();
+  if (run.sandbox) return labPanel();
   run.state = "pause";
   writeSlot();
   panel(
@@ -316,7 +342,7 @@ function pause() {
       run.kills +
       "　金币 " +
       run.payout +
-      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 查看属性　·　M 声音　·　F 全屏</p><div class="row">' +
+      '</div><p>WASD / 方向键 移动　·　空格 冲刺<br>Tab 查看属性　·　N 共鸣　·　M 声音　·　F 全屏</p><div class="row">' +
       button("继续冒险", "resume", "primary") +
       '</div><div class="row">' +
       button("人物面板", "stats") +
@@ -334,6 +360,23 @@ function resume() {
 function action(id) {
   if (/^mode\d$/.test(id)) return modePanel(modeIds[+id.at(-1)]);
   if (id.startsWith("detail")) return stats(+id.at(-1));
+  if (id === "photo" && run?.net) return colonyPhoto(run);
+  if (id.startsWith("flow-")) {
+    const key = id.slice(5);
+    if (run && !run.settled && reactions[key]?.pair.every((k) => run.l[k])) {
+      run.focus = key;
+      run.revision++;
+      writeSlot();
+      stats(3);
+    }
+    return;
+  }
+  if (id === "network") {
+    networkChoice = !networkChoice;
+    return modePanel(selection);
+  }
+  if (id === "sandbox") return start(null, true);
+  if (id.startsWith("lab-")) return labAction(id.slice(4));
   if (id === "modes") return modePanel();
   if (id === "preview") return stats();
   if (id === "report") return stats(2);
@@ -342,11 +385,13 @@ function action(id) {
   if (id === "launch" && readSlot()) return askReplace();
   if (id === "launch" || id === "replace") {
     save.mode = selection;
+    save.network = networkChoice;
     storeSave();
     return start();
   }
-  if (id.startsWith("take") || id.startsWith("relic")) {
+  if (id === "decline" || id.startsWith("take") || id.startsWith("relic")) {
     if (id.startsWith("relic")) run.claim(+id.at(-1));
+    else if (id === "decline") run.declineArtifact();
     else run.take(+id.at(-1));
     drawHUD();
     if (run.state === "draft") draftPanel();
@@ -402,6 +447,8 @@ $("continue").onclick = () => {
   if (slot) start(slot);
   else refreshContinue();
 };
+$("roots").onclick = () => stats(3);
+$("lab").onclick = labPanel;
 $("start").onclick = () => modePanel();
 $("profile").onclick = () => stats();
 $("heroes").onclick = showHeroes;
@@ -437,13 +484,21 @@ function focusChoice(i) {
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.code;
+  if (e.target.tagName === "SELECT" && !["Escape", "F2", "Tab"].includes(k)) return;
   if (k === "Space" || k === "Tab" || k === "Enter" || k.startsWith("Arrow")) e.preventDefault();
   if (e.repeat) return;
   initAudio();
+  if (screen === "lab" && k === "KeyI") return $("labItem").focus();
+  if (screen === "lab" && k === "Enter" && cursor < 0) return resume();
   if (k === "KeyA" && screen === "home") return badgePanel();
   if (k === "KeyM") return mute();
   if (k === "KeyF") return full();
+  if (k === "F2" && run?.sandbox && ["play", "lab"].includes(screen)) {
+    e.preventDefault();
+    return screen === "lab" ? resume() : labPanel();
+  }
   if (k === "Escape") {
+    if (screen === "lab") return resume();
     if (screen === "replace") modePanel(selection);
     else if (screen === "play") pause();
     else if (screen === "pause") resume();
@@ -452,17 +507,20 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (k === "Tab") {
-    if (["play", "pause", "draft", "relic", "result", "modes"].includes(screen)) stats();
+    if (["play", "pause", "draft", "relic", "result", "modes", "lab"].includes(screen)) stats();
     else if (screen === "stats") back();
     return;
   }
   if (screen === "play") {
+    if (k === "KeyN") return stats(3);
     if (k === "KeyI") return stats(1);
     if (k === "Space") run.wantDash = true;
     else keys.add(k);
     return;
   }
   if (screen === "modes") {
+    if (k === "KeyN") return action("network");
+    if (k === "KeyB") return action("sandbox");
     if (/^(Digit|Numpad)[1-5]$/.test(k)) return modePanel(modeIds[+k.at(-1) - 1]);
     if (k.startsWith("Arrow"))
       return modePanel(
@@ -475,13 +533,17 @@ document.addEventListener("keydown", (e) => {
       );
     if (k === "Enter" || k === "NumpadEnter") return action("launch");
   }
+  if (screen === "stats" && detail === 3) {
+    if (k === "KeyP") return action("photo");
+    if (/^(Digit|Numpad)[1-4]$/.test(k)) return action("flow-" + Object.keys(reactions)[+k.at(-1) - 1]);
+  }
   if (screen === "stats" && (k === "Enter" || k === "NumpadEnter")) return back();
   if ($("inspect") && ["ArrowUp", "ArrowDown", "KeyW", "KeyS"].includes(k))
     return selectEntry(journalIndex + (k === "ArrowUp" || k === "KeyW" ? -1 : 1), true);
   if (screen === "stats" && k.startsWith("Arrow"))
     return stats(detail + (["ArrowUp", "ArrowLeft"].includes(k) ? -1 : 1));
   if (screen === "draft" || screen === "relic") {
-    if (k === "KeyR" && screen === "draft") {
+    if (k === "KeyR" && screen === "draft" && !artifactOffer(run)) {
       action("reroll");
       return;
     }
@@ -516,16 +578,25 @@ document.addEventListener("visibilitychange", () => {
 });
 let last = performance.now(),
   acc = 0;
+let fps = 0,
+  frames = 0,
+  fpsAt = last;
 function frame(now) {
+  frames++;
+  if (now - fpsAt > 500) {
+    fps = Math.round((frames * 1000) / (now - fpsAt));
+    fpsAt = now;
+    frames = 0;
+  }
   let delta = Math.min(0.12, (now - last) / 1000);
   last = now;
   if (screen === "play") {
-    acc += delta;
+    acc += delta * (run.sandbox?.speed || 1);
     while (acc >= STEP && run.state === "play") {
       run.step();
       acc -= STEP;
     }
-    if (run.state === "play" && run.tick >= nextCheckpoint) writeSlot();
+    if (!run.sandbox && run.state === "play" && run.tick >= nextCheckpoint) writeSlot();
     render(run);
     if (run.tick - lastUI >= 5 || run.state !== "play") {
       drawHUD();

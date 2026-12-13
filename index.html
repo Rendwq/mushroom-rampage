@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>蘑菇大暴走 V0.3 · 森林手记</title>
+    <title>蘑菇大暴走 V0.4 · 万物共鸣</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main id="game">
       <canvas id="field" width="1280" height="720" aria-label="魔法森林战场"></canvas>
       <div id="home">
-        <div class="version"><i data-icon="crystal"></i>森林手记　V0.3</div>
+        <div class="version"><i data-icon="crystal"></i>万物共鸣　V0.4</div>
         <canvas id="lights" width="640" height="360"></canvas>
         <section id="menu">
           <h1><canvas id="logo" width="700" height="196" aria-label="蘑菇大暴走"></canvas></h1>
@@ -43,6 +43,8 @@
           <b id="level"></b>
         </div>
         <div id="timer"></div>
+        <button id="roots" hidden></button>
+        <button id="lab" hidden></button>
         <button id="profile"><i data-icon="hero"></i>人物面板 <kbd>Tab</kbd></button>
         <div id="event" hidden></div>
         <div class="counts">
@@ -63,10 +65,12 @@
     <script src="data.js"></script>
     <script src="art.js"></script>
     <script src="game.js"></script>
+    <script src="resonance.js"></script>
     <script src="render.js"></script>
     <script src="checkpoint.js"></script>
     <script src="journal.js"></script>
     <script src="panels.js"></script>
+    <script src="lab.js"></script>
     <script src="ui.js"></script>
   </body>
 </html>

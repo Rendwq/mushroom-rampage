@@ -38,7 +38,8 @@ class Grid {
       bottom = Math.min(22, Math.floor((p.y + reach) / 80));
     for (let j = top; j <= bottom; j++)
       for (let i = left; i <= right; i++)
-        for (const e of this.cells[j * 40 + i]) if (e.hp > 0 && distance2(p, e) <= (r + e.r) ** 2) fn(e);
+        for (const e of this.cells[j * 40 + i])
+          if (e.hp > 0 && distance2(p, e) <= (r + e.r) ** 2) fn(e);
   }
 }
 class Run {
@@ -89,7 +90,10 @@ class Run {
   reward = [];
   curse = null;
   pulses = 0;
-  constructor(hero = 0, charm = 0, mode = "normal") {
+  combos = {};
+  focus = "";
+  constructor(hero = 0, charm = 0, mode = "normal", network = false) {
+    this.net = network ? newColony() : null;
     this.mode = mode;
     this.rules = modes[mode];
     this.charm = charm;
@@ -102,10 +106,13 @@ class Run {
     this.grid.rebuild(this.enemies);
   }
   get maxHP() {
-    return (this.hero ? 100 : 120) + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25;
+    return Math.round(
+      ((this.hero ? 100 : 120) + this.l.life * 20 + this.l.vital * 10 + this.relics.nectar * 25) *
+        (this.l.pact ? 0.7 : 1),
+    );
   }
   get speed() {
-    return 225 * (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0));
+    return 225 * (this.l.moon ? 0.85 : 1) * (1 + this.l.boots * 0.15 + (this.hero === 1 ? 0.1 : 0));
   }
   get power() {
     return (
@@ -114,17 +121,22 @@ class Run {
         this.l.force * 0.1 +
         this.relics.sun * 0.25 +
         Math.max(0, this.relics.starfire - 4) * 0.2) *
+      (this.l.pact ? 1.45 : 1) *
       (this.l.rage && this.hp < this.maxHP / 2 ? 2 : 1)
     );
   }
   get crit() {
-    return 0.05 + this.l.crit * 0.1 + (this.hero === 2 ? 0.1 : 0);
+    return 0.05 + 0.35 * this.l.fangs + this.l.crit * 0.1 + (this.hero === 2 ? 0.1 : 0);
   }
   get rate() {
-    return 1 + this.l.rapid * 0.15 + this.l.quick * 0.05;
+    return (
+      (1 + this.l.rapid * 0.15 + this.l.quick * 0.05) *
+      (this.l.clockwork ? 1.45 : 1) *
+      (this.net?.active ? 1.15 : 1)
+    );
   }
   get size() {
-    return 1 + this.l.size * 0.15;
+    return (1 + this.l.size * 0.15) * (this.l.moon ? 1.45 : 1);
   }
   get need() {
     return Math.floor(14 + 3 * (this.level - 1) + 0.32 * (this.level - 1) ** 2);
@@ -133,7 +145,7 @@ class Run {
     return this.l.leaf * (1 + this.l.wheel);
   }
   get allies() {
-    return this.l.ally + 4 * this.l.army;
+    return (this.focus === "spark" ? 2 : 0) + 3 * this.l.hive + this.l.ally + 4 * this.l.army;
   }
   get round() {
     return this.mode === "endless" && this.t >= 600 ? 1 + Math.floor((this.t - 600) / 120) : 0;
@@ -145,22 +157,28 @@ class Run {
     return 2 + 0.5 * this.relics.fang;
   }
   get sporeBase() {
-    return 12 + 9 * this.l.spore;
+    return (12 + 9 * this.l.spore) * (this.l.prism ? 0.75 : 1);
   }
   get sporeCount() {
-    return 1 + this.l.multi + Math.min(4, this.relics.starfire);
+    return 1 + 2 * this.l.prism + this.l.multi + Math.min(4, this.relics.starfire);
   }
   get sporePeriod() {
-    return 0.39;
+    return 0.39 * (this.l.hive ? 1.5 : 1);
   }
   get regen() {
-    return (this.mode === "easy" ? 1 : 0) + 0.6 * this.l.regen + 0.8 * this.relics.nectar;
+    if (this.l.fangs) return 0;
+    return (
+      (this.net?.active ? 1.5 : 0) +
+      (this.mode === "easy" ? 1 : 0) +
+      0.6 * this.l.regen +
+      0.8 * this.relics.nectar
+    );
   }
   get pickupRadius() {
     return (this.level === 1 ? 540 : 155) + 45 * this.l.range;
   }
   get dashCD() {
-    return 3 - this.l.haste * 0.5;
+    return 3 + this.l.clockwork - this.l.haste * 0.5;
   }
   get reduction() {
     return this.l.armor * 0.1;
@@ -185,6 +203,10 @@ class Run {
     this.hp = Math.min(this.maxHP, this.hp + n);
   }
   upgrade() {
+    if (this.sandbox?.auto) {
+      this.xp = Math.min(this.xp, this.need);
+      return;
+    }
     if (this.xp < this.need) return;
     this.xp -= this.need;
     this.level++;
@@ -195,19 +217,34 @@ class Run {
   take(i) {
     if (this.state !== "draft" || !this.cards[i]) return;
     const id = this.cards[i];
+    const artifact = artifactOffer(this);
+    const previousFlow = this.focus;
     this.l[id]++;
+    syncFlow(this);
+    if (id === "pact") this.hp = Math.min(this.hp, this.maxHP);
     this.revision++;
     if (id === "life" || id === "vital") this.heal(id === "life" ? 20 : 10);
     if (id === "guard") this.shield = true;
-    this.message(catalog[id].name + "  Lv." + this.l[id]);
+    this.message(
+      this.focus !== previousFlow
+        ? "主流派 · " + reactions[this.focus].name + "　按 N 查看"
+        : catalog[id].name + "  Lv." + this.l[id],
+    );
     this.state = "play";
     this.inv = Math.max(0.45, this.inv);
     this.cards = [];
     sound("select");
+    if (!artifact && offerArtifact(this)) return;
+    this.upgrade();
+  }
+  declineArtifact() {
+    if (!artifactOffer(this)) return;
+    this.cards = [];
+    this.state = "play";
     this.upgrade();
   }
   reroll() {
-    if (this.state === "draft" && this.rolls) {
+    if (this.state === "draft" && !artifactOffer(this) && this.rolls) {
       this.rolls--;
       this.cards = draft(this.l, this.cards);
       sound("select");
@@ -247,6 +284,9 @@ class Run {
       frost: 0,
       flash: 0,
       poison: 0,
+      marks: null,
+      burnUntil: 0,
+      infectionUntil: 0,
       pushX: 0,
       pushY: 0,
       blade: 0,
@@ -262,7 +302,14 @@ class Run {
   director() {
     if (waves[this.wave + 1] && this.t >= waves[this.wave + 1][0]) {
       const [time] = waves[++this.wave];
-      if (time === 120 || time === 180 || time === 360 || time === 420 || time === 480 || time === 540) {
+      if (
+        time === 120 ||
+        time === 180 ||
+        time === 360 ||
+        time === 420 ||
+        time === 480 ||
+        time === 540
+      ) {
         this.spawn(time === 120 ? 3 : 4, true, 350);
         if (this.mode === "hard" || this.mode === "nightmare") this.spawn(6, true, 420);
       }
@@ -316,6 +363,7 @@ class Run {
   }
   die(e) {
     this.kills++;
+    if (this.net) nourish(this);
     if (e.boss) this.bosses++;
     if (e.type === 8) this.queenSlain = true;
     if (this.relics.shock && this.kills % 25 === 0) this.pulses++;
@@ -327,6 +375,10 @@ class Run {
       this.drop(e, choose(["heart", "heart", "magnet", "guard", "bomb", "chest"]));
     if (this.l.seed && this.kills % 15 === 0) this.heal(this.l.seed * 2);
     if (this.l.plague && e.poison > 0) this.cloud(e, 2);
+    else if (this.net && this.l.gas && e.infectionUntil > this.tick && !(this.cd.infection > this.t)) {
+      this.cloud(e, 1.5);
+      this.cd.infection = this.t + 0.4;
+    }
     if (e.type === 9 && this.mode === "endless") {
       this.gold += 50;
       this.message("树王已倒下 · 无尽之夜仍在继续");
@@ -357,6 +409,7 @@ class Run {
         -63,
       );
     if (e.hp <= 0) this.die(e);
+    if (elementPairs[source]) markElement(this, e, source);
     if (crit && proc && this.l.crystal) this.chain(e, this.l.crystal, 16, 300, "crystal");
   }
   area(p, r, damage, color, source) {
@@ -364,7 +417,7 @@ class Run {
     this.grid.near(p, r, (e) => this.hit(e, damage, false, source));
   }
   hurtBy(n) {
-    if (this.inv > 0 || this.state !== "play") return;
+    if (this.sandbox?.god || this.inv > 0 || this.state !== "play") return;
     if (this.shield) {
       this.shield = false;
       this.shieldCD = this.l.guard === 1 ? 20 : 12;
@@ -629,7 +682,7 @@ class Run {
     if (this.fog.length < 70) add(this.fog, "fog", { x: p.x, y: p.y, life: time, r: 74 * this.size });
   }
   ready(id, period) {
-    if (!this.l[id] || this.cd[id] > this.t) return false;
+    if (!(this.l[id] || (id === "ally" && this.l.hive)) || this.cd[id] > this.t) return false;
     this.cd[id] = this.t + period / this.rate;
     return true;
   }
@@ -735,7 +788,7 @@ class Run {
       this.curse = null;
       if (this.state !== "play") return;
     }
-    if (this.tick % 6000 === 2700 && (this.t < 600 || this.round)) {
+    if (!this.sandbox?.auto && this.tick % 6000 === 2700 && (this.t < 600 || this.round)) {
       const theta = (this.kills * 1.32 + this.t) * 2.4;
       let dx = Math.cos(theta) * 230,
         dy = Math.sin(theta) * 180;
@@ -791,6 +844,7 @@ class Run {
     for (const e of this.enemies) this.enemyStep(e);
     if (this.state !== "play") return;
     this.grid.rebuild(this.enemies);
+    if (this.net) colonyStep(this);
     this.attack();
     for (const b of this.shots) this.bullet(b);
     clean(this.shots, (b) => b.life <= 0);

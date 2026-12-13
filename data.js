@@ -123,7 +123,9 @@ function draft(level, avoid = []) {
   const full = (id) => (level[id] || 0) >= catalog[id].max;
   const eligible = recipes.filter(([id, , a, b]) => level[a] && level[b] && !full(id)).map((r) => r[0]);
   const result = eligible.slice(0, 3);
-  const pool = Object.values(catalog).filter((c) => !["进化", "基础"].includes(c.group) && !full(c.id));
+  const pool = Object.values(catalog).filter(
+    (c) => !["进化", "基础", "神器"].includes(c.group) && !full(c.id),
+  );
   if (!pool.some((c) => c.attack)) pool.push(catalog.force);
   if (pool.length < 3) for (const [id] of base) if (!pool.includes(catalog[id])) pool.push(catalog[id]);
   while (result.length < 3) {
